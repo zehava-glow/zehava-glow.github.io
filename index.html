@@ -478,14 +478,19 @@
                 <i class="fa-solid fa-crown"></i>
             </div>
             <h2 class="font-display text-2xl font-extrabold text-brand-dark mb-1">אזור ניהול • זהבה</h2>
-            <p class="text-xs sm:text-sm text-stone-500 mb-6">הזיני קוד גישה לצפייה ביומן, ניהול שעות עבודה והתראות (קוד הדגמה: 1234)</p>
+            <p class="text-xs sm:text-sm text-stone-500 mb-6">הזיני את קוד הגישה האישי שהגדרת בגליון Google Sheets</p>
             <form onsubmit="unlockAdmin(event)" class="space-y-4">
-                <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" required placeholder="****"
-                    class="w-full text-center tracking-[0.5em] font-display text-2xl font-extrabold py-3.5 px-4 rounded-2xl border border-[#E6D7CE] bg-[#F8F3F0] focus:outline-none focus:ring-2 focus:ring-brand-pink">
+                <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="10" required placeholder="****"
+                    class="w-full text-center tracking-[0.4em] font-display text-2xl font-extrabold py-3.5 px-4 rounded-2xl border border-[#E6D7CE] bg-[#F8F3F0] focus:outline-none focus:ring-2 focus:ring-brand-pink">
                 <button type="submit" class="w-full btn-gradient text-white font-display font-bold py-3.5 rounded-2xl shadow-lg cursor-pointer">
                     כניסה לניהול היומן
                 </button>
             </form>
+            <div class="mt-4 pt-4 border-t border-[#EAE0D9]">
+                <button type="button" onclick="openSheetsModal()" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">
+                    <i class="fa-solid fa-table ml-1"></i> הגדרת חיבור ראשוני ל-Google Sheets
+                </button>
+            </div>
         </div>
 
         <!-- Admin Unlocked Content -->
@@ -518,46 +523,70 @@
                     <button type="button" onclick="openSheetsModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-table"></i> חיבור חינמי ל-Google Sheets
                     </button>
-                    <button type="button" onclick="exportToCSV()" class="bg-white hover:bg-[#F6EFEA] text-brand-dark border border-[#E6D7CE] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-file-csv text-emerald-600"></i> ייצוא לאקסל (CSV)
+                    <button type="button" onclick="exportToCSV()" class="bg-white hover:bg-[#F6EFEA] text-brand-dark border border-[#E6D7CE] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-file-csv text-brand-pink"></i> ייצוא לאקסל / CSV
+                    </button>
+                    <button type="button" onclick="simulateIncomingBooking()" class="bg-[#F6EFEA] hover:bg-[#EDE2DB] text-brand-purple border border-[#E6D7CE] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-bell"></i> בדיקת התראה
                     </button>
                 </div>
-                <button type="button" onclick="simulateIncomingBooking()" class="bg-[#F6EFEA] hover:bg-[#EDE2DB] text-brand-pink border border-[#E6D7CE] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-bell"></i> הדמיית תור חדש (בדיקת התראה)
+                <button type="button" onclick="syncWithGoogleSheets(true)" class="text-xs font-bold text-brand-pink hover:underline flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-rotate"></i> רענן נתונים עכשיו
                 </button>
             </div>
 
-            <!-- Flexible Schedule Manager for Zehava -->
+            <!-- Flexible Work Hours & Days Manager -->
             <div class="glass-card rounded-3xl p-5 sm:p-6 border border-[#E6D7CE] space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h3 class="font-display text-lg sm:text-xl font-extrabold text-brand-dark flex items-center gap-2">
-                            <i class="fa-solid fa-sliders text-brand-pink"></i> ניהול שעות וימי עבודה גמישים
+                        <h3 class="font-display text-lg font-extrabold text-brand-dark flex items-center gap-2">
+                            <i class="fa-regular fa-clock text-brand-pink"></i> ניהול שעות וימי עבודה גמישים
                         </h3>
-                        <p class="text-xs text-stone-500">בחרי תאריך והגדירי אילו שעות פתוחות ללקוחות (יום קצר 3 שעות, יום מלא 10 שעות או יום חופש)</p>
+                        <p class="text-xs text-stone-500">בחרי תאריך והגדירי אילו שעות פתוחות לקביעה (או סמני יום חופש)</p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <label for="admin-schedule-date" class="text-xs font-bold text-stone-700">תאריך לעריכה:</label>
-                        <input type="date" id="admin-schedule-date" onchange="renderAdminScheduleEditor()"
-                            class="px-3 py-2 rounded-xl border border-[#E6D7CE] bg-white text-xs sm:text-sm font-bold text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-pink">
-                    </div>
+                    <input type="date" id="admin-schedule-date" onchange="renderAdminScheduleEditor()" class="px-3.5 py-2 rounded-xl border border-[#E6D7CE] bg-[#F8F3F0] font-bold text-sm text-brand-dark">
                 </div>
 
-                <!-- Day Off Toggle & Quick Presets -->
-                <div class="flex flex-wrap items-center justify-between gap-3 bg-[#F8F3F0] p-3.5 rounded-2xl border border-[#EAE0D9]">
-                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                        <input type="checkbox" id="admin-day-off-toggle" onchange="toggleAdminDayOff()" class="w-5 h-5 accent-[#B68973] rounded cursor-pointer">
-                        <span class="font-bold text-xs sm:text-sm text-brand-dark">סמני יום זה כיום חופש (סגור לקביעת תורים)</span>
-                    </label>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="applySchedulePreset('short')" class="bg-white hover:bg-[#F6EFEA] text-brand-dark border border-[#E6D7CE] text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer">
-                            יום קצר (3 שעות)
-                        </button>
-                        <button type="button" onclick="applySchedulePreset('full')" class="bg-white hover:bg-[#F6EFEA] text-brand-dark border border-[#E6D7CE] text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer">
-                            יום מלא (10 שעות)
-                        </button>
+                <!-- Day Off Toggle & Custom Range Generator -->
+                <div class="space-y-3 bg-[#F8F3F0] p-4 rounded-2xl border border-[#EAE0D9]">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                            <input type="checkbox" id="admin-day-off-toggle" onchange="toggleAdminDayOff()" class="w-5 h-5 accent-[#B68973] rounded cursor-pointer">
+                            <span class="font-bold text-xs sm:text-sm text-brand-dark">סמני יום זה כיום חופש (סגור לקביעת תורים)</span>
+                        </label>
                         <button type="button" onclick="applySchedulePreset('reset')" class="bg-white hover:bg-stone-100 text-stone-500 border border-stone-200 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer">
-                            ברירת מחדל
+                            איפוס לברירת מחדל
+                        </button>
+                    </div>
+
+                    <!-- Flexible Time Range Picker (From Hour -> To Hour) -->
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#EAE0D9] text-xs">
+                        <span class="font-bold text-stone-700">מילוי טווח שעות מהיר:</span>
+                        <label for="admin-range-start" class="text-stone-600">משעה</label>
+                        <select id="admin-range-start" class="px-2.5 py-1.5 rounded-xl border border-[#E6D7CE] bg-white font-bold text-brand-dark">
+                            <option value="08:00">08:00</option>
+                            <option value="09:00" selected>09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                        </select>
+                        <label for="admin-range-end" class="text-stone-600">עד שעה</label>
+                        <select id="admin-range-end" class="px-2.5 py-1.5 rounded-xl border border-[#E6D7CE] bg-white font-bold text-brand-dark">
+                            <option value="12:00">12:00</option>
+                            <option value="13:30">13:30</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:30">16:30</option>
+                            <option value="18:00" selected>18:00</option>
+                            <option value="19:30">19:30</option>
+                            <option value="20:00">20:00</option>
+                            <option value="21:00">21:00</option>
+                        </select>
+                        <button type="button" onclick="applyCustomTimeRange()" class="btn-gradient text-white font-bold px-3.5 py-1.5 rounded-xl shadow cursor-pointer">
+                            החלי טווח שעות
                         </button>
                     </div>
                 </div>
@@ -655,103 +684,190 @@
     <!-- 3B. CLIENT "MY APPOINTMENTS & CANCEL" MODAL                           -->
     <!-- ===================================================================== -->
     <div id="my-appointments-modal" role="dialog" aria-modal="true" aria-labelledby="my-appts-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-y-auto">
-        <div class="glass-card bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 relative border-2 border-[#E6D7CE] shadow-2xl my-8">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 relative border-2 border-[#E6D7CE] shadow-2xl text-right space-y-4 my-8">
             <button type="button" onclick="closeMyAppointmentsModal()" aria-label="סגור חלון התורים שלי" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-[#F6EFEA] hover:bg-[#EDE2DB] flex items-center justify-center text-brand-dark cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-[#F6EFEA] text-brand-pink flex items-center justify-center text-xl border border-[#E6D7CE]">
-                    <i class="fa-regular fa-calendar-check"></i>
-                </div>
-                <div>
-                    <h3 id="my-appts-title" class="font-display text-xl font-extrabold text-brand-dark">התורים שלי • צפייה וביטול</h3>
-                    <p class="text-xs text-stone-500">הזיני את מספר הטלפון שאיתו קבעת את התור</p>
-                </div>
+            <div>
+                <h3 id="my-appts-title" class="font-display text-xl sm:text-2xl font-extrabold text-brand-dark flex items-center gap-2">
+                    <i class="fa-regular fa-calendar-check text-brand-pink"></i> התורים שלי / ביטול תור
+                </h3>
+                <p class="text-xs text-stone-500 mt-1">הזיני את מספר הטלפון שאיתו קבעת תור לצפייה או ביטול</p>
             </div>
 
-            <!-- Phone Search Form -->
-            <form onsubmit="searchClientAppointments(event)" class="flex gap-2 mb-5">
-                <input type="tel" id="lookup-phone-input" required placeholder="050-0000000" dir="ltr"
-                    class="flex-1 px-4 py-3 rounded-2xl border border-[#E6D7CE] bg-[#F8F3F0] text-right font-bold focus:outline-none focus:ring-2 focus:ring-brand-pink">
-                <button type="submit" class="btn-gradient text-white font-bold px-5 py-3 rounded-2xl shadow cursor-pointer flex items-center gap-1.5">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <span>חיפוש</span>
+            <form onsubmit="handleLookupMyAppointments(event)" class="flex gap-2">
+                <input type="tel" id="lookup-phone-input" required dir="ltr" placeholder="050-0000000"
+                    class="flex-1 px-4 py-3 rounded-2xl border border-[#E6D7CE] bg-[#F8F3F0] text-right focus:outline-none focus:ring-2 focus:ring-brand-pink">
+                <button type="submit" class="btn-gradient text-white font-bold px-5 py-3 rounded-2xl shadow cursor-pointer">
+                    חיפוש
                 </button>
             </form>
 
-            <!-- Results List -->
-            <div id="my-appointments-results" class="space-y-3 max-h-[50vh] overflow-y-auto">
-                <p class="text-center text-xs text-stone-400 py-4">הזיני מספר טלפון למעלה כדי לאתר את התורים שלך ביומן.</p>
+            <div id="my-appointments-results" class="space-y-3 max-h-80 overflow-y-auto">
+                <!-- Rendered via JS -->
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 4. FREE GOOGLE SHEETS INTEGRATION MODAL                               -->
+    <!-- 4. FREE GOOGLE SHEETS SETUP MODAL                                     -->
     <!-- ===================================================================== -->
-    <div id="sheets-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-y-auto">
-        <div class="glass-card bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative border-2 border-emerald-400 shadow-2xl my-8">
-            <button type="button" onclick="closeSheetsModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600 cursor-pointer">
+    <div id="sheets-modal" role="dialog" aria-modal="true" aria-labelledby="sheets-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative border-2 border-emerald-500 shadow-2xl text-right space-y-4 my-8">
+            <button type="button" onclick="closeSheetsModal()" aria-label="סגור חלון גוגל שיטס" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
+            <h3 id="sheets-modal-title" class="font-display text-xl sm:text-2xl font-extrabold text-emerald-800 flex items-center gap-2">
+                <i class="fa-solid fa-table"></i> חיבור חינמי ומאובטח ל-Google Sheets
+            </h3>
+            <ol class="list-decimal list-inside text-xs sm:text-sm text-stone-700 space-y-1.5 bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200">
+                <li>פתחי גליון חדש ב-<strong>Google Sheets</strong> ולחצי בתפריט על <strong>Extensions &larr; Apps Script</strong>.</li>
+                <li>מחקי את הקוד הקיים, הדביקי את הקוד המאובטח שלמטה והחליפי את <code>"CHANGE_ME_TO_SECRET_PIN"</code> לקוד הסודי של זהבה.</li>
+                <li>לחצי למעלה על <strong>Deploy &larr; New deployment &larr; Web app</strong>, בחרי ב-Who has access: <strong>Anyone</strong>, והעתיקי את כתובת ה-URL לכאן.</li>
+            </ol>
 
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-file-excel"></i>
-                </div>
-                <div>
-                    <h3 class="font-display text-xl sm:text-2xl font-extrabold text-brand-dark">חיבור חינמי ל-Google Sheets (100% חינם)</h3>
-                    <p class="text-xs sm:text-sm text-stone-500">שמרי את כל התורים אוטומטית בגליון Google Sheet ללא שום עלות חודשית</p>
-                </div>
-            </div>
+            <div class="relative">
+                <button type="button" onclick="copyAppsScript()" class="absolute top-3 left-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow cursor-pointer">
+                    <i class="fa-regular fa-copy ml-1"></i> <span id="copy-btn-text">העתק קוד</span>
+                </button>
+                <pre id="apps-script-code" dir="ltr" class="bg-gray-900 text-emerald-300 p-4 rounded-2xl text-xs overflow-x-auto leading-relaxed font-mono max-h-60">// ⚠️ חובה להחליף לקוד האישי והסודי של זהבה לפני הפרסום!
+var ADMIN_SECRET_PIN = "CHANGE_ME_TO_SECRET_PIN";
 
-            <div class="space-y-4 text-sm text-stone-700">
-                <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-200 space-y-2">
-                    <p class="font-bold text-emerald-900">איך מחברים ב-3 דקות בחינם?</p>
-                    <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm">
-                        <li>פתחי גליון חדש ב-<strong>Google Sheets</strong>.</li>
-                        <li>בתפריט למעלה לחצי על <strong>Extensions (הרחבות) &larr; Apps Script</strong>.</li>
-                        <li>הדביקי את הקוד הבא, לחצי <strong>Deploy &larr; New deployment &larr; Web app</strong> (בחרי גישה: <em>Anyone</em>), והעתיקי את הכתובת שקיבלת:</li>
-                    </ol>
-                </div>
-
-                <!-- Copyable Apps Script Code -->
-                <div class="relative">
-                    <button type="button" onclick="copyAppsScript()" class="absolute top-2.5 left-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow flex items-center gap-1 cursor-pointer">
-                        <i class="fa-regular fa-copy"></i> <span id="copy-btn-text">העתק קוד</span>
-                    </button>
-                    <pre id="apps-script-code" dir="ltr" class="bg-gray-900 text-emerald-300 p-4 rounded-2xl text-xs overflow-x-auto leading-relaxed font-mono">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = JSON.parse(e.postData.contents);
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["מזהה תור", "תאריך", "שעה", "שם לקוחה", "טלפון", "סוג טיפול", "מחיר", "סטטוס לקוחה", "הערות"]);
+function getSchedulesMap(ss) {
+  var schedSheet = ss.getSheetByName("Schedules");
+  var map = {};
+  if (!schedSheet) return map;
+  var sRows = schedSheet.getDataRange().getValues();
+  for (var i = 1; i &lt; sRows.length; i++) {
+    var dStr = String(sRows[i][0]);
+    var isOff = String(sRows[i][1]) === "TRUE";
+    var slotsArr = sRows[i][2] ? String(sRows[i][2]).split(",").filter(Boolean) : [];
+    if (dStr) map[dStr] = { isOff: isOff, slots: slotsArr };
   }
-  sheet.appendRow([data.id, data.date, data.time, data.clientName, data.phone, data.service, data.price, data.clientType || "לקוחה", data.notes]);
-  return ContentService.createTextOutput(JSON.stringify({status: "ok"})).setMimeType(ContentService.MimeType.JSON);
+  return map;
 }
 
 function doGet(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheets()[0];
   var rows = sheet.getDataRange().getValues();
-  var result = [];
-  for (var i = 1; i &lt; rows.length; i++) {
-    result.push({id: rows[i][0], date: rows[i][1], time: rows[i][2], clientName: rows[i][3], phone: rows[i][4], service: rows[i][5], price: rows[i][6], clientType: rows[i][7], notes: rows[i][8]});
-  }
-  return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
-}</pre>
-                </div>
+  var mode = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.mode) ? e.parameter.mode : "slots";
+  var schedules = getSchedulesMap(ss);
 
-                <!-- Paste Web App URL -->
-                <div>
-                    <label class="block font-bold text-stone-800 mb-1">הדביקי כאן את כתובת ה-Web App URL מ-Google:</label>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input type="url" id="google-sheet-url-input" dir="ltr" placeholder="https://script.google.com/macros/s/..."
-                            class="flex-1 px-4 py-2.5 rounded-xl border border-[#E6D7CE] text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                        <button type="button" onclick="saveGoogleSheetUrl()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl shadow cursor-pointer">
-                            שמור וחבר
-                        </button>
-                    </div>
+  // מצב 1: זמינות ציבורית ללקוחות - מחזיר רק תאריכים/שעות תפוסות + ימי עבודה גמישים (ללא חשיפת שמות וטלפונים!)
+  if (mode === "slots") {
+    var slots = [];
+    for (var i = 1; i &lt; rows.length; i++) {
+      slots.push({ date: String(rows[i][1]), time: String(rows[i][2]) });
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok", slots: slots, schedules: schedules })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // מצב 2: חיפוש תורים אישיים של לקוחה לפי מספר טלפון
+  if (mode === "my_appts") {
+    var reqPhone = String(e.parameter.phone || "").replace(/[^0-9]/g, "").replace(/^972/, "0");
+    var clientRows = [];
+    for (var j = 1; j &lt; rows.length; j++) {
+      var rowPhone = String(rows[j][4] || "").replace(/[^0-9]/g, "").replace(/^972/, "0");
+      if (reqPhone.length &gt;= 7 &amp;&amp; rowPhone === reqPhone) {
+        clientRows.push({ id: rows[j][0], date: String(rows[j][1]), time: String(rows[j][2]), clientName: rows[j][3], phone: rows[j][4], service: rows[j][5], price: rows[j][6], clientType: rows[j][7], notes: rows[j][8] });
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok", bookings: clientRows })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // מצב 3: כניסת אדמין מלאה (דורשת אימות קוד סודי)
+  if (mode === "admin") {
+    if (ADMIN_SECRET_PIN === "CHANGE_ME_TO_SECRET_PIN" || String(e.parameter.pin || "") !== ADMIN_SECRET_PIN) {
+      return ContentService.createTextOutput(JSON.stringify({ status: "unauthorized" })).setMimeType(ContentService.MimeType.JSON);
+    }
+    var allBookings = [];
+    for (var k = 1; k &lt; rows.length; k++) {
+      allBookings.push({ id: rows[k][0], date: String(rows[k][1]), time: String(rows[k][2]), clientName: rows[k][3], phone: rows[k][4], service: rows[k][5], price: rows[k][6], clientType: rows[k][7], notes: rows[k][8] });
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok", bookings: allBookings, schedules: schedules })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheets()[0];
+    var data = JSON.parse(e.postData.contents);
+    var rows = sheet.getDataRange().getValues();
+
+    // שמירת שעות עבודה גמישות / יום חופש של זהבה (סנכרון בין כל המכשירים)
+    if (data.action === "save_schedule") {
+      if (ADMIN_SECRET_PIN === "CHANGE_ME_TO_SECRET_PIN" || String(data.pin || "") !== ADMIN_SECRET_PIN) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "unauthorized" })).setMimeType(ContentService.MimeType.JSON);
+      }
+      var schedSheet = ss.getSheetByName("Schedules");
+      if (!schedSheet) {
+        schedSheet = ss.insertSheet("Schedules");
+        schedSheet.appendRow(["תאריך", "יום חופש", "שעות פתוחות"]);
+      }
+      var sRows = schedSheet.getDataRange().getValues();
+      var foundRow = -1;
+      for (var s = 1; s &lt; sRows.length; s++) {
+        if (String(sRows[s][0]) === String(data.date)) { foundRow = s + 1; break; }
+      }
+      if (data.reset) {
+        if (foundRow &gt; -1) schedSheet.deleteRow(foundRow);
+      } else {
+        var rowVals = [String(data.date), data.isOff ? "TRUE" : "FALSE", (data.slots || []).join(",")];
+        if (foundRow &gt; -1) schedSheet.getRange(foundRow, 1, 1, 3).setValues([rowVals]);
+        else schedSheet.appendRow(rowVals);
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: "schedule_saved" })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // מחיקת / ביטול תור מאומת
+    if (data.action === "delete") {
+      var isAdmin = (ADMIN_SECRET_PIN !== "CHANGE_ME_TO_SECRET_PIN" &amp;&amp; String(data.pin || "") === ADMIN_SECRET_PIN);
+      var reqPhone = String(data.phone || "").replace(/[^0-9]/g, "").replace(/^972/, "0");
+      for (var r = rows.length - 1; r &gt;= 1; r--) {
+        var rowId = String(rows[r][0]);
+        var rowPhone = String(rows[r][4] || "").replace(/[^0-9]/g, "").replace(/^972/, "0");
+        if (rowId === String(data.id) &amp;&amp; (isAdmin || (reqPhone.length &gt;= 7 &amp;&amp; rowPhone === reqPhone))) {
+          sheet.deleteRow(r + 1);
+          return ContentService.createTextOutput(JSON.stringify({ status: "deleted" })).setMimeType(ContentService.MimeType.JSON);
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: "not_found" })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // בדיקת מניעת כפילות לפני הוספת תור חדש
+    for (var i = 1; i &lt; rows.length; i++) {
+      if (String(rows[i][1]) === String(data.date) &amp;&amp; String(rows[i][2]) === String(data.time)) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "taken" })).setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["מזהה תור", "תאריך", "שעה", "שם לקוחה", "טלפון", "סוג טיפול", "מחיר", "סטטוס לקוחה", "הערות"]);
+    }
+    var safeName = String(data.clientName || "").slice(0, 60);
+    var safePhone = String(data.phone || "").slice(0, 20);
+    var safeNotes = String(data.notes || "").slice(0, 200);
+    sheet.appendRow([data.id, data.date, data.time, safeName, safePhone, data.service, data.price, data.clientType || "לקוחה", safeNotes]);
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}</pre>
+            </div>
+
+            <!-- Paste Web App URL -->
+            <div>
+                <label for="google-sheet-url-input" class="block font-bold text-stone-800 mb-1 text-sm">הדביקי כאן את כתובת ה-Web App URL מ-Google:</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="url" id="google-sheet-url-input" dir="ltr" placeholder="https://script.google.com/macros/s/..."
+                        class="flex-1 px-4 py-2.5 rounded-xl border border-[#E6D7CE] text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <button type="button" onclick="saveGoogleSheetUrl()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl shadow cursor-pointer">
+                        שמור וחבר
+                    </button>
                 </div>
             </div>
         </div>
@@ -868,10 +984,29 @@ function doGet(e) {
         const STORAGE_KEY = 'zehava_glow_bookings_v1';
         const SCHEDULE_KEY = 'zehava_glow_custom_schedule_v1';
         const SHEET_URL_KEY = 'zehava_glow_sheet_url';
-        const ADMIN_PIN = '1234';
+        // SHA-256 Hash for offline preview mode only ('1234'). When Google Sheet is connected, server-side PIN is enforced.
+        const OFFLINE_DEMO_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+
+        // Security Helper: Sanitize all user-supplied text before rendering into HTML (Prevents XSS)
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        async function sha256Hex(text) {
+            const data = new TextEncoder().encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
 
         // Application State
         let bookings = [];
+        let remoteOccupiedSlots = []; // [{ date, time }] fetched anonymously for client availability
+        let verifiedAdminPin = '';
         let customSchedules = {}; // { 'YYYY-MM-DD': { isOff: boolean, slots: ['09:00', ...] } }
         let selectedService = SERVICES[0];
         let selectedDate = '';
@@ -901,16 +1036,14 @@ function doGet(e) {
         function loadBookings() {
             const saved = localStorage.getItem(STORAGE_KEY);
             if (saved) {
-                bookings = JSON.parse(saved);
+                try {
+                    bookings = JSON.parse(saved);
+                } catch (e) {
+                    bookings = [];
+                }
             } else {
-                // Default sample bookings so user can immediately see Disabled slots
-                const today = getTodayStr(0);
-                const tomorrow = getTodayStr(1);
-                bookings = [
-                    { id: 101, date: today, time: '10:30', clientName: 'שירה כהן', phone: '052-4412398', service: 'לק ג\'ל + מבנה אנטומי', price: 130, notes: 'פרנץ\' עדין' },
-                    { id: 102, date: today, time: '15:00', clientName: 'מאיה אברהם', phone: '054-8891234', service: 'מילוי לבנייה + לק ג\'ל', price: 160, notes: '' },
-                    { id: 103, date: tomorrow, time: '12:00', clientName: 'ליאור מזרחי', phone: '050-7765432', service: 'בניית ציפורניים חדשה (ג\'ל / פוליג\'ל)', price: 250, notes: 'אורך בינוני' }
-                ];
+                // Clean production start: no fake client names or phone numbers exposed
+                bookings = [];
                 saveBookingsToStorage();
             }
         }
@@ -928,6 +1061,24 @@ function doGet(e) {
 
         function saveCustomSchedules() {
             localStorage.setItem(SCHEDULE_KEY, JSON.stringify(customSchedules));
+        }
+
+        async function syncScheduleDateToSheet(dateStr, payload) {
+            if (!googleSheetUrl || !verifiedAdminPin) return;
+            try {
+                await fetch(googleSheetUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'save_schedule',
+                        pin: verifiedAdminPin,
+                        date: dateStr,
+                        ...payload
+                    })
+                });
+            } catch (e) {
+                console.error('Schedule sync error:', e);
+            }
         }
 
         function getConfiguredSlotsForDate(dateStr) {
@@ -1099,9 +1250,15 @@ function doGet(e) {
             const container = document.getElementById('slots-grid');
             container.innerHTML = '';
 
-            const takenTimes = bookings
+            const localTaken = bookings
                 .filter(b => b.date === selectedDate)
                 .map(b => b.time);
+
+            const remoteTaken = remoteOccupiedSlots
+                .filter(s => s.date === selectedDate)
+                .map(s => s.time);
+
+            const takenTimes = Array.from(new Set([...localTaken, ...remoteTaken]));
 
             // Only show slots that Zehava opened AND are NOT taken!
             const configuredSlots = getConfiguredSlotsForDate(selectedDate);
@@ -1143,7 +1300,7 @@ function doGet(e) {
 
         function updateSummaryBox() {
             document.getElementById('summary-service').textContent = selectedService.name;
-            document.getElementById('summary-duration').textContent = `(${selectedService.duration} דקות)`;
+            document.getElementById('summary-duration').innerHTML = `<i class="fa-regular fa-clock ml-1"></i>${selectedService.duration} דקות`;
             document.getElementById('summary-date').textContent = formatHebrewDate(selectedDate);
             document.getElementById('summary-price').textContent = `₪${selectedService.price}`;
 
@@ -1153,24 +1310,30 @@ function doGet(e) {
                 timeEl.className = 'inline-block font-extrabold text-white bg-brand-pink px-3 py-1 rounded-xl text-sm leading-none shadow-sm';
             } else {
                 timeEl.textContent = 'טרם נבחרה שעה';
-                timeEl.className = 'inline-block font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-xl text-xs leading-none';
+                timeEl.className = 'inline-block font-bold text-stone-500 bg-stone-200 px-3 py-1 rounded-xl text-xs leading-none';
             }
         }
 
-        function handleBookingSubmit(e) {
+        async function handleBookingSubmit(e) {
             e.preventDefault();
             if (!selectedTime) {
                 showToast('אנא בחרי שעה פנויה מתוך היומן לפני אישור התור!', 'error');
                 return;
             }
 
-            const clientName = document.getElementById('client-name').value.trim();
-            const phone = document.getElementById('client-phone').value.trim();
-            const notes = document.getElementById('client-notes').value.trim();
+            const clientName = document.getElementById('client-name').value.trim().slice(0, 60);
+            const phone = document.getElementById('client-phone').value.trim().slice(0, 20);
+            const notes = document.getElementById('client-notes').value.trim().slice(0, 200);
             const cleanTargetPhone = normalizePhone(phone);
 
-            // 1. Prevent double booking the exact same time slot
-            const isStillTaken = bookings.some(b => b.date === selectedDate && b.time === selectedTime);
+            if (cleanTargetPhone.length < 9) {
+                showToast('אנא הזיני מספר טלפון נייד תקין (9-10 ספרות)', 'error');
+                return;
+            }
+
+            // 1. Prevent double booking the exact same time slot locally or remotely
+            const isStillTaken = bookings.some(b => b.date === selectedDate && b.time === selectedTime) ||
+                                 remoteOccupiedSlots.some(s => s.date === selectedDate && s.time === selectedTime);
             if (isStillTaken) {
                 showToast('אופס! השעה הזו נתפסה הרגע. בחרי שעה אחרת.', 'error');
                 renderTimeSlots();
@@ -1203,10 +1366,18 @@ function doGet(e) {
                 notes
             };
 
+            // Verify & write to Google Sheet first if connected (prevents race-condition double booking)
+            const sheetResult = await sendBookingToGoogleSheet(newBooking);
+            if (sheetResult === 'taken') {
+                showToast('אופס! לקוחה אחרת תפסה את השעה הזו הרגע. בחרי שעה פנויה אחרת.', 'error');
+                await syncWithGoogleSheets(false);
+                return;
+            }
+
             bookings.push(newBooking);
+            remoteOccupiedSlots.push({ date: newBooking.date, time: newBooking.time });
             lastCreatedBooking = newBooking;
             saveBookingsToStorage();
-            sendBookingToGoogleSheet(newBooking);
 
             document.getElementById('success-client-name').textContent = clientName;
             document.getElementById('success-service').textContent = selectedService.name;
@@ -1256,6 +1427,7 @@ function doGet(e) {
             const todayStr = getTodayStr(0);
             const futureAppts = clientHistory.filter(b => b.date >= todayStr);
             const sameDateAppt = futureAppts.find(b => b.date === selectedDate);
+            const safeClientName = escapeHTML(latestRecord.clientName);
 
             banner.classList.remove('hidden');
 
@@ -1264,10 +1436,10 @@ function doGet(e) {
                 banner.innerHTML = `
                     <div class="flex items-center gap-2 font-bold text-sm text-amber-900">
                         <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
-                        <span>שימי לב ${latestRecord.clientName}, כבר קיים לך תור ביום זה!</span>
+                        <span>שימי לב ${safeClientName}, כבר קיים לך תור ביום זה!</span>
                     </div>
                     <p class="text-xs leading-relaxed">
-                        יש לך תור בתאריך <strong>${formatHebrewDate(sameDateAppt.date)}</strong> בשעה <strong>${sameDateAppt.time}</strong> (${sameDateAppt.service}).
+                        יש לך תור בתאריך <strong>${escapeHTML(formatHebrewDate(sameDateAppt.date))}</strong> בשעה <strong>${escapeHTML(sameDateAppt.time)}</strong> (${escapeHTML(sameDateAppt.service)}).
                         כדי למנוע כפילות, לא ניתן לקבוע תור נוסף לאותו היום.
                     </p>
                     <button type="button" onclick="openMyAppointmentsModal()" class="text-xs font-extrabold underline text-brand-pink cursor-pointer">
@@ -1278,7 +1450,7 @@ function doGet(e) {
                 const futureListHtml = futureAppts.length > 0
                     ? `<div class="mt-2 pt-2 border-t border-[#E6D7CE] text-xs space-y-1">
                         <span class="font-bold text-stone-700 block">התורים העתידיים שכבר שמורים לך (לא יידרסו):</span>
-                        ${futureAppts.map(a => `<div class="flex items-center justify-between bg-white/80 px-2.5 py-1 rounded-lg"><span>${formatHebrewDate(a.date)} • ${a.service}</span><strong class="text-brand-pink">${a.time}</strong></div>`).join('')}
+                        ${futureAppts.map(a => `<div class="flex items-center justify-between bg-white/80 px-2.5 py-1 rounded-lg"><span>${escapeHTML(formatHebrewDate(a.date))} • ${escapeHTML(a.service)}</span><strong class="text-brand-pink">${escapeHTML(a.time)}</strong></div>`).join('')}
                        </div>`
                     : '';
 
@@ -1287,7 +1459,7 @@ function doGet(e) {
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 font-bold text-sm text-brand-dark">
                             <i class="fa-solid fa-heart text-brand-pink"></i>
-                            <span>איזה כיף שחזרת אלינו, ${latestRecord.clientName}!</span>
+                            <span>איזה כיף שחזרת אלינו, ${safeClientName}!</span>
                         </div>
                         <span class="text-[11px] font-bold bg-white text-brand-pink px-2.5 py-0.5 rounded-full border border-[#E6D7CE]">לקוחה חוזרת</span>
                     </div>
@@ -1314,33 +1486,46 @@ function doGet(e) {
 
         function openMyAppointmentsModal() {
             pendingCancelBookingId = null;
+            document.getElementById('my-appointments-results').innerHTML = '';
             document.getElementById('my-appointments-modal').classList.remove('hidden');
-            const savedPhone = document.getElementById('client-phone')?.value || '';
-            if (savedPhone) {
-                document.getElementById('lookup-phone-input').value = savedPhone;
-                renderClientLookupResults(savedPhone);
-            }
         }
 
         function closeMyAppointmentsModal() {
-            pendingCancelBookingId = null;
             document.getElementById('my-appointments-modal').classList.add('hidden');
         }
 
-        function searchClientAppointments(e) {
+        function handleLookupMyAppointments(e) {
             e.preventDefault();
             pendingCancelBookingId = null;
-            const phoneVal = document.getElementById('lookup-phone-input').value.trim();
-            renderClientLookupResults(phoneVal);
+            const rawPhone = document.getElementById('lookup-phone-input').value.trim();
+            renderClientLookupResults(rawPhone);
         }
 
-        function renderClientLookupResults(rawPhone) {
+        async function renderClientLookupResults(rawPhone) {
             const container = document.getElementById('my-appointments-results');
             const targetPhone = normalizePhone(rawPhone);
 
             if (targetPhone.length < 7) {
                 container.innerHTML = `<p class="text-center text-xs text-rose-600 font-bold py-3">אנא הזיני מספר טלפון תקין.</p>`;
                 return;
+            }
+
+            // If connected to Google Sheets, fetch this client's bookings securely by phone
+            if (googleSheetUrl) {
+                container.innerHTML = `<p class="text-center text-xs text-stone-500 py-4"><i class="fa-solid fa-spinner fa-spin ml-1"></i> מחפש תורים ביומן...</p>`;
+                try {
+                    const sep = googleSheetUrl.includes('?') ? '&' : '?';
+                    const res = await fetch(`${googleSheetUrl}${sep}mode=my_appts&phone=${encodeURIComponent(targetPhone)}`);
+                    const data = await res.json();
+                    if (data && Array.isArray(data.bookings)) {
+                        // Merge remote client bookings into local view without exposing other clients
+                        const otherLocal = bookings.filter(b => normalizePhone(b.phone) !== targetPhone);
+                        bookings = [...otherLocal, ...data.bookings];
+                        saveBookingsToStorage();
+                    }
+                } catch (err) {
+                    console.log('Lookup fallback to local cache');
+                }
             }
 
             const todayStr = getTodayStr(0);
@@ -1361,39 +1546,41 @@ function doGet(e) {
 
             container.innerHTML = '';
             matched.forEach(b => {
-                const isConfirming = pendingCancelBookingId === b.id;
+                const isConfirming = String(pendingCancelBookingId) === String(b.id);
                 const waCancelText = encodeURIComponent(`היי זהבה, נאלצת לבטל את התור שלי בתאריך ${formatHebrewDate(b.date)} בשעה ${b.time} (${b.service}). תודה!`);
+                const safeId = escapeHTML(b.id);
+                const safePhoneAttr = escapeHTML(rawPhone);
 
                 const card = document.createElement('div');
                 card.className = 'bg-[#F8F3F0] rounded-2xl p-4 border border-[#E6D7CE] space-y-3';
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <span class="text-xs text-stone-500 block">שלום ${b.clientName},</span>
-                            <h4 class="font-bold text-brand-dark text-sm sm:text-base">${b.service}</h4>
+                            <span class="text-xs text-stone-500 block">שלום ${escapeHTML(b.clientName)},</span>
+                            <h4 class="font-bold text-brand-dark text-sm sm:text-base">${escapeHTML(b.service)}</h4>
                             <div class="flex items-center gap-2 mt-1">
-                                <span class="text-xs font-bold text-stone-700">${formatHebrewDate(b.date)}</span>
-                                <span class="bg-brand-pink text-white text-xs font-extrabold px-2.5 py-0.5 rounded-lg">${b.time}</span>
+                                <span class="text-xs font-bold text-stone-700">${escapeHTML(formatHebrewDate(b.date))}</span>
+                                <span class="bg-brand-pink text-white text-xs font-extrabold px-2.5 py-0.5 rounded-lg">${escapeHTML(b.time)}</span>
                             </div>
                         </div>
-                        <span class="font-display font-extrabold text-brand-pink text-lg">₪${b.price}</span>
+                        <span class="font-display font-extrabold text-brand-pink text-lg">₪${escapeHTML(b.price)}</span>
                     </div>
 
                     ${isConfirming ? `
                         <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 space-y-2.5">
                             <p class="text-xs font-bold text-rose-800">בטוחה שברצונך לבטל תור זה? השעה תיפתח מחדש ביומן.</p>
                             <div class="flex flex-wrap gap-2">
-                                <button type="button" onclick="confirmClientCancel(${b.id}, '${rawPhone}')" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl cursor-pointer">
+                                <button type="button" onclick="confirmClientCancel('${safeId}', '${safePhoneAttr}')" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl cursor-pointer">
                                     כן, בטלי את התור
                                 </button>
-                                <button type="button" onclick="pendingCancelBookingId = null; renderClientLookupResults('${rawPhone}')" class="bg-white hover:bg-stone-100 text-stone-700 font-bold text-xs py-2.5 px-3 rounded-xl border border-stone-200 cursor-pointer">
+                                <button type="button" onclick="pendingCancelBookingId = null; renderClientLookupResults('${safePhoneAttr}')" class="bg-white hover:bg-stone-100 text-stone-700 font-bold text-xs py-2.5 px-3 rounded-xl border border-stone-200 cursor-pointer">
                                     השאירי תור
                                 </button>
                             </div>
                         </div>
                     ` : `
                         <div class="flex flex-wrap items-center gap-2 pt-1">
-                            <button type="button" onclick="pendingCancelBookingId = ${b.id}; renderClientLookupResults('${rawPhone}')" class="flex-1 bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer">
+                            <button type="button" onclick="pendingCancelBookingId = '${safeId}'; renderClientLookupResults('${safePhoneAttr}')" class="flex-1 bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer">
                                 <i class="fa-solid fa-trash-can"></i> ביטול תור
                             </button>
                             <a href="https://wa.me/972500000000?text=${waCancelText}" target="_blank" class="bg-[#25D366]/15 hover:bg-[#25D366]/25 text-emerald-800 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
@@ -1406,9 +1593,14 @@ function doGet(e) {
             });
         }
 
-        function confirmClientCancel(bookingId, rawPhone) {
-            const canceled = bookings.find(b => b.id === bookingId);
-            bookings = bookings.filter(b => b.id !== bookingId);
+        async function confirmClientCancel(bookingId, rawPhone) {
+            const canceled = bookings.find(b => String(b.id) === String(bookingId));
+            await deleteBookingFromGoogleSheet(bookingId, { phone: normalizePhone(rawPhone) });
+
+            bookings = bookings.filter(b => String(b.id) !== String(bookingId));
+            if (canceled) {
+                remoteOccupiedSlots = remoteOccupiedSlots.filter(s => !(s.date === canceled.date && s.time === canceled.time));
+            }
             pendingCancelBookingId = null;
             saveBookingsToStorage();
             renderTimeSlots();
@@ -1482,29 +1674,29 @@ function doGet(e) {
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            showToast('קובץ היומן ירד! פתחי אותו כדי להוסיף תזכורת לנייד', 'success');
+            showToast('קובץ היומן ירד! פתחי אותו להוספת תזכורת לנייד', 'success');
         }
 
-        // --- 6. VIEW SWITCHING & ADMIN DASHBOARD ---
+        // --- 6. VIEW SWITCHER & ADMIN DASHBOARD ---
         function switchMode(mode) {
-            const viewClient = document.getElementById('view-client');
-            const viewAdmin = document.getElementById('view-admin');
+            const clientView = document.getElementById('view-client');
+            const adminView = document.getElementById('view-admin');
             const tabClient = document.getElementById('tab-client');
             const tabAdmin = document.getElementById('tab-admin');
 
             if (mode === 'client') {
-                viewClient.classList.remove('hidden');
-                viewAdmin.classList.add('hidden');
+                clientView.classList.remove('hidden');
+                adminView.classList.add('hidden');
                 tabClient.className = 'flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 bg-white text-brand-pink shadow-sm cursor-pointer';
                 tabAdmin.className = 'flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-stone-600 hover:text-brand-purple relative cursor-pointer';
+                renderDatesStrip();
                 renderTimeSlots();
             } else {
-                viewClient.classList.add('hidden');
-                viewAdmin.classList.remove('hidden');
+                clientView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                document.getElementById('admin-badge').classList.add('hidden');
                 tabAdmin.className = 'flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 bg-white text-brand-purple shadow-sm relative cursor-pointer';
                 tabClient.className = 'flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-stone-600 hover:text-brand-pink cursor-pointer';
-                document.getElementById('admin-badge').classList.add('hidden');
-
                 if (isAdminUnlocked) {
                     renderAdminTable();
                     renderAdminScheduleEditor();
@@ -1512,18 +1704,55 @@ function doGet(e) {
             }
         }
 
-        function unlockAdmin(e) {
+        async function unlockAdmin(e) {
             e.preventDefault();
-            const pin = document.getElementById('admin-pin-input').value;
-            if (pin === ADMIN_PIN) {
+            const pin = document.getElementById('admin-pin-input').value.trim();
+
+            // 1. Server-side verification when Google Sheet is connected (No hardcoded password in HTML!)
+            if (googleSheetUrl) {
+                try {
+                    const sep = googleSheetUrl.includes('?') ? '&' : '?';
+                    const res = await fetch(`${googleSheetUrl}${sep}mode=admin&pin=${encodeURIComponent(pin)}`);
+                    const data = await res.json();
+                    if (data && data.status === 'ok') {
+                        verifiedAdminPin = pin;
+                        isAdminUnlocked = true;
+                        if (Array.isArray(data.bookings)) {
+                            bookings = data.bookings;
+                            saveBookingsToStorage();
+                        }
+                        if (data.schedules && typeof data.schedules === 'object') {
+                            customSchedules = { ...customSchedules, ...data.schedules };
+                            saveCustomSchedules();
+                        }
+                        document.getElementById('admin-lock-screen').classList.add('hidden');
+                        document.getElementById('admin-dashboard-content').classList.remove('hidden');
+                        renderAdminTable();
+                        renderAdminScheduleEditor();
+                        showToast('ברוכה הבאה זהבה! היומן המאובטח פתוח', 'success');
+                        return;
+                    } else if (data && data.status === 'unauthorized') {
+                        showToast('קוד גישה שגוי (או שטרם הוחלף קוד ברירת המחדל ב-Apps Script)', 'error');
+                        return;
+                    }
+                } catch (err) {
+                    showToast('שגיאת חיבור לגליון Google Sheets', 'error');
+                    return;
+                }
+            }
+
+            // 2. Offline / Preview Mode fallback (only active before Google Sheet URL is linked)
+            const enteredHash = await sha256Hex(pin);
+            if (enteredHash === OFFLINE_DEMO_HASH) {
+                verifiedAdminPin = pin;
                 isAdminUnlocked = true;
                 document.getElementById('admin-lock-screen').classList.add('hidden');
                 document.getElementById('admin-dashboard-content').classList.remove('hidden');
                 renderAdminTable();
                 renderAdminScheduleEditor();
-                showToast('ברוכה הבאה זהבה! היומן פתוח למעקב', 'success');
+                showToast('נכנסת למצב הדגמה מקומי — מומלץ לחבר Google Sheet להגנה מלאה', 'success');
             } else {
-                showToast('קוד גישה שגוי (נסי 1234)', 'error');
+                showToast('קוד גישה שגוי', 'error');
             }
         }
 
@@ -1571,15 +1800,17 @@ function doGet(e) {
             const isOff = document.getElementById('admin-day-off-toggle').checked;
             const currentSlots = customSchedules[targetDate]?.slots || [...DAILY_TIME_SLOTS];
 
-            customSchedules[targetDate] = {
+            const updated = {
                 isOff: isOff,
                 slots: isOff ? [] : (currentSlots.length > 0 ? currentSlots : [...DAILY_TIME_SLOTS])
             };
+            customSchedules[targetDate] = updated;
             saveCustomSchedules();
+            syncScheduleDateToSheet(targetDate, updated);
             renderAdminScheduleEditor();
             renderDatesStrip();
             renderTimeSlots();
-            showToast(isOff ? 'היום סומן כיום חופש ונסגר באתר' : 'היום נפתח מחדש לקביעת תורים', 'success');
+            showToast(isOff ? 'היום סומן כיום חופש ונסגר בכל המכשירים' : 'היום נפתח מחדש לקביעת תורים', 'success');
         }
 
         function toggleAdminHourSlot(targetDate, hour) {
@@ -1594,35 +1825,55 @@ function doGet(e) {
                 currentSlots.push(hour);
             }
 
-            customSchedules[targetDate] = {
+            const updated = {
                 isOff: false,
                 slots: currentSlots.sort()
             };
+            customSchedules[targetDate] = updated;
             saveCustomSchedules();
+            syncScheduleDateToSheet(targetDate, updated);
             renderAdminScheduleEditor();
             renderDatesStrip();
             renderTimeSlots();
-            showToast('השעות עודכנו מיד באתר הלקוחות', 'success');
+            showToast('השעות עודכנו מיד באתר הלקוחות ובגליון', 'success');
         }
 
         function applySchedulePreset(type) {
             const targetDate = document.getElementById('admin-schedule-date').value;
-            if (type === 'short') {
-                // 3 hours morning/afternoon shift
-                customSchedules[targetDate] = { isOff: false, slots: ['09:00', '10:30', '12:00'] };
-                showToast('הוגדר יום קצר (3 שעות)', 'success');
-            } else if (type === 'full') {
-                // 10 hours full day shift
-                customSchedules[targetDate] = { isOff: false, slots: ['09:00', '10:30', '12:00', '13:30', '15:00', '16:30', '18:00', '19:30'] };
-                showToast('הוגדר יום מלא (10 שעות)', 'success');
-            } else {
+            if (type === 'reset') {
                 delete customSchedules[targetDate];
+                syncScheduleDateToSheet(targetDate, { reset: true });
                 showToast('היום הוחזר לברירת המחדל', 'success');
             }
             saveCustomSchedules();
             renderAdminScheduleEditor();
             renderDatesStrip();
             renderTimeSlots();
+        }
+
+        function applyCustomTimeRange() {
+            const targetDate = document.getElementById('admin-schedule-date').value;
+            const startHour = document.getElementById('admin-range-start').value;
+            const endHour = document.getElementById('admin-range-end').value;
+
+            if (startHour >= endHour) {
+                showToast('שעת הסיום חייבת להיות מאוחרת משעת ההתחלה', 'error');
+                return;
+            }
+
+            const selectedSlots = DAILY_TIME_SLOTS.filter(h => h >= startHour && h <= endHour);
+            if (!selectedSlots.includes(startHour)) {
+                selectedSlots.unshift(startHour);
+            }
+
+            const updated = { isOff: false, slots: Array.from(new Set(selectedSlots)).sort() };
+            customSchedules[targetDate] = updated;
+            saveCustomSchedules();
+            syncScheduleDateToSheet(targetDate, updated);
+            renderAdminScheduleEditor();
+            renderDatesStrip();
+            renderTimeSlots();
+            showToast(`נפתחו ${updated.slots.length} תורים בין ${startHour} ל-${endHour}`, 'success');
         }
 
         function addCustomHourToDate() {
@@ -1639,12 +1890,14 @@ function doGet(e) {
             if (!currentSlots.includes(customHour)) {
                 currentSlots.push(customHour);
             }
-            customSchedules[targetDate] = {
+            const updated = {
                 isOff: false,
                 slots: currentSlots.sort()
             };
+            customSchedules[targetDate] = updated;
             document.getElementById('admin-custom-hour-input').value = '';
             saveCustomSchedules();
+            syncScheduleDateToSheet(targetDate, updated);
             renderAdminScheduleEditor();
             renderDatesStrip();
             renderTimeSlots();
@@ -1671,6 +1924,11 @@ function doGet(e) {
                 emptyMsg.classList.add('hidden');
                 filtered.forEach(b => {
                     const cleanPhone = String(b.phone).replace(/[^0-9]/g, '').replace(/^0/, '972');
+                    const safeName = escapeHTML(b.clientName);
+                    const safePhone = escapeHTML(b.phone);
+                    const safeService = escapeHTML(b.service);
+                    const safeNotes = escapeHTML(b.notes || '-');
+                    const safeId = escapeHTML(b.id);
 
                     // Desktop Table Row
                     const returningBadge = b.isReturning
@@ -1680,19 +1938,19 @@ function doGet(e) {
                     const tr = document.createElement('tr');
                     tr.className = 'hover:bg-[#F8F3F0] transition';
                     tr.innerHTML = `
-                        <td class="py-3.5 px-4 font-bold text-brand-dark">${formatHebrewDate(b.date)}</td>
-                        <td class="py-3.5 px-4"><span class="bg-[#F6EFEA] text-brand-pink font-extrabold px-2.5 py-1 rounded-lg">${b.time}</span></td>
-                        <td class="py-3.5 px-4 font-bold text-brand-dark">${b.clientName}${returningBadge}</td>
-                        <td class="py-3.5 px-4 text-stone-600" dir="ltr">${b.phone}</td>
-                        <td class="py-3.5 px-4 text-brand-purple font-medium">${b.service}</td>
-                        <td class="py-3.5 px-4 font-bold text-emerald-600">₪${b.price}</td>
-                        <td class="py-3.5 px-4 text-stone-500 text-xs">${b.notes || '-'}</td>
+                        <td class="py-3.5 px-4 font-bold text-brand-dark">${escapeHTML(formatHebrewDate(b.date))}</td>
+                        <td class="py-3.5 px-4"><span class="bg-[#F6EFEA] text-brand-pink font-extrabold px-2.5 py-1 rounded-lg">${escapeHTML(b.time)}</span></td>
+                        <td class="py-3.5 px-4 font-bold text-brand-dark">${safeName}${returningBadge}</td>
+                        <td class="py-3.5 px-4 text-stone-600" dir="ltr">${safePhone}</td>
+                        <td class="py-3.5 px-4 text-brand-purple font-medium">${safeService}</td>
+                        <td class="py-3.5 px-4 font-bold text-emerald-600">₪${escapeHTML(b.price)}</td>
+                        <td class="py-3.5 px-4 text-stone-500 text-xs">${safeNotes}</td>
                         <td class="py-3.5 px-4 text-center">
                             <div class="flex items-center justify-center gap-2">
                                 <a href="https://wa.me/${cleanPhone}" target="_blank" title="שלחי וואטסאפ" class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 hover:bg-emerald-200 flex items-center justify-center">
                                     <i class="fa-brands fa-whatsapp"></i>
                                 </a>
-                                <button type="button" onclick="deleteBooking('${b.id}')" title="ביטול תור" class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 hover:bg-rose-200 flex items-center justify-center cursor-pointer">
+                                <button type="button" onclick="deleteBooking('${safeId}')" title="ביטול תור" class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 hover:bg-rose-200 flex items-center justify-center cursor-pointer">
                                     <i class="fa-solid fa-trash-can"></i>
                                 </button>
                             </div>
@@ -1706,27 +1964,27 @@ function doGet(e) {
                     mCard.innerHTML = `
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <span class="bg-brand-pink text-white font-extrabold text-xs px-2.5 py-1 rounded-lg">${b.time}</span>
-                                <span class="font-bold text-sm text-brand-dark">${formatHebrewDate(b.date)}</span>
+                                <span class="bg-brand-pink text-white font-extrabold text-xs px-2.5 py-1 rounded-lg">${escapeHTML(b.time)}</span>
+                                <span class="font-bold text-sm text-brand-dark">${escapeHTML(formatHebrewDate(b.date))}</span>
                             </div>
-                            <span class="font-display font-extrabold text-emerald-600 text-base">₪${b.price}</span>
+                            <span class="font-display font-extrabold text-emerald-600 text-base">₪${escapeHTML(b.price)}</span>
                         </div>
                         <div>
                             <div class="font-extrabold text-base text-brand-dark flex items-center flex-wrap gap-1.5">
-                                <span>${b.clientName}</span>
+                                <span>${safeName}</span>
                                 ${returningBadge}
                             </div>
-                            <div class="text-xs font-medium text-brand-purple mt-0.5">${b.service}</div>
-                            ${b.notes ? `<div class="text-xs text-stone-500 mt-1"><i class="fa-regular fa-comment-dots ml-1"></i>${b.notes}</div>` : ''}
+                            <div class="text-xs font-medium text-brand-purple mt-0.5">${safeService}</div>
+                            ${b.notes ? `<div class="text-xs text-stone-500 mt-1"><i class="fa-regular fa-comment-dots ml-1"></i>${escapeHTML(b.notes)}</div>` : ''}
                         </div>
                         <div class="flex items-center gap-2 pt-1">
-                            <a href="tel:${b.phone}" class="flex-1 py-2.5 px-3 rounded-xl bg-blue-50 text-blue-700 font-bold text-xs flex items-center justify-center gap-1.5">
+                            <a href="tel:${safePhone}" class="flex-1 py-2.5 px-3 rounded-xl bg-blue-50 text-blue-700 font-bold text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-phone"></i> התקשרי
                             </a>
                             <a href="https://wa.me/${cleanPhone}" target="_blank" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-50 text-emerald-700 font-bold text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-brands fa-whatsapp text-sm"></i> וואטסאפ
                             </a>
-                            <button type="button" onclick="deleteBooking('${b.id}')" class="py-2.5 px-3 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs flex items-center justify-center gap-1 cursor-pointer">
+                            <button type="button" onclick="deleteBooking('${safeId}')" class="py-2.5 px-3 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs flex items-center justify-center gap-1 cursor-pointer">
                                 <i class="fa-solid fa-trash-can"></i> בטל
                             </button>
                         </div>
@@ -1742,12 +2000,17 @@ function doGet(e) {
             const today = getTodayStr(0);
             document.getElementById('stat-total').textContent = bookings.length;
             document.getElementById('stat-today').textContent = bookings.filter(b => b.date === today).length;
-            const rev = bookings.reduce((sum, b) => sum + (Number(b.price) || 0), 0);
-            document.getElementById('stat-revenue').textContent = `₪${rev.toLocaleString()}`;
+            const totalRev = bookings.reduce((sum, b) => sum + (Number(b.price) || 0), 0);
+            document.getElementById('stat-revenue').textContent = `₪${totalRev}`;
         }
 
-        function deleteBooking(id) {
+        async function deleteBooking(id) {
+            const target = bookings.find(b => String(b.id) === String(id));
+            await deleteBookingFromGoogleSheet(id, { pin: verifiedAdminPin });
             bookings = bookings.filter(b => String(b.id) !== String(id));
+            if (target) {
+                remoteOccupiedSlots = remoteOccupiedSlots.filter(s => !(s.date === target.date && s.time === target.time));
+            }
             saveBookingsToStorage();
             renderAdminTable();
             renderTimeSlots();
@@ -1787,9 +2050,6 @@ function doGet(e) {
         function closeNewBookingPopup(goToAdmin) {
             document.getElementById('new-booking-popup').classList.add('hidden');
             if (goToAdmin) {
-                isAdminUnlocked = true;
-                document.getElementById('admin-lock-screen').classList.add('hidden');
-                document.getElementById('admin-dashboard-content').classList.remove('hidden');
                 switchMode('admin');
             }
         }
@@ -1865,16 +2125,32 @@ function doGet(e) {
         }
 
         async function sendBookingToGoogleSheet(booking) {
+            if (!googleSheetUrl) return 'local';
+            try {
+                // Using text/plain avoids CORS preflight while returning real JSON status from Apps Script
+                const res = await fetch(googleSheetUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(booking)
+                });
+                const result = await res.json();
+                return result.status || 'ok';
+            } catch (e) {
+                console.error('Sheet sync error:', e);
+                return 'error';
+            }
+        }
+
+        async function deleteBookingFromGoogleSheet(bookingId, authPayload) {
             if (!googleSheetUrl) return;
             try {
                 await fetch(googleSheetUrl, {
                     method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(booking)
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'delete', id: bookingId, ...authPayload })
                 });
             } catch (e) {
-                console.error('Sheet sync error:', e);
+                console.error('Sheet delete sync error:', e);
             }
         }
 
@@ -1884,14 +2160,37 @@ function doGet(e) {
                 return;
             }
             try {
-                const res = await fetch(googleSheetUrl);
-                const remoteData = await res.json();
-                if (Array.isArray(remoteData) && remoteData.length > 0) {
-                    bookings = remoteData;
-                    saveBookingsToStorage();
-                    renderTimeSlots();
-                    renderAdminTable();
-                    if (notifyUser) showToast('סונכרן בהצלחה מול Google Sheets!', 'success');
+                const sep = googleSheetUrl.includes('?') ? '&' : '?';
+                // If admin is unlocked, fetch full bookings; otherwise fetch ONLY anonymous occupied slots!
+                if (isAdminUnlocked && verifiedAdminPin) {
+                    const res = await fetch(`${googleSheetUrl}${sep}mode=admin&pin=${encodeURIComponent(verifiedAdminPin)}`);
+                    const data = await res.json();
+                    if (data && data.status === 'ok' && Array.isArray(data.bookings)) {
+                        bookings = data.bookings;
+                        saveBookingsToStorage();
+                        if (data.schedules && typeof data.schedules === 'object') {
+                            customSchedules = data.schedules;
+                            saveCustomSchedules();
+                        }
+                        renderDatesStrip();
+                        renderTimeSlots();
+                        renderAdminTable();
+                        renderAdminScheduleEditor();
+                        if (notifyUser) showToast('היומן סונכרן במלואו מול Google Sheets!', 'success');
+                    }
+                } else {
+                    const res = await fetch(`${googleSheetUrl}${sep}mode=slots`);
+                    const data = await res.json();
+                    if (data && data.status === 'ok' && Array.isArray(data.slots)) {
+                        remoteOccupiedSlots = data.slots;
+                        if (data.schedules && typeof data.schedules === 'object') {
+                            customSchedules = data.schedules;
+                            saveCustomSchedules();
+                        }
+                        renderDatesStrip();
+                        renderTimeSlots();
+                        if (notifyUser) showToast('השעות הפנויות עודכנו בזמן אמת!', 'success');
+                    }
                 }
             } catch (e) {
                 if (notifyUser) showToast('הנתונים עודכנו מהזיכרון המקומי', 'success');
