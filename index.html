@@ -151,6 +151,31 @@
             animation: none !important;
             transition: none !important;
         }
+        body.a11y-readable-font,
+        body.a11y-readable-font * {
+            font-family: Arial, Helvetica, sans-serif !important;
+            letter-spacing: 0.02em;
+        }
+        /* Keyboard Focus Ring (ת"י 5568) */
+        *:focus-visible {
+            outline: 3px solid #2563eb !important;
+            outline-offset: 2px !important;
+        }
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            right: 16px;
+            background: #1d4ed8;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            z-index: 100;
+            transition: top 0.2s;
+        }
+        .skip-link:focus {
+            top: 16px;
+        }
 
         /* Slide Transition Animation */
         .slide-panel {
@@ -164,11 +189,11 @@
 </head>
 <body class="text-gray-800 antialiased selection:bg-brand-pink selection:text-white flex flex-col min-h-screen">
 
-    <!-- Decorative Animated Background Blobs -->
-    <div class="blob w-96 h-96 bg-pink-300 top-[-10%] right-[-5%] animate-float"></div>
-    <div class="blob w-96 h-96 bg-purple-300 bottom-[-10%] left-[-5%] animate-float" style="animation-delay: 2s;"></div>
-    <div class="blob w-72 h-72 bg-amber-200 top-[40%] left-[25%] animate-float" style="animation-delay: 4s;"></div>
+    <!-- Skip to Main Content Link (חובה לפי תקן ישראלי 5568) -->
+    <a href="#view-client" class="skip-link">דלג לתוכן המרכזי</a>
 
+    <!-- Decorative Animated Background Blobs -->
+    <div class="blob w-96 h-96 bg-pink-300 top-[-10%] right-[-5%] animate-float" aria-hidden="true"></div>
     <!-- Top Navigation Bar -->
     <header class="glass-header sticky top-0 z-40 px-4 py-3 shadow-sm">
         <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
@@ -381,24 +406,24 @@
             <form id="client-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1">שם מלא *</label>
+                        <label for="client-name" class="block text-sm font-bold text-gray-700 mb-1">שם מלא *</label>
                         <div class="relative">
-                            <i class="fa-regular fa-user absolute right-3.5 top-3.5 text-pink-400"></i>
-                            <input type="text" id="client-name" required placeholder="לדוגמה: נועה לוי"
+                            <i class="fa-regular fa-user absolute right-3.5 top-3.5 text-pink-400" aria-hidden="true"></i>
+                            <input type="text" id="client-name" required aria-required="true" placeholder="לדוגמה: נועה לוי"
                                 class="w-full pr-10 pl-4 py-3 rounded-2xl border border-pink-200 bg-white/90 focus:outline-none focus:ring-2 focus:ring-brand-pink transition">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1">טלפון נייד *</label>
+                        <label for="client-phone" class="block text-sm font-bold text-gray-700 mb-1">טלפון נייד *</label>
                         <div class="relative">
-                            <i class="fa-solid fa-phone absolute right-3.5 top-3.5 text-pink-400"></i>
-                            <input type="tel" id="client-phone" required placeholder="050-0000000" dir="ltr"
+                            <i class="fa-solid fa-phone absolute right-3.5 top-3.5 text-pink-400" aria-hidden="true"></i>
+                            <input type="tel" id="client-phone" required aria-required="true" placeholder="050-0000000" dir="ltr"
                                 class="w-full pr-10 pl-4 py-3 rounded-2xl border border-pink-200 bg-white/90 text-right focus:outline-none focus:ring-2 focus:ring-brand-pink transition">
                         </div>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-bold text-gray-700 mb-1">הערות מיוחדות (אופציונלי)</label>
+                    <label for="client-notes" class="block text-sm font-bold text-gray-700 mb-1">הערות מיוחדות (אופציונלי)</label>
                     <input type="text" id="client-notes" placeholder="לדוגמה: ציפורן שבורה, מעוניינת בפרנץ' / קישוט מיוחד..."
                         class="w-full px-4 py-3 rounded-2xl border border-pink-200 bg-white/90 focus:outline-none focus:ring-2 focus:ring-brand-pink transition">
                 </div>
@@ -765,11 +790,53 @@ function doPost(e) {
                 <i class="fa-solid fa-pause-circle text-blue-600"></i> עצירת אנימציות ותנועה
             </button>
 
+            <button type="button" onclick="toggleA11yClass('a11y-readable-font')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-font text-blue-600"></i> גופן קריא (Arial)
+            </button>
+
+            <button type="button" onclick="openA11yStatement()" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-file-contract text-blue-600"></i> הצהרת נגישות (תקן 5568)
+            </button>
+
             <button type="button" onclick="resetAccessibility()" class="w-full text-center px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs mt-2 cursor-pointer">
                 <i class="fa-solid fa-rotate-left ml-1"></i> איפוס הגדרות נגישות
             </button>
         </div>
     </div>
+
+    <!-- Accessibility Statement Modal (חובה על פי החוק הישראלי) -->
+    <div id="a11y-statement-modal" role="dialog" aria-modal="true" aria-labelledby="a11y-statement-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 relative border-2 border-blue-600 shadow-2xl text-right space-y-3 my-8">
+            <button type="button" onclick="closeA11yStatement()" aria-label="סגור הצהרת נגישות" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="a11y-statement-title" class="font-display text-xl sm:text-2xl font-extrabold text-blue-900">
+                הצהרת נגישות – Zehava Glow
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                אנו בסטודיו <strong>Zehava Glow</strong> רואים חשיבות עליונה במתן שירות שוויוני, מכבד ונגיש לכלל הלקוחות, בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות, תשנ"ח-1998 ותקנות הנגישות (תקן ישראלי ת"י 5568 ברמת AA).
+            </p>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-gray-700 space-y-1">
+                <li><strong>התאמות מקלדת וקוראי מסך:</strong> אפשרות ניווט מלאה באמצעות מקש Tab, קישור דילוג לתוכן ותגיות ARIA.</li>
+                <li><strong>תפריט עזר חזותי:</strong> הגדלת גופנים, שינוי לגופן קריא (Arial), ניגודיות גבוהה, גווני אפור, הדגשת קישורים ועצירת אנימציות.</li>
+                <li><strong>נגישות פיזית בסטודיו:</strong> ניתן לתאם מראש הגעה נגישה וליווי אישי בתיאום טלפוני.</li>
+            </ul>
+            <div class="bg-blue-50 p-3.5 rounded-2xl text-xs text-blue-900 space-y-1">
+                <p class="font-bold">פרטי רכזת נגישות ופניות:</p>
+                <p>שם: זהבה | טלפון / וואטסאפ: 050-0000000 (יש לעדכן למספר הסטודיו)</p>
+                <p>תאריך עדכון ההצהרה: דצמבר 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with Accessibility Statement Link -->
+    <footer class="text-center py-4 px-4 text-xs text-gray-500 mt-auto">
+        <span>© 2026 Zehava Glow • בוטיק לבניית ציפורניים</span>
+        <span class="mx-2">|</span>
+        <button type="button" onclick="openA11yStatement()" class="underline hover:text-blue-700 font-semibold cursor-pointer">
+            הצהרת נגישות
+        </button>
+    </footer>
 
     <!-- ===================================================================== -->
     <!-- JAVASCRIPT LOGIC                                                      -->
@@ -1487,10 +1554,19 @@ function doPost(e) {
 
         function resetAccessibility() {
             document.documentElement.classList.remove('a11y-large-text', 'a11y-xlarge-text');
-            document.body.classList.remove('a11y-high-contrast', 'a11y-grayscale', 'a11y-highlight-links', 'a11y-stop-animations');
+            document.body.classList.remove('a11y-high-contrast', 'a11y-grayscale', 'a11y-highlight-links', 'a11y-stop-animations', 'a11y-readable-font');
             fontLevel = 0;
             document.getElementById('a11y-font-label').innerText = 'רגיל';
             showToast("הגדרות הנגישות אופסו.");
+        }
+
+        function openA11yStatement() {
+            document.getElementById('a11y-panel').classList.add('hidden');
+            document.getElementById('a11y-statement-modal').classList.remove('hidden');
+        }
+
+        function closeA11yStatement() {
+            document.getElementById('a11y-statement-modal').classList.add('hidden');
         }
     </script>
 </body>
