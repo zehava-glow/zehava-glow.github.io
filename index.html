@@ -361,18 +361,20 @@
             </div>
 
             <!-- Compact Summary Banner -->
-            <div class="bg-gradient-to-r from-pink-50 via-purple-50 to-pink-50 p-4 rounded-2xl border border-pink-200 mb-6 flex flex-wrap items-center justify-between gap-3">
-                <div>
+            <div class="bg-gradient-to-r from-pink-50 via-purple-50 to-pink-50 p-4 sm:p-5 rounded-2xl border border-pink-200 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="space-y-1">
                     <span class="text-xs text-gray-500 block">התור שבחרת:</span>
-                    <span id="summary-service" class="font-extrabold text-base text-brand-dark"></span>
-                    <span id="summary-duration" class="text-xs text-gray-500 mr-2"></span>
-                </div>
-                <div class="flex items-center gap-3">
-                    <div class="text-left">
-                        <span id="summary-date" class="block text-xs font-bold text-gray-700"></span>
-                        <span id="summary-time" class="inline-block font-extrabold text-white bg-brand-pink px-3 py-0.5 rounded-lg text-sm mt-0.5"></span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="summary-service" class="font-extrabold text-base text-brand-dark"></span>
+                        <span id="summary-duration" class="text-xs text-gray-500"></span>
                     </div>
-                    <span id="summary-price" class="font-display text-2xl font-extrabold text-brand-pink bg-white px-3.5 py-2 rounded-xl shadow-sm"></span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex flex-col items-end gap-1.5">
+                        <span id="summary-date" class="text-xs font-bold text-gray-700 leading-none"></span>
+                        <span id="summary-time" class="inline-block font-extrabold text-white bg-brand-pink px-3 py-1 rounded-xl text-sm leading-none shadow-sm"></span>
+                    </div>
+                    <span id="summary-price" class="font-display text-2xl font-extrabold text-brand-pink bg-white px-4 py-2.5 rounded-xl shadow-sm"></span>
                 </div>
             </div>
 
@@ -1061,10 +1063,10 @@ function doPost(e) {
             const timeEl = document.getElementById('summary-time');
             if (selectedTime) {
                 timeEl.innerText = selectedTime;
-                timeEl.className = "font-extrabold text-white bg-brand-pink px-3 py-1 rounded-xl shadow-sm";
+                timeEl.className = "inline-block font-extrabold text-white bg-brand-pink px-3 py-1 rounded-xl text-sm leading-none shadow-sm";
             } else {
                 timeEl.innerText = "טרם נבחרה שעה";
-                timeEl.className = "font-bold text-brand-pink bg-pink-100 px-2.5 py-0.5 rounded-lg";
+                timeEl.className = "inline-block font-bold text-brand-pink bg-pink-100 px-2.5 py-1 rounded-lg text-xs leading-none";
             }
         }
 
