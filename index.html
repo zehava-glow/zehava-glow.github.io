@@ -112,9 +112,57 @@
             opacity: 0.55;
             pointer-events: none;
         }
+
+        /* Accessibility Modes */
+        html.a11y-large-text { font-size: 118%; }
+        html.a11y-xlarge-text { font-size: 132%; }
+        body.a11y-high-contrast {
+            background: #000000 !important;
+            color: #FFFF00 !important;
+        }
+        body.a11y-high-contrast .glass-card,
+        body.a11y-high-contrast .glass-header {
+            background: #111111 !important;
+            border: 2px solid #FFFF00 !important;
+            color: #FFFF00 !important;
+        }
+        body.a11y-high-contrast * {
+            color: #FFFF00 !important;
+            border-color: #FFFF00 !important;
+        }
+        body.a11y-high-contrast .btn-gradient {
+            background: #FFFF00 !important;
+            color: #000000 !important;
+        }
+        body.a11y-high-contrast .btn-gradient * {
+            color: #000000 !important;
+        }
+        body.a11y-grayscale {
+            filter: grayscale(100%);
+        }
+        body.a11y-highlight-links a,
+        body.a11y-highlight-links button {
+            outline: 2px dashed #FF2E93 !important;
+            outline-offset: 2px;
+        }
+        body.a11y-stop-animations *,
+        body.a11y-stop-animations *::before,
+        body.a11y-stop-animations *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        /* Slide Transition Animation */
+        .slide-panel {
+            animation: slideFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateX(-24px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
     </style>
 </head>
-<body class="text-gray-800 antialiased selection:bg-brand-pink selection:text-white">
+<body class="text-gray-800 antialiased selection:bg-brand-pink selection:text-white flex flex-col min-h-screen">
 
     <!-- Decorative Animated Background Blobs -->
     <div class="blob w-96 h-96 bg-pink-300 top-[-10%] right-[-5%] animate-float"></div>
@@ -123,72 +171,104 @@
 
     <!-- Top Navigation Bar -->
     <header class="glass-header sticky top-0 z-40 px-4 py-3 shadow-sm">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <!-- Brand Logo -->
-            <div class="flex items-center gap-3 cursor-pointer" onclick="switchMode('client')">
-                <div class="w-12 h-12 rounded-2xl btn-gradient flex items-center justify-center text-white shadow-lg transform -rotate-3">
-                    <i class="fa-solid fa-sparkles text-xl"></i>
+            <div class="flex items-center gap-3 cursor-pointer min-w-0" onclick="switchMode('client'); goToSlide(0);">
+                <div class="w-11 h-11 flex-shrink-0 rounded-2xl btn-gradient flex items-center justify-center text-white shadow-lg transform -rotate-3">
+                    <i class="fa-solid fa-sparkles text-lg"></i>
                 </div>
-                <div>
-                    <h1 class="font-display font-extrabold text-xl sm:text-2xl bg-clip-text text-transparent bg-gradient-to-l from-brand-pink via-brand-purple to-brand-dark">
+                <div class="min-w-0">
+                    <h1 class="font-display font-extrabold text-xl sm:text-2xl leading-tight bg-clip-text text-transparent bg-gradient-to-l from-brand-pink via-brand-purple to-brand-dark truncate">
                         Zehava Glow
                     </h1>
-                    <p class="text-xs sm:text-sm font-medium text-pink-600 -mt-1">זהבה • בוטיק לבניית ציפורניים</p>
+                    <p class="text-xs font-medium text-pink-600 mt-0.5 truncate">זהבה • בוטיק לבניית ציפורניים</p>
                 </div>
             </div>
 
             <!-- View Switcher Tabs -->
-            <div class="flex items-center bg-pink-100/80 p-1.5 rounded-2xl border border-pink-200 shadow-inner">
-                <button id="tab-client" onclick="switchMode('client')" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 bg-white text-brand-pink shadow-md">
-                    <i class="fa-regular fa-calendar-check"></i>
-                    <span>אתר לקוחות</span>
-                </button>
-                <button id="tab-admin" onclick="switchMode('admin')" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 text-gray-600 hover:text-brand-purple relative">
-                    <i class="fa-solid fa-crown"></i>
-                    <span>ניהול זהבה (אדמין)</span>
-                    <span id="admin-badge" class="hidden absolute -top-1 -left-1 w-5 h-5 bg-brand-pink text-white text-[11px] rounded-full flex items-center justify-center animate-bounce font-bold">!</span>
-                </button>
+            <div class="flex items-center gap-2">
+                <div class="flex items-center bg-pink-100/80 p-1 rounded-2xl border border-pink-200 shadow-inner">
+                    <button id="tab-client" onclick="switchMode('client')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 bg-white text-brand-pink shadow-md cursor-pointer">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>אתר לקוחות</span>
+                    </button>
+                    <button id="tab-admin" onclick="switchMode('admin')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-gray-600 hover:text-brand-purple relative cursor-pointer">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>ניהול זהבה</span>
+                        <span id="admin-badge" class="hidden absolute -top-1 -left-1 w-5 h-5 bg-brand-pink text-white text-[11px] rounded-full flex items-center justify-center animate-bounce font-bold">!</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
 
     <!-- ===================================================================== -->
-    <!-- 1. CLIENT BOOKING VIEW (אתר לקוחות)                                    -->
+    <!-- 1. CLIENT BOOKING VIEW (אינטראקטיבי ב-SLIDES)                         -->
     <!-- ===================================================================== -->
-    <main id="view-client" class="max-w-5xl mx-auto px-4 py-6 sm:py-10 transition-all duration-300">
+    <main id="view-client" class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-8 flex flex-col justify-center">
         
-        <!-- Hero Banner -->
-        <section class="glass-card rounded-3xl p-6 sm:p-10 mb-8 relative overflow-hidden border-2 border-white">
+        <!-- Slide Progress Stepper (Hidden on Welcome Slide 0) -->
+        <div id="slide-stepper" class="hidden mb-5">
+            <div class="glass-card rounded-2xl p-3 sm:px-6 flex items-center justify-between gap-2">
+                <button type="button" onclick="goToSlide(1)" class="step-dot flex items-center gap-2 text-xs sm:text-sm font-bold cursor-pointer" data-step="1">
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center bg-brand-pink text-white">1</span>
+                    <span class="hidden sm:inline">בחירת טיפול</span>
+                </button>
+                <div class="flex-1 h-1 bg-pink-200 rounded-full overflow-hidden">
+                    <div id="progress-bar-1" class="h-full bg-brand-pink w-0 transition-all duration-300"></div>
+                </div>
+                <button type="button" onclick="goToSlide(2)" class="step-dot flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-400 cursor-pointer" data-step="2">
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center bg-gray-200 text-gray-600">2</span>
+                    <span class="hidden sm:inline">תאריך ושעה</span>
+                </button>
+                <div class="flex-1 h-1 bg-pink-200 rounded-full overflow-hidden">
+                    <div id="progress-bar-2" class="h-full bg-brand-pink w-0 transition-all duration-300"></div>
+                </div>
+                <button type="button" onclick="goToSlide(3)" class="step-dot flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-400 cursor-pointer" data-step="3">
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center bg-gray-200 text-gray-600">3</span>
+                    <span class="hidden sm:inline">אישור ופרטים</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SLIDE 0: WELCOME HERO SLIDE -->
+        <section id="slide-0" class="slide-panel glass-card rounded-3xl p-7 sm:p-12 relative overflow-hidden border-2 border-white text-center md:text-right">
             <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-pink via-brand-gold to-brand-purple"></div>
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="text-center md:text-right space-y-3 max-w-xl">
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-pink-100 text-brand-pink border border-pink-200">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="space-y-4 max-w-xl">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-pink-100 text-brand-pink border border-pink-200">
                         <i class="fa-solid fa-wand-magic-sparkles"></i> קביעת תורים אונליין 24/7
                     </span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
                         הציפורניים שלך הולכות <span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-pink to-brand-purple">לזהור כמו יהלום!</span> 💅✨
                     </h2>
-                    <p class="text-gray-600 text-base sm:text-lg">
-                        ברוכה הבאה לסטודיו של <strong>זהבה</strong>. בחרי את הטיפול המושלם עבורך, בחרי יום ושעה פנויה ביומן, והתור שלך משוריין מיד!
+                    <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+                        ברוכה הבאה לסטודיו של <strong>זהבה</strong>. תוך 3 צעדים קצרים ופשוטים תבחרי טיפול, יום ושעה פנויה ביומן — והתור שלך משוריין מיד!
                     </p>
-                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2 text-sm text-gray-600">
-                        <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-xl shadow-sm"><i class="fa-solid fa-location-dot text-brand-pink"></i> סטודיו זהבה, מרכז העיר</span>
-                        <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-xl shadow-sm"><i class="fa-solid fa-star text-brand-gold"></i> 5.0 דירוג לקוחות</span>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1 text-xs sm:text-sm text-gray-600">
+                        <span class="flex items-center gap-1.5 bg-white/90 px-3.5 py-2 rounded-xl shadow-sm"><i class="fa-solid fa-location-dot text-brand-pink"></i> סטודיו זהבה, מרכז העיר</span>
+                        <span class="flex items-center gap-1.5 bg-white/90 px-3.5 py-2 rounded-xl shadow-sm"><i class="fa-solid fa-star text-brand-gold"></i> 5.0 דירוג לקוחות</span>
+                    </div>
+                    <div class="pt-3">
+                        <button type="button" onclick="goToSlide(1)" class="btn-gradient text-white font-display font-extrabold text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-xl inline-flex items-center gap-3 cursor-pointer">
+                            <span>התחילי לקבוע תור עכשיו</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
                     </div>
                 </div>
                 
                 <!-- Decorative Nail Art Showcase Card -->
-                <div class="relative w-44 h-44 sm:w-52 sm:h-52 flex-shrink-0">
-                    <div class="w-full h-full rounded-3xl bg-gradient-to-tr from-brand-pink via-purple-500 to-amber-300 p-1 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                        <div class="w-full h-full bg-white rounded-[22px] flex flex-col items-center justify-center p-4 text-center">
-                            <div class="text-5xl mb-2 animate-bounce">💅</div>
-                            <p class="font-display font-bold text-gray-800 text-lg">Zehava Studio</p>
+                <div class="relative w-48 h-48 sm:w-60 sm:h-60 flex-shrink-0">
+                    <div class="w-full h-full rounded-3xl bg-gradient-to-tr from-brand-pink via-purple-500 to-amber-300 p-1.5 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                        <div class="w-full h-full bg-white rounded-[20px] flex flex-col items-center justify-center p-4 text-center">
+                            <div class="text-6xl mb-3 animate-bounce">💅</div>
+                            <p class="font-display font-bold text-gray-800 text-xl">Zehava Studio</p>
                             <p class="text-xs text-pink-500 font-semibold mt-1">אקריל • ג'ל • נייל ארט</p>
-                            <div class="mt-3 flex gap-1">
-                                <span class="w-3 h-3 rounded-full bg-pink-400"></span>
-                                <span class="w-3 h-3 rounded-full bg-purple-400"></span>
-                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                                <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                            <div class="mt-3 flex gap-1.5">
+                                <span class="w-3.5 h-3.5 rounded-full bg-pink-400"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-purple-400"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-amber-400"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-rose-400"></span>
                             </div>
                         </div>
                     </div>
@@ -196,159 +276,182 @@
             </div>
         </section>
 
-        <!-- Step-by-Step Interactive Booking Form -->
-        <div id="booking-container" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- SLIDE 1: CHOOSE SERVICE -->
+        <section id="slide-1" class="hidden slide-panel glass-card rounded-3xl p-6 sm:p-8 border-2 border-white">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full btn-gradient text-white font-bold flex items-center justify-center shadow">1</span>
+                    <div>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-gray-800">בחרי סוג טיפול</h3>
+                        <p class="text-xs text-gray-500">לחצי על הטיפול הרצוי כדי להמשיך לבחירת מועד</p>
+                    </div>
+                </div>
+                <button type="button" onclick="goToSlide(0)" class="text-xs font-bold text-gray-500 hover:text-brand-pink px-3 py-1.5 rounded-xl bg-white/80 cursor-pointer">
+                    <i class="fa-solid fa-arrow-right ml-1"></i> חזרה
+                </button>
+            </div>
             
-            <!-- Left/Main Column: Steps 1, 2, 3 -->
-            <div class="lg:col-span-8 space-y-6">
+            <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                <!-- Rendered via JS -->
+            </div>
+
+            <div class="flex justify-end">
+                <button type="button" onclick="goToSlide(2)" class="btn-gradient text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl shadow-lg flex items-center gap-2 cursor-pointer">
+                    <span>המשך לבחירת תאריך ושעה</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: CHOOSE DATE & TIME -->
+        <section id="slide-2" class="hidden slide-panel glass-card rounded-3xl p-6 sm:p-8 border-2 border-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full btn-gradient text-white font-bold flex items-center justify-center shadow">2</span>
+                    <div>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-gray-800">בחרי תאריך ושעה</h3>
+                        <p class="text-xs text-brand-pink font-bold" id="slide2-service-reminder"></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 text-xs font-semibold">
+                    <span class="flex items-center gap-1 text-emerald-600"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> פנוי</span>
+                    <span class="flex items-center gap-1 text-gray-400"><span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span> תפוס</span>
+                </div>
+            </div>
+
+            <!-- Horizontal Date Strip -->
+            <label class="block text-sm font-bold text-gray-700 mb-2">בחרי יום פנוי:</label>
+            <div id="dates-strip" class="flex gap-2.5 overflow-x-auto pb-3 mb-5 snap-x">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Time Slots Grid -->
+            <div class="flex items-center justify-between mb-2">
+                <label class="block text-sm font-bold text-gray-700">שעות זמינות לתאריך <span id="selected-date-label" class="text-brand-pink"></span>:</label>
+                <button type="button" onclick="syncWithGoogleSheets(true)" class="text-xs text-purple-600 hover:underline flex items-center gap-1 cursor-pointer">
+                    <i class="fa-solid fa-rotate"></i> רענן זמינות
+                </button>
+            </div>
+            
+            <div id="slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                <!-- Rendered via JS -->
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-pink-100">
+                <button type="button" onclick="goToSlide(1)" class="bg-white hover:bg-gray-100 text-gray-700 font-bold px-5 py-3 rounded-2xl border border-gray-200 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-arrow-right"></i> חזרה לטיפולים
+                </button>
+                <button type="button" onclick="validateAndGoToSlide3()" class="btn-gradient text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl shadow-lg flex items-center gap-2 cursor-pointer">
+                    <span>המשך למילוי פרטים</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: CLIENT DETAILS & SUMMARY -->
+        <section id="slide-3" class="hidden slide-panel glass-card rounded-3xl p-6 sm:p-8 border-2 border-white">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full btn-gradient text-white font-bold flex items-center justify-center shadow">3</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-extrabold text-gray-800">פרטים אישיים ואישור סופי</h3>
+                </div>
+                <button type="button" onclick="goToSlide(2)" class="text-xs font-bold text-gray-500 hover:text-brand-pink px-3 py-1.5 rounded-xl bg-white/80 cursor-pointer">
+                    <i class="fa-solid fa-arrow-right ml-1"></i> שינוי שעה
+                </button>
+            </div>
+
+            <!-- Compact Summary Banner -->
+            <div class="bg-gradient-to-r from-pink-50 via-purple-50 to-pink-50 p-4 rounded-2xl border border-pink-200 mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs text-gray-500 block">התור שבחרת:</span>
+                    <span id="summary-service" class="font-extrabold text-base text-brand-dark"></span>
+                    <span id="summary-duration" class="text-xs text-gray-500 mr-2"></span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="text-left">
+                        <span id="summary-date" class="block text-xs font-bold text-gray-700"></span>
+                        <span id="summary-time" class="inline-block font-extrabold text-white bg-brand-pink px-3 py-0.5 rounded-lg text-sm mt-0.5"></span>
+                    </div>
+                    <span id="summary-price" class="font-display text-2xl font-extrabold text-brand-pink bg-white px-3.5 py-2 rounded-xl shadow-sm"></span>
+                </div>
+            </div>
+
+            <form id="client-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">שם מלא *</label>
+                        <div class="relative">
+                            <i class="fa-regular fa-user absolute right-3.5 top-3.5 text-pink-400"></i>
+                            <input type="text" id="client-name" required placeholder="לדוגמה: נועה לוי"
+                                class="w-full pr-10 pl-4 py-3 rounded-2xl border border-pink-200 bg-white/90 focus:outline-none focus:ring-2 focus:ring-brand-pink transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">טלפון נייד *</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-phone absolute right-3.5 top-3.5 text-pink-400"></i>
+                            <input type="tel" id="client-phone" required placeholder="050-0000000" dir="ltr"
+                                class="w-full pr-10 pl-4 py-3 rounded-2xl border border-pink-200 bg-white/90 text-right focus:outline-none focus:ring-2 focus:ring-brand-pink transition">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">הערות מיוחדות (אופציונלי)</label>
+                    <input type="text" id="client-notes" placeholder="לדוגמה: ציפורן שבורה, מעוניינת בפרנץ' / קישוט מיוחד..."
+                        class="w-full px-4 py-3 rounded-2xl border border-pink-200 bg-white/90 focus:outline-none focus:ring-2 focus:ring-brand-pink transition">
+                </div>
                 
-                <!-- STEP 1: Choose Service -->
-                <div class="glass-card rounded-3xl p-6">
-                    <div class="flex items-center gap-3 mb-4">
-                        <span class="w-8 h-8 rounded-full btn-gradient text-white font-bold flex items-center justify-center shadow">1</span>
-                        <h3 class="font-display text-xl font-bold text-gray-800">בחרי סוג טיפול</h3>
-                    </div>
-                    
-                    <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <!-- Rendered via JS -->
-                    </div>
+                <div class="flex items-center justify-between gap-3 pt-3">
+                    <button type="button" onclick="goToSlide(2)" class="bg-white hover:bg-gray-100 text-gray-700 font-bold px-5 py-4 rounded-2xl border border-gray-200 cursor-pointer">
+                        חזרה
+                    </button>
+                    <button type="submit" class="flex-1 btn-gradient text-white font-display font-bold text-lg py-4 rounded-2xl shadow-xl flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>אישור וקביעת תור אצל זהבה</span>
+                    </button>
                 </div>
+            </form>
+        </section>
 
-                <!-- STEP 2: Choose Date & Time (With Disabled Booked Slots!) -->
-                <div class="glass-card rounded-3xl p-6">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <div class="flex items-center gap-3">
-                            <span class="w-8 h-8 rounded-full btn-gradient text-white font-bold flex items-center justify-center shadow">2</span>
-                            <h3 class="font-display text-xl font-bold text-gray-800">בחרי תאריך ושעה</h3>
-                        </div>
-                        <div class="flex items-center gap-3 text-xs font-semibold">
-                            <span class="flex items-center gap-1 text-emerald-600"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> פנוי</span>
-                            <span class="flex items-center gap-1 text-gray-400"><span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span> תפוס (Disabled)</span>
-                        </div>
-                    </div>
-
-                    <!-- Horizontal Date Strip -->
-                    <label class="block text-sm font-semibold text-gray-600 mb-2">בחרי יום פנוי:</label>
-                    <div id="dates-strip" class="flex gap-2.5 overflow-x-auto pb-3 mb-5 snap-x">
-                        <!-- Rendered via JS -->
-                    </div>
-
-                    <!-- Time Slots Grid -->
-                    <div class="flex items-center justify-between mb-2">
-                        <label class="block text-sm font-semibold text-gray-600">שעות זמינות לתאריך <span id="selected-date-label" class="text-brand-pink font-bold"></span>:</label>
-                        <button onclick="syncWithGoogleSheets(true)" class="text-xs text-purple-600 hover:underline flex items-center gap-1">
-                            <i class="fa-solid fa-rotate"></i> רענן זמינות
-                        </button>
-                    </div>
-                    
-                    <div id="slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <!-- Rendered via JS -->
-                    </div>
-                </div>
-
-                <!-- STEP 3: Client Details -->
-                <div class="glass-card rounded-3xl p-6">
-                    <div class="flex items-center gap-3 mb-4">
-                        <span class="w-8 h-8 rounded-full btn-gradient text-white font-bold flex items-center justify-center shadow">3</span>
-                        <h3 class="font-display text-xl font-bold text-gray-800">הפרטים שלך</h3>
-                    </div>
-
-                    <form id="client-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-bold text-gray-700 mb-1">שם מלא *</label>
-                                <div class="relative">
-                                    <i class="fa-regular fa-user absolute right-3.5 top-3.5 text-pink-400"></i>
-                                    <input type="text" id="client-name" required placeholder="לדוגמה: נועה לוי"
-                                        class="w-full pr-10 pl-4 py-3 rounded-2xl border border-pink-200 bg-white/90 focus:outline-none focus:ring-2 focus:ring-brand-pink transition">
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-sm font-bold text-gray-700 mb-1">טלפון נייד *</label>
-                                <div class="relative">
-                                    <i class="fa-solid fa-phone absolute right-3.5 top-3.5 text-pink-400"></i>
-                                    <input type="tel" id="client-phone" required placeholder="050-0000000" dir="ltr"
-                                        class="w-full pr-10 pl-4 py-3 rounded-2xl border border-pink-200 bg-white/90 text-right focus:outline-none focus:ring-2 focus:ring-brand-pink transition">
-                                </div>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1">הערות מיוחדות (אופציונלי)</label>
-                            <input type="text" id="client-notes" placeholder="לדוגמה: ציפורן שבורה, מעוניינת בפרנץ' / קישוט מיוחד..."
-                                class="w-full px-4 py-3 rounded-2xl border border-pink-200 bg-white/90 focus:outline-none focus:ring-2 focus:ring-brand-pink transition">
-                        </div>
-                        
-                        <button type="submit" class="w-full btn-gradient text-white font-display font-bold text-lg py-4 rounded-2xl shadow-xl flex items-center justify-center gap-2 cursor-pointer mt-2">
-                            <i class="fa-solid fa-calendar-check"></i>
-                            <span>אישור וקביעת תור אצל זהבה</span>
-                        </button>
-                    </form>
-                </div>
-
-            </div>
-
-            <!-- Right/Summary Column -->
-            <div class="lg:col-span-4">
-                <div class="glass-card rounded-3xl p-6 sticky top-24 border-2 border-pink-200/70">
-                    <h4 class="font-display font-bold text-lg text-gray-800 border-b border-pink-100 pb-3 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-receipt text-brand-pink"></i> סיכום התור שלך
-                    </h4>
-
-                    <div class="space-y-4 text-sm">
-                        <div class="bg-pink-50/80 p-3.5 rounded-2xl">
-                            <span class="text-xs text-gray-500 block">טיפול נבחר:</span>
-                            <span id="summary-service" class="font-bold text-base text-brand-dark">בניית ציפורניים באקריל / ג'ל</span>
-                            <div class="flex justify-between items-center mt-1 text-xs font-semibold text-pink-600">
-                                <span id="summary-duration"><i class="fa-regular fa-clock"></i> 90 דקות</span>
-                                <span id="summary-price" class="text-base font-extrabold">₪220</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between py-2 border-b border-pink-100">
-                            <span class="text-gray-500"><i class="fa-regular fa-calendar text-brand-purple ml-1"></i> תאריך:</span>
-                            <span id="summary-date" class="font-bold text-gray-800">-</span>
-                        </div>
-
-                        <div class="flex items-center justify-between py-2 border-b border-pink-100">
-                            <span class="text-gray-500"><i class="fa-regular fa-clock text-brand-pink ml-1"></i> שעה:</span>
-                            <span id="summary-time" class="font-bold text-brand-pink bg-pink-100 px-2.5 py-0.5 rounded-lg">טרם נבחרה שעה</span>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 bg-gradient-to-r from-amber-50 to-pink-50 p-3.5 rounded-2xl border border-amber-200/60 text-xs text-gray-600 space-y-1">
-                        <p class="font-bold text-amber-800"><i class="fa-solid fa-circle-info"></i> חשוב לדעת:</p>
-                        <p>• שעות תפוסות מסומנות באפור ואינן ניתנות לבחירה.</p>
-                        <p>• ביטול או שינוי תור עד 24 שעות מראש.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Booking Success Screen (Hidden initially) -->
-        <div id="booking-success" class="hidden glass-card rounded-3xl p-8 sm:p-12 text-center max-w-2xl mx-auto border-2 border-emerald-300 animate-bounce-in">
+        <!-- SLIDE 4: BOOKING SUCCESS SCREEN -->
+        <section id="booking-success" class="hidden slide-panel glass-card rounded-3xl p-6 sm:p-10 text-center max-w-2xl mx-auto border-2 border-emerald-300">
             <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-emerald-400 to-teal-500 text-white flex items-center justify-center text-4xl mx-auto mb-5 shadow-lg">
                 <i class="fa-solid fa-check"></i>
             </div>
-            <h3 class="font-display text-3xl font-extrabold text-gray-900 mb-2">התור שלך נקבע בהצלחה! 🎉</h3>
-            <p class="text-gray-600 text-lg mb-6">איזה כיף <span id="success-client-name" class="font-bold text-brand-pink"></span>! זהבה קיבלה התראה על התור שלך ומחכה לך בסטודיו.</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">התור שלך נקבע בהצלחה! 🎉</h3>
+            <p class="text-gray-600 text-base sm:text-lg mb-6 leading-relaxed">איזה כיף <span id="success-client-name" class="font-bold text-brand-pink"></span>! זהבה קיבלה התראה על התור שלך ומחכה לך בסטודיו.</p>
             
-            <div class="bg-white/90 rounded-2xl p-5 mb-6 text-right max-w-md mx-auto border border-pink-100 shadow-sm space-y-2">
-                <div class="flex justify-between"><span class="text-gray-500">טיפול:</span> <span id="success-service" class="font-bold"></span></div>
-                <div class="flex justify-between"><span class="text-gray-500">תאריך:</span> <span id="success-date" class="font-bold"></span></div>
-                <div class="flex justify-between"><span class="text-gray-500">שעה:</span> <span id="success-time" class="font-bold text-brand-pink"></span></div>
+            <div class="bg-white/90 rounded-2xl p-5 mb-6 text-right max-w-md mx-auto border border-pink-100 shadow-sm space-y-2.5">
+                <div class="flex items-start justify-between gap-3"><span class="text-gray-500 flex-shrink-0">טיפול:</span> <span id="success-service" class="font-bold text-left"></span></div>
+                <div class="flex items-center justify-between gap-3"><span class="text-gray-500 flex-shrink-0">תאריך:</span> <span id="success-date" class="font-bold"></span></div>
+                <div class="flex items-center justify-between gap-3"><span class="text-gray-500 flex-shrink-0">שעה:</span> <span id="success-time" class="font-bold text-brand-pink"></span></div>
+            </div>
+
+            <!-- Add to Client Calendar with Reminder -->
+            <div class="bg-purple-50/90 border border-purple-200 rounded-2xl p-4 mb-6 max-w-md mx-auto">
+                <p class="text-xs sm:text-sm font-bold text-brand-dark mb-3 flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-bell text-brand-pink"></i> רוצה תזכורת אוטומטית לנייד לפני התור?
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a id="google-cal-btn" href="#" target="_blank" class="bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 font-bold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-brands fa-google text-base"></i> שמירה ביומן Google
+                    </a>
+                    <button type="button" onclick="downloadICSFile()" class="bg-white hover:bg-purple-100 text-brand-purple border border-purple-200 font-bold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fa-regular fa-calendar-plus text-base"></i> יומן אייפון / Outlook
+                    </button>
+                </div>
             </div>
 
             <div class="flex flex-wrap justify-center gap-3">
                 <a id="whatsapp-share-btn" href="#" target="_blank" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-6 py-3.5 rounded-2xl shadow-md flex items-center gap-2 transition">
                     <i class="fa-brands fa-whatsapp text-xl"></i> שלחי אישור בוואטסאפ לזהבה
                 </a>
-                <button onclick="resetBookingForm()" class="bg-pink-100 hover:bg-pink-200 text-brand-pink font-bold px-6 py-3.5 rounded-2xl transition">
-                    קביעת תור נוסף
+                <button type="button" onclick="resetBookingForm()" class="bg-pink-100 hover:bg-pink-200 text-brand-pink font-bold px-6 py-3.5 rounded-2xl transition cursor-pointer">
+                    חזרה למסך הראשי
                 </button>
             </div>
-        </div>
+        </section>
     </main>
-
 
     <!-- ===================================================================== -->
     <!-- 2. ADMIN DASHBOARD VIEW (פאנל ניהול לזהבה)                            -->
@@ -621,6 +724,52 @@ function doPost(e) {
     </div>
 
     <!-- ===================================================================== -->
+    <!-- 5. ACCESSIBILITY WIDGET (תפריט נגישות צף)                            -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-5 left-5 z-50">
+        <button type="button" onclick="toggleA11yMenu()" aria-label="תפריט נגישות" title="תפריט נגישות"
+            class="w-13 h-13 p-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-2xl flex items-center justify-center transition transform hover:scale-110 cursor-pointer border-2 border-white">
+            <i class="fa-solid fa-universal-access text-2xl"></i>
+        </button>
+
+        <div id="a11y-panel" class="hidden absolute bottom-16 left-0 w-72 bg-white rounded-3xl shadow-2xl border-2 border-blue-600 p-5 text-right space-y-2.5">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-2 mb-2">
+                <h4 class="font-display font-extrabold text-blue-900 flex items-center gap-2">
+                    <i class="fa-solid fa-universal-access text-blue-600"></i> כלי נגישות
+                </h4>
+                <button type="button" onclick="toggleA11yMenu()" class="text-gray-400 hover:text-gray-700 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <button type="button" onclick="cycleFontSize()" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold text-xs flex items-center justify-between cursor-pointer">
+                <span><i class="fa-solid fa-text-height ml-2 text-blue-600"></i> הגדלת גופן</span>
+                <span id="a11y-font-label" class="bg-white px-2 py-0.5 rounded text-[11px]">רגיל</span>
+            </button>
+
+            <button type="button" onclick="toggleA11yClass('a11y-high-contrast')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-circle-half-stroke text-blue-600"></i> ניגודיות גבוהה (שחור/צהוב)
+            </button>
+
+            <button type="button" onclick="toggleA11yClass('a11y-grayscale')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-droplet-slash text-blue-600"></i> גווני אפור (שחור-לבן)
+            </button>
+
+            <button type="button" onclick="toggleA11yClass('a11y-highlight-links')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-link text-blue-600"></i> הדגשת קישורים וכפתורים
+            </button>
+
+            <button type="button" onclick="toggleA11yClass('a11y-stop-animations')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-pause-circle text-blue-600"></i> עצירת אנימציות ותנועה
+            </button>
+
+            <button type="button" onclick="resetAccessibility()" class="w-full text-center px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs mt-2 cursor-pointer">
+                <i class="fa-solid fa-rotate-left ml-1"></i> איפוס הגדרות נגישות
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- JAVASCRIPT LOGIC                                                      -->
     <!-- ===================================================================== -->
     <script>
@@ -651,39 +800,112 @@ function doPost(e) {
         let selectedService = SERVICES[0];
         let selectedDate = TODAY_STR;
         let selectedTime = null;
+        let lastConfirmedBooking = null;
+        let currentSlide = 0;
         let isAdminUnlocked = false;
         let googleSheetUrl = localStorage.getItem('zehava_sheet_url') || '';
 
-        // Initial Sample Appointments (So user immediately sees DISABLED slots!)
+        // Initial Demo Bookings so user immediately sees "Disabled" slots in action
         const DEFAULT_BOOKINGS = [
-            { id: 101, date: TODAY_STR, time: "10:30", clientName: "שירה כהן", phone: "052-4432198", service: "בניית ציפורניים באקריל / ג'ל", price: 220, notes: "רוצה פרנץ' לבן עדין" },
-            { id: 102, date: TODAY_STR, time: "13:30", clientName: "מאיה אברהם", phone: "054-8891234", service: "מניקור + לק ג'ל ידיים", price: 130, notes: "" },
-            { id: 103, date: TODAY_STR, time: "16:30", clientName: "דניאל לוי", phone: "050-7712345", service: "מילוי לבנייה + לק ג'ל", price: 160, notes: "אבנים מנצנצות" },
-            { id: 104, date: TOMORROW_STR, time: "09:00", clientName: "רוני מזרחי", phone: "053-2219876", service: "מבנה אנטומי + חיזוק טבעית", price: 150, notes: "" }
+            { id: 101, date: TODAY_STR, time: "10:30", clientName: "רוני כהן", phone: "052-8412390", service: "בניית ציפורניים באקריל / ג'ל", price: 220, notes: "רוצה פרנץ' לבן עדין" },
+            { id: 102, date: TODAY_STR, time: "15:00", clientName: "מאיה אברהם", phone: "054-7719283", service: "מניקור + לק ג'ל ידיים", price: 130, notes: "" },
+            { id: 103, date: TOMORROW_STR, time: "12:00", clientName: "שירה לוי", phone: "050-3321984", service: "מבנה אנטומי + חיזוק טבעית", price: 150, notes: "אבן סברובסקי אחת" }
         ];
 
-        let bookings = JSON.parse(localStorage.getItem('zehava_bookings')) || DEFAULT_BOOKINGS;
+        let bookings = [];
+
+        function loadBookings() {
+            const saved = localStorage.getItem('zehava_bookings_v1');
+            if (saved) {
+                try {
+                    bookings = JSON.parse(saved);
+                } catch (e) {
+                    bookings = [...DEFAULT_BOOKINGS];
+                }
+            } else {
+                bookings = [...DEFAULT_BOOKINGS];
+                saveBookingsToStorage();
+            }
+        }
 
         function saveBookingsToStorage() {
-            localStorage.setItem('zehava_bookings', JSON.stringify(bookings));
+            localStorage.setItem('zehava_bookings_v1', JSON.stringify(bookings));
         }
 
         // --- 2. INITIALIZATION ---
         window.onload = function() {
+            loadBookings();
+            if (googleSheetUrl) {
+                document.getElementById('google-sheet-url-input').value = googleSheetUrl;
+                document.getElementById('stat-sheet-status').innerText = "מחובר ל-Google Sheets ✓";
+                document.getElementById('stat-sheet-status').classList.replace('text-amber-700', 'text-emerald-600');
+                syncWithGoogleSheets();
+            }
             renderServices();
             renderDatesStrip();
             renderTimeSlots();
             updateSummaryCard();
             renderAdminTable();
             updateAdminStats();
-            if (googleSheetUrl) {
-                document.getElementById('google-sheet-url-input').value = googleSheetUrl;
-                document.getElementById('stat-sheet-status').innerText = "מחובר ל-Google Sheets ✓";
-                document.getElementById('stat-sheet-status').classList.replace('text-amber-700', 'text-emerald-600');
-            }
         };
 
-        // --- 3. NAVIGATION & TABS ---
+        // --- 3. NAVIGATION, SLIDES & TABS ---
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            const slides = ['slide-0', 'slide-1', 'slide-2', 'slide-3', 'booking-success'];
+            slides.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            const targetId = slideIndex === 4 ? 'booking-success' : `slide-${slideIndex}`;
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+                targetEl.classList.remove('hidden');
+            }
+
+            // Update Progress Stepper
+            const stepper = document.getElementById('slide-stepper');
+            if (slideIndex >= 1 && slideIndex <= 3) {
+                stepper.classList.remove('hidden');
+                document.getElementById('progress-bar-1').style.width = slideIndex >= 2 ? '100%' : '0%';
+                document.getElementById('progress-bar-2').style.width = slideIndex >= 3 ? '100%' : '0%';
+
+                document.querySelectorAll('.step-dot').forEach(btn => {
+                    const stepNum = Number(btn.getAttribute('data-step'));
+                    const circle = btn.querySelector('span:first-child');
+                    if (stepNum <= slideIndex) {
+                        btn.classList.remove('text-gray-400');
+                        btn.classList.add('text-brand-pink');
+                        circle.className = 'w-7 h-7 rounded-full flex items-center justify-center bg-brand-pink text-white shadow';
+                    } else {
+                        btn.classList.add('text-gray-400');
+                        btn.classList.remove('text-brand-pink');
+                        circle.className = 'w-7 h-7 rounded-full flex items-center justify-center bg-gray-200 text-gray-600';
+                    }
+                });
+            } else {
+                stepper.classList.add('hidden');
+            }
+
+            if (slideIndex === 2) {
+                document.getElementById('slide2-service-reminder').innerText = `טיפול נבחר: ${selectedService.name} (₪${selectedService.price})`;
+                renderTimeSlots();
+            }
+            if (slideIndex === 3) {
+                updateSummaryCard();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateAndGoToSlide3() {
+            if (!selectedTime) {
+                showToast("אנא בחרי שעה פנויה לפני המעבר לשלב הבא!", true);
+                return;
+            }
+            goToSlide(3);
+        }
+
         function switchMode(mode) {
             const clientView = document.getElementById('view-client');
             const adminView = document.getElementById('view-admin');
@@ -693,14 +915,14 @@ function doPost(e) {
             if (mode === 'client') {
                 clientView.classList.remove('hidden');
                 adminView.classList.add('hidden');
-                tabClient.className = "flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 bg-white text-brand-pink shadow-md";
-                tabAdmin.className = "flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 text-gray-600 hover:text-brand-purple relative";
+                tabClient.className = "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 bg-white text-brand-pink shadow-md cursor-pointer";
+                tabAdmin.className = "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-gray-600 hover:text-brand-purple relative cursor-pointer";
                 renderTimeSlots(); // Refresh slots in case admin deleted a booking
             } else {
                 clientView.classList.add('hidden');
                 adminView.classList.remove('hidden');
-                tabAdmin.className = "flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 bg-white text-brand-purple shadow-md relative";
-                tabClient.className = "flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 text-gray-600 hover:text-brand-pink";
+                tabAdmin.className = "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 bg-white text-brand-purple shadow-md relative cursor-pointer";
+                tabClient.className = "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-gray-600 hover:text-brand-pink cursor-pointer";
                 document.getElementById('admin-badge').classList.add('hidden');
                 renderAdminTable();
                 updateAdminStats();
@@ -727,17 +949,17 @@ function doPost(e) {
                 const isSelected = selectedService.id === srv.id;
                 return `
                 <div onclick="selectService('${srv.id}')" 
-                    class="cursor-pointer p-4 rounded-2xl border-2 transition-all duration-200 relative flex items-center justify-between
+                    class="cursor-pointer p-4 pt-5 rounded-2xl border-2 transition-all duration-200 relative flex items-center justify-between gap-3
                     ${isSelected ? 'border-brand-pink bg-pink-50/90 shadow-md scale-[1.01]' : 'border-pink-100 bg-white/80 hover:border-pink-300'}">
-                    ${srv.badge ? `<span class="absolute -top-2.5 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-brand-pink to-brand-purple text-white shadow">${srv.badge}</span>` : ''}
-                    <div class="flex items-center gap-3">
-                        <span class="text-2xl bg-pink-100/70 w-11 h-11 rounded-xl flex items-center justify-center">${srv.icon}</span>
-                        <div>
-                            <h4 class="font-bold text-gray-800 text-sm sm:text-base">${srv.name}</h4>
-                            <span class="text-xs text-gray-500"><i class="fa-regular fa-clock"></i> ${srv.duration} דק'</span>
+                    ${srv.badge ? `<span class="absolute -top-2.5 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-brand-pink to-brand-purple text-white shadow z-10">${srv.badge}</span>` : ''}
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="text-2xl bg-pink-100/70 w-11 h-11 flex-shrink-0 rounded-xl flex items-center justify-center">${srv.icon}</span>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-gray-800 text-sm sm:text-base leading-snug break-words">${srv.name}</h4>
+                            <span class="text-xs text-gray-500 block mt-0.5"><i class="fa-regular fa-clock"></i> ${srv.duration} דק'</span>
                         </div>
                     </div>
-                    <div class="text-left">
+                    <div class="text-left flex-shrink-0">
                         <span class="font-display font-extrabold text-lg text-brand-pink">₪${srv.price}</span>
                     </div>
                 </div>`;
@@ -879,18 +1101,21 @@ function doPost(e) {
 
             // 1. Save locally
             bookings.push(newBooking);
+            lastConfirmedBooking = { ...newBooking, duration: selectedService.duration };
             saveBookingsToStorage();
 
             // 2. Send to Google Sheets if connected
             sendBookingToGoogleSheets(newBooking);
 
-            // 3. Update UI & Show Success Screen
-            document.getElementById('booking-container').classList.add('hidden');
-            document.getElementById('booking-success').classList.remove('hidden');
+            // 3. Update UI & Show Success Slide (Slide 4)
+            goToSlide(4);
             document.getElementById('success-client-name').innerText = clientName;
             document.getElementById('success-service').innerText = newBooking.service;
             document.getElementById('success-date').innerText = formatHebrewDate(newBooking.date);
             document.getElementById('success-time').innerText = newBooking.time;
+
+            // Update Google Calendar direct link
+            document.getElementById('google-cal-btn').href = buildGoogleCalendarUrl(lastConfirmedBooking);
 
             // WhatsApp link
             const waText = encodeURIComponent(`היי זהבה! 🌸 קבעתי תור באתר Zehava Glow:\nטיפול: ${newBooking.service}\nתאריך: ${formatHebrewDate(newBooking.date)}\nשעה: ${newBooking.time}\nשם: ${clientName}`);
@@ -901,13 +1126,76 @@ function doPost(e) {
             triggerAdminNewBookingPopup(newBooking);
         }
 
+        function buildGoogleCalendarUrl(booking) {
+            const [year, month, day] = booking.date.split('-').map(Number);
+            const [hour, minute] = booking.time.split(':').map(Number);
+            const start = new Date(year, month - 1, day, hour, minute);
+            const end = new Date(start.getTime() + (booking.duration || 60) * 60000);
+
+            const fmt = (d) => d.getFullYear() +
+                String(d.getMonth() + 1).padStart(2, '0') +
+                String(d.getDate()).padStart(2, '0') + 'T' +
+                String(d.getHours()).padStart(2, '0') +
+                String(d.getMinutes()).padStart(2, '0') + '00';
+
+            const title = encodeURIComponent(`תור לציפורניים אצל זהבה 💅 (${booking.service})`);
+            const details = encodeURIComponent(`טיפול: ${booking.service}\nמחיר משוער: ₪${booking.price}\nסטודיו Zehava Glow - מחכה לך!`);
+            const location = encodeURIComponent("סטודיו Zehava Glow - בוטיק לציפורניים");
+            return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${fmt(start)}/${fmt(end)}&details=${details}&location=${location}`;
+        }
+
+        function downloadICSFile() {
+            if (!lastConfirmedBooking) return;
+            const b = lastConfirmedBooking;
+            const [year, month, day] = b.date.split('-').map(Number);
+            const [hour, minute] = b.time.split(':').map(Number);
+            const start = new Date(year, month - 1, day, hour, minute);
+            const end = new Date(start.getTime() + (b.duration || 60) * 60000);
+
+            const fmt = (d) => d.getFullYear() +
+                String(d.getMonth() + 1).padStart(2, '0') +
+                String(d.getDate()).padStart(2, '0') + 'T' +
+                String(d.getHours()).padStart(2, '0') +
+                String(d.getMinutes()).padStart(2, '0') + '00';
+
+            const icsContent = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Zehava Glow//Nail Studio//HE",
+                "BEGIN:VEVENT",
+                `UID:zehava-${b.id}@zehavaglow.app`,
+                `DTSTAMP:${fmt(new Date())}`,
+                `DTSTART:${fmt(start)}`,
+                `DTEND:${fmt(end)}`,
+                `SUMMARY:תור לציפורניים אצל זהבה 💅 (${b.service})`,
+                `DESCRIPTION:טיפול: ${b.service} | מחיר: ₪${b.price}`,
+                "LOCATION:סטודיו Zehava Glow",
+                "BEGIN:VALARM",
+                "TRIGGER:-PT2H",
+                "ACTION:DISPLAY",
+                "DESCRIPTION:תזכורת: בעוד שעתיים תור לציפורניים אצל זהבה! 💅",
+                "END:VALARM",
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Zehava_Nails_${b.date}.ics`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast("קובץ היומן ירד! פתחי אותו כדי להוסיף עם התראה לנייד.");
+        }
+
         function resetBookingForm() {
             selectedTime = null;
             document.getElementById('client-form').reset();
-            document.getElementById('booking-success').classList.add('hidden');
-            document.getElementById('booking-container').classList.remove('hidden');
             renderTimeSlots();
             updateSummaryCard();
+            goToSlide(0);
         }
 
         // --- 6. ADMIN POP-UP & MANAGEMENT ---
@@ -1167,6 +1455,40 @@ function doPost(e) {
             setTimeout(() => {
                 box.classList.add('hidden');
             }, 3500);
+        }
+
+        // --- 9. ACCESSIBILITY WIDGET LOGIC ---
+        let fontLevel = 0;
+        function toggleA11yMenu() {
+            document.getElementById('a11y-panel').classList.toggle('hidden');
+        }
+
+        function cycleFontSize() {
+            const html = document.documentElement;
+            const label = document.getElementById('a11y-font-label');
+            html.classList.remove('a11y-large-text', 'a11y-xlarge-text');
+            fontLevel = (fontLevel + 1) % 3;
+            if (fontLevel === 1) {
+                html.classList.add('a11y-large-text');
+                label.innerText = 'גדול';
+            } else if (fontLevel === 2) {
+                html.classList.add('a11y-xlarge-text');
+                label.innerText = 'ענק';
+            } else {
+                label.innerText = 'רגיל';
+            }
+        }
+
+        function toggleA11yClass(className) {
+            document.body.classList.toggle(className);
+        }
+
+        function resetAccessibility() {
+            document.documentElement.classList.remove('a11y-large-text', 'a11y-xlarge-text');
+            document.body.classList.remove('a11y-high-contrast', 'a11y-grayscale', 'a11y-highlight-links', 'a11y-stop-animations');
+            fontLevel = 0;
+            document.getElementById('a11y-font-label').innerText = 'רגיל';
+            showToast("הגדרות הנגישות אופסו.");
         }
     </script>
 </body>
