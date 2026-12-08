@@ -57,10 +57,15 @@
     </script>
 
     <style>
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
         body {
             background: linear-gradient(135deg, #fff0f6 0%, #f3e8ff 50%, #ffe5ec 100%);
             min-height: 100vh;
-            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
         /* Glassmorphism Cards */
@@ -193,33 +198,33 @@
     <a href="#view-client" class="skip-link">דלג לתוכן המרכזי</a>
 
     <!-- Decorative Animated Background Blobs -->
-    <div class="blob w-96 h-96 bg-pink-300 top-[-10%] right-[-5%] animate-float" aria-hidden="true"></div>
+    <div class="blob w-72 sm:w-96 h-72 sm:h-96 bg-pink-300 top-[-10%] right-[-5%] animate-float" aria-hidden="true"></div>
     <!-- Top Navigation Bar -->
-    <header class="glass-header sticky top-0 z-40 px-4 py-3 shadow-sm">
-        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+    <header class="glass-header sticky top-0 z-40 px-3 sm:px-4 py-2.5 sm:py-3 shadow-sm">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
             <!-- Brand Logo -->
-            <div class="flex items-center gap-3 cursor-pointer min-w-0" onclick="switchMode('client'); goToSlide(0);">
-                <div class="w-11 h-11 flex-shrink-0 rounded-2xl btn-gradient flex items-center justify-center text-white shadow-lg transform -rotate-3">
-                    <i class="fa-solid fa-sparkles text-lg"></i>
+            <div class="flex items-center gap-2 sm:gap-3 cursor-pointer min-w-0 flex-1" onclick="switchMode('client'); goToSlide(0);">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 flex-shrink-0 rounded-2xl btn-gradient flex items-center justify-center text-white shadow-lg transform -rotate-3">
+                    <i class="fa-solid fa-sparkles text-base sm:text-lg"></i>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="font-display font-extrabold text-xl sm:text-2xl leading-tight bg-clip-text text-transparent bg-gradient-to-l from-brand-pink via-brand-purple to-brand-dark truncate">
+                    <h1 class="font-display font-extrabold text-base sm:text-2xl leading-tight bg-clip-text text-transparent bg-gradient-to-l from-brand-pink via-brand-purple to-brand-dark truncate">
                         Zehava Glow
                     </h1>
-                    <p class="text-xs font-medium text-pink-600 mt-0.5 truncate">זהבה • בוטיק לבניית ציפורניים</p>
+                    <p class="text-[11px] sm:text-xs font-medium text-pink-600 mt-0.5 truncate">זהבה • בוטיק לציפורניים</p>
                 </div>
             </div>
 
             <!-- View Switcher Tabs -->
-            <div class="flex items-center gap-2">
+            <div class="flex items-center flex-shrink-0">
                 <div class="flex items-center bg-pink-100/80 p-1 rounded-2xl border border-pink-200 shadow-inner">
-                    <button id="tab-client" onclick="switchMode('client')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 bg-white text-brand-pink shadow-md cursor-pointer">
+                    <button id="tab-client" onclick="switchMode('client')" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 bg-white text-brand-pink shadow-md cursor-pointer">
                         <i class="fa-regular fa-calendar-check"></i>
-                        <span>אתר לקוחות</span>
+                        <span>לקוחות</span>
                     </button>
-                    <button id="tab-admin" onclick="switchMode('admin')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-gray-600 hover:text-brand-purple relative cursor-pointer">
+                    <button id="tab-admin" onclick="switchMode('admin')" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-gray-600 hover:text-brand-purple relative cursor-pointer">
                         <i class="fa-solid fa-crown"></i>
-                        <span>ניהול זהבה</span>
+                        <span>ניהול</span>
                         <span id="admin-badge" class="hidden absolute -top-1 -left-1 w-5 h-5 bg-brand-pink text-white text-[11px] rounded-full flex items-center justify-center animate-bounce font-bold">!</span>
                     </button>
                 </div>
@@ -230,7 +235,7 @@
     <!-- ===================================================================== -->
     <!-- 1. CLIENT BOOKING VIEW (אינטראקטיבי ב-SLIDES)                         -->
     <!-- ===================================================================== -->
-    <main id="view-client" class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-8 flex flex-col justify-center">
+    <main id="view-client" class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-8 flex flex-col justify-center">
         
         <!-- Slide Progress Stepper (Hidden on Welcome Slide 0) -->
         <div id="slide-stepper" class="hidden mb-5">
@@ -257,25 +262,25 @@
         </div>
 
         <!-- SLIDE 0: WELCOME HERO SLIDE -->
-        <section id="slide-0" class="slide-panel glass-card rounded-3xl p-7 sm:p-12 relative overflow-hidden border-2 border-white text-center md:text-right">
+        <section id="slide-0" class="slide-panel glass-card rounded-3xl p-5 sm:p-12 relative overflow-hidden border-2 border-white text-center md:text-right">
             <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-pink via-brand-gold to-brand-purple"></div>
-            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-                <div class="space-y-4 max-w-xl">
-                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-pink-100 text-brand-pink border border-pink-200">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
+                <div class="space-y-3 sm:space-y-4 max-w-xl w-full">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-pink-100 text-brand-pink border border-pink-200">
                         <i class="fa-solid fa-wand-magic-sparkles"></i> קביעת תורים אונליין 24/7
                     </span>
-                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
+                    <h2 class="font-display text-2xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
                         הציפורניים שלך הולכות <span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-pink to-brand-purple">לזהור כמו יהלום!</span> 💅✨
                     </h2>
-                    <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+                    <p class="text-gray-600 text-sm sm:text-lg leading-relaxed">
                         ברוכה הבאה לסטודיו של <strong>זהבה</strong>. תוך 3 צעדים קצרים ופשוטים תבחרי טיפול, יום ושעה פנויה ביומן — והתור שלך משוריין מיד!
                     </p>
-                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1 text-xs sm:text-sm text-gray-600">
-                        <span class="flex items-center gap-1.5 bg-white/90 px-3.5 py-2 rounded-xl shadow-sm"><i class="fa-solid fa-location-dot text-brand-pink"></i> סטודיו זהבה, מרכז העיר</span>
-                        <span class="flex items-center gap-1.5 bg-white/90 px-3.5 py-2 rounded-xl shadow-sm"><i class="fa-solid fa-star text-brand-gold"></i> 5.0 דירוג לקוחות</span>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 pt-1 text-xs sm:text-sm text-gray-600">
+                        <span class="flex items-center gap-1.5 bg-white/90 px-3 py-1.5 rounded-xl shadow-sm"><i class="fa-solid fa-location-dot text-brand-pink"></i> סטודיו זהבה, מרכז העיר</span>
+                        <span class="flex items-center gap-1.5 bg-white/90 px-3 py-1.5 rounded-xl shadow-sm"><i class="fa-solid fa-star text-brand-gold"></i> 5.0 דירוג לקוחות</span>
                     </div>
-                    <div class="pt-3">
-                        <button type="button" onclick="goToSlide(1)" class="btn-gradient text-white font-display font-extrabold text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-xl inline-flex items-center gap-3 cursor-pointer">
+                    <div class="pt-2 sm:pt-3">
+                        <button type="button" onclick="goToSlide(1)" class="w-full sm:w-auto btn-gradient text-white font-display font-extrabold text-base sm:text-xl px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl shadow-xl inline-flex items-center justify-center gap-3 cursor-pointer">
                             <span>התחילי לקבוע תור עכשיו</span>
                             <i class="fa-solid fa-arrow-left"></i>
                         </button>
@@ -283,17 +288,17 @@
                 </div>
                 
                 <!-- Decorative Nail Art Showcase Card -->
-                <div class="relative w-48 h-48 sm:w-60 sm:h-60 flex-shrink-0">
+                <div class="relative w-40 h-40 sm:w-60 sm:h-60 flex-shrink-0">
                     <div class="w-full h-full rounded-3xl bg-gradient-to-tr from-brand-pink via-purple-500 to-amber-300 p-1.5 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                        <div class="w-full h-full bg-white rounded-[20px] flex flex-col items-center justify-center p-4 text-center">
-                            <div class="text-6xl mb-3 animate-bounce">💅</div>
-                            <p class="font-display font-bold text-gray-800 text-xl">Zehava Studio</p>
-                            <p class="text-xs text-pink-500 font-semibold mt-1">אקריל • ג'ל • נייל ארט</p>
-                            <div class="mt-3 flex gap-1.5">
-                                <span class="w-3.5 h-3.5 rounded-full bg-pink-400"></span>
-                                <span class="w-3.5 h-3.5 rounded-full bg-purple-400"></span>
-                                <span class="w-3.5 h-3.5 rounded-full bg-amber-400"></span>
-                                <span class="w-3.5 h-3.5 rounded-full bg-rose-400"></span>
+                        <div class="w-full h-full bg-white rounded-[20px] flex flex-col items-center justify-center p-3 sm:p-4 text-center">
+                            <div class="text-4xl sm:text-6xl mb-2 sm:mb-3 animate-bounce">💅</div>
+                            <p class="font-display font-bold text-gray-800 text-lg sm:text-xl">Zehava Studio</p>
+                            <p class="text-[11px] sm:text-xs text-pink-500 font-semibold mt-1">אקריל • ג'ל • נייל ארט</p>
+                            <div class="mt-2 sm:mt-3 flex gap-1.5">
+                                <span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-pink-400"></span>
+                                <span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-purple-400"></span>
+                                <span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-rose-400"></span>
                             </div>
                         </div>
                     </div>
@@ -481,115 +486,121 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- 2. ADMIN DASHBOARD VIEW (פאנל ניהול לזהבה)                            -->
+    <!-- 2. ADMIN DASHBOARD VIEW (פאנל ניהול לזהבה - מותאם למובייל ולמחשב)    -->
     <!-- ===================================================================== -->
-    <main id="view-admin" class="hidden max-w-6xl mx-auto px-4 py-6 sm:py-10">
+    <main id="view-admin" class="hidden w-full max-w-6xl mx-auto px-3 sm:px-4 py-5 sm:py-10">
         
-        <!-- PIN Lock Screen (Optional quick unlock for demo) -->
-        <div id="admin-lock-screen" class="glass-card rounded-3xl p-8 max-w-md mx-auto text-center my-8">
-            <div class="w-16 h-16 rounded-2xl btn-gradient text-white flex items-center justify-center text-2xl mx-auto mb-4 shadow-lg">
+        <!-- PIN Lock Screen -->
+        <div id="admin-lock-screen" class="glass-card rounded-3xl p-6 sm:p-8 max-w-md mx-auto text-center my-4 sm:my-8">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl btn-gradient text-white flex items-center justify-center text-2xl mx-auto mb-4 shadow-lg">
                 <i class="fa-solid fa-lock"></i>
             </div>
-            <h2 class="font-display text-2xl font-bold text-gray-800 mb-1">כניסת מנהלת - זהבה</h2>
-            <p class="text-sm text-gray-500 mb-5">הזיני קוד גישה לצפייה ביומן התורים ובגליון המעקב</p>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-gray-800 mb-1">כניסת מנהלת - זהבה</h2>
+            <p class="text-xs sm:text-sm text-gray-500 mb-5">הזיני קוד גישה לצפייה ביומן התורים ובגליון המעקב</p>
             
             <form onsubmit="unlockAdmin(event)" class="space-y-4">
-                <input type="password" id="admin-pin-input" maxlength="4" placeholder="••••" value="1234"
+                <input type="password" inputmode="numeric" id="admin-pin-input" maxlength="4" placeholder="••••" value="1234"
                     class="w-40 mx-auto block text-center text-2xl tracking-widest font-bold py-3 rounded-2xl border-2 border-pink-200 focus:border-brand-pink focus:outline-none">
                 <p class="text-xs text-purple-600 bg-purple-50 py-1.5 px-3 rounded-xl inline-block">
                     💡 קוד ברירת מחדל להדגמה: <strong>1234</strong>
                 </p>
-                <button type="submit" class="w-full btn-gradient text-white font-bold py-3.5 rounded-2xl shadow-lg">
+                <button type="submit" class="w-full btn-gradient text-white font-bold py-3.5 rounded-2xl shadow-lg cursor-pointer">
                     כניסה לפאנל הניהול
                 </button>
             </form>
         </div>
 
         <!-- Unlocked Admin Content -->
-        <div id="admin-dashboard-content" class="hidden space-y-6">
+        <div id="admin-dashboard-content" class="hidden space-y-5 sm:space-y-6">
             
             <!-- Top Stats & Quick Actions Bar -->
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 glass-card p-6 rounded-3xl">
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 glass-card p-5 sm:p-6 rounded-3xl">
                 <div>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-gray-900 flex items-center gap-2">
+                    <h2 class="font-display text-xl sm:text-3xl font-extrabold text-gray-900 flex flex-wrap items-center gap-2">
                         <span>שלום זהבה! 👑</span>
                         <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">מערכת פעילה</span>
                     </h2>
-                    <p class="text-gray-600 text-sm mt-1">כאן תוכלי לעקוב אחרי כל התורים, לקבל התראות בזמן אמת ולסנכרן עם Google Sheets בחינם.</p>
+                    <p class="text-gray-600 text-xs sm:text-sm mt-1">כאן תוכלי לעקוב אחרי כל התורים, לקבל התראות בזמן אמת ולסנכרן עם Google Sheets בחינם.</p>
                 </div>
 
-                <div class="flex flex-wrap gap-2.5">
+                <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
                     <!-- Simulate New Appointment Button to test Pop-up! -->
-                    <button onclick="simulateIncomingBooking()" class="bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md flex items-center gap-2 transition cursor-pointer">
-                        <i class="fa-solid fa-bell animate-swing"></i> הדמיית תור חדש (בדיקת פופ-אפ)
+                    <button type="button" onclick="simulateIncomingBooking()" class="w-full sm:w-auto justify-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-md flex items-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-bell"></i> הדמיית תור חדש (בדיקת פופ-אפ)
                     </button>
 
                     <!-- Google Sheets Free Integration Modal Button -->
-                    <button onclick="openSheetsModal()" class="bg-[#0F9D58] hover:bg-[#0b8047] text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md flex items-center gap-2 transition cursor-pointer">
+                    <button type="button" onclick="openSheetsModal()" class="w-full sm:w-auto justify-center bg-[#0F9D58] hover:bg-[#0b8047] text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-md flex items-center gap-2 transition cursor-pointer">
                         <i class="fa-solid fa-table"></i> חיבור חינמי ל-Google Sheets
                     </button>
                 </div>
             </div>
 
             <!-- KPI Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="glass-card p-5 rounded-3xl border-r-4 border-brand-pink">
-                    <span class="text-xs font-bold text-gray-500">סה"כ תורים קרובים</span>
-                    <div class="flex items-center justify-between mt-2">
-                        <span id="stat-total" class="font-display text-3xl font-extrabold text-gray-800">0</span>
-                        <span class="w-10 h-10 rounded-xl bg-pink-100 text-brand-pink flex items-center justify-center"><i class="fa-solid fa-calendar-days"></i></span>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="glass-card p-4 sm:p-5 rounded-3xl border-r-4 border-brand-pink">
+                    <span class="text-[11px] sm:text-xs font-bold text-gray-500 block">סה"כ תורים קרובים</span>
+                    <div class="flex items-center justify-between mt-2 gap-2">
+                        <span id="stat-total" class="font-display text-2xl sm:text-3xl font-extrabold text-gray-800">0</span>
+                        <span class="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 rounded-xl bg-pink-100 text-brand-pink flex items-center justify-center"><i class="fa-solid fa-calendar-days"></i></span>
                     </div>
                 </div>
-                <div class="glass-card p-5 rounded-3xl border-r-4 border-brand-purple">
-                    <span class="text-xs font-bold text-gray-500">תורים להיום</span>
-                    <div class="flex items-center justify-between mt-2">
-                        <span id="stat-today" class="font-display text-3xl font-extrabold text-gray-800">0</span>
-                        <span class="w-10 h-10 rounded-xl bg-purple-100 text-brand-purple flex items-center justify-center"><i class="fa-solid fa-sparkles"></i></span>
+                <div class="glass-card p-4 sm:p-5 rounded-3xl border-r-4 border-brand-purple">
+                    <span class="text-[11px] sm:text-xs font-bold text-gray-500 block">תורים להיום</span>
+                    <div class="flex items-center justify-between mt-2 gap-2">
+                        <span id="stat-today" class="font-display text-2xl sm:text-3xl font-extrabold text-gray-800">0</span>
+                        <span class="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 rounded-xl bg-purple-100 text-brand-purple flex items-center justify-center"><i class="fa-solid fa-sparkles"></i></span>
                     </div>
                 </div>
-                <div class="glass-card p-5 rounded-3xl border-r-4 border-emerald-500">
-                    <span class="text-xs font-bold text-gray-500">צפי הכנסות</span>
-                    <div class="flex items-center justify-between mt-2">
-                        <span id="stat-revenue" class="font-display text-3xl font-extrabold text-emerald-600">₪0</span>
-                        <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-shekel-sign"></i></span>
+                <div class="glass-card p-4 sm:p-5 rounded-3xl border-r-4 border-emerald-500">
+                    <span class="text-[11px] sm:text-xs font-bold text-gray-500 block">צפי הכנסות</span>
+                    <div class="flex items-center justify-between mt-2 gap-2">
+                        <span id="stat-revenue" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-600">₪0</span>
+                        <span class="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-shekel-sign"></i></span>
                     </div>
                 </div>
-                <div class="glass-card p-5 rounded-3xl border-r-4 border-amber-400">
-                    <span class="text-xs font-bold text-gray-500">סטטוס גליון Sheet</span>
-                    <div class="flex items-center justify-between mt-2">
-                        <span id="stat-sheet-status" class="font-bold text-sm text-amber-700">שמירה מקומית + CSV</span>
-                        <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                <div class="glass-card p-4 sm:p-5 rounded-3xl border-r-4 border-amber-400">
+                    <span class="text-[11px] sm:text-xs font-bold text-gray-500 block">סטטוס גליון Sheet</span>
+                    <div class="flex items-center justify-between mt-2 gap-2">
+                        <span id="stat-sheet-status" class="font-bold text-xs sm:text-sm text-amber-700 leading-tight">שמירה מקומית + CSV</span>
+                        <span class="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-cloud-arrow-up"></i></span>
                     </div>
                 </div>
             </div>
 
-            <!-- Live Google Sheet Style Tracking Table -->
+            <!-- Live Google Sheet Style Tracking Table (Desktop) + Mobile Cards -->
             <div class="glass-card rounded-3xl overflow-hidden shadow-xl">
-                <div class="p-5 sm:p-6 border-b border-pink-100 flex flex-wrap items-center justify-between gap-4 bg-white/60">
+                <div class="p-4 sm:p-6 border-b border-pink-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white/60">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                        <div class="w-10 h-10 flex-shrink-0 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
                             <i class="fa-solid fa-file-excel"></i>
                         </div>
                         <div>
-                            <h3 class="font-display text-lg font-bold text-gray-800">גליון מעקב תורים (Live Sheet)</h3>
+                            <h3 class="font-display text-base sm:text-lg font-bold text-gray-800">גליון מעקב תורים (Live Sheet)</h3>
                             <p class="text-xs text-gray-500">ביטול תור יפתח אוטומטית את השעה מחדש באתר הלקוחות</p>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
                         <input type="date" id="admin-filter-date" onchange="renderAdminTable()"
-                            class="px-3 py-2 rounded-xl border border-pink-200 text-sm bg-white focus:outline-none focus:border-brand-pink">
-                        <button onclick="document.getElementById('admin-filter-date').value=''; renderAdminTable();"
-                            class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded-xl font-semibold">
+                            class="flex-1 sm:flex-initial px-3 py-2.5 rounded-xl border border-pink-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-brand-pink">
+                        <button type="button" onclick="document.getElementById('admin-filter-date').value=''; renderAdminTable();"
+                            class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2.5 rounded-xl font-semibold cursor-pointer">
                             הצג הכל
                         </button>
-                        <button onclick="exportToCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-sm transition">
+                        <button type="button" onclick="exportToCSV()" class="w-full sm:w-auto justify-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm transition cursor-pointer">
                             <i class="fa-solid fa-download"></i> ייצוא ל-Google Sheets (CSV)
                         </button>
                     </div>
                 </div>
 
-                <div class="overflow-x-auto">
+                <!-- Mobile Cards List (Visible on mobile/small screens) -->
+                <div id="admin-mobile-cards" class="md:hidden divide-y divide-pink-100 bg-white/50">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Desktop Table (Visible on md and up) -->
+                <div class="hidden md:block overflow-x-auto">
                     <table class="w-full text-right border-collapse">
                         <thead>
                             <tr class="bg-pink-50/90 text-gray-700 text-xs uppercase font-bold border-b border-pink-100">
@@ -753,13 +764,13 @@ function doPost(e) {
     <!-- ===================================================================== -->
     <!-- 5. ACCESSIBILITY WIDGET (תפריט נגישות צף)                            -->
     <!-- ===================================================================== -->
-    <div class="fixed bottom-5 left-5 z-50">
+    <div class="fixed bottom-4 left-4 z-50">
         <button type="button" onclick="toggleA11yMenu()" aria-label="תפריט נגישות" title="תפריט נגישות"
-            class="w-13 h-13 p-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-2xl flex items-center justify-center transition transform hover:scale-110 cursor-pointer border-2 border-white">
-            <i class="fa-solid fa-universal-access text-2xl"></i>
+            class="w-12 h-12 sm:w-13 sm:h-13 p-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-2xl flex items-center justify-center transition transform hover:scale-110 cursor-pointer border-2 border-white">
+            <i class="fa-solid fa-universal-access text-xl sm:text-2xl"></i>
         </button>
 
-        <div id="a11y-panel" class="hidden absolute bottom-16 left-0 w-72 bg-white rounded-3xl shadow-2xl border-2 border-blue-600 p-5 text-right space-y-2.5">
+        <div id="a11y-panel" class="hidden fixed sm:absolute bottom-20 sm:bottom-16 left-3 right-3 sm:right-auto sm:left-0 w-auto sm:w-72 max-h-[75vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border-2 border-blue-600 p-4 sm:p-5 text-right space-y-2">
             <div class="flex items-center justify-between border-b border-gray-200 pb-2 mb-2">
                 <h4 class="font-display font-extrabold text-blue-900 flex items-center gap-2">
                     <i class="fa-solid fa-universal-access text-blue-600"></i> כלי נגישות
@@ -1339,6 +1350,7 @@ function doPost(e) {
 
         function renderAdminTable() {
             const tbody = document.getElementById('admin-table-body');
+            const mobileCards = document.getElementById('admin-mobile-cards');
             const filterDate = document.getElementById('admin-filter-date').value;
 
             let filtered = [...bookings];
@@ -1351,11 +1363,14 @@ function doPost(e) {
 
             if (filtered.length === 0) {
                 tbody.innerHTML = '';
+                if (mobileCards) mobileCards.innerHTML = '';
                 document.getElementById('empty-table-msg').classList.remove('hidden');
                 return;
             }
 
             document.getElementById('empty-table-msg').classList.add('hidden');
+            
+            // Desktop Table Rows
             tbody.innerHTML = filtered.map(b => `
                 <tr class="hover:bg-pink-50/60 transition">
                     <td class="py-3.5 px-4 font-bold text-gray-800">${formatHebrewDate(b.date)}</td>
@@ -1372,17 +1387,67 @@ function doPost(e) {
                     <td class="py-3.5 px-4 text-center">
                         <div class="flex items-center justify-center gap-2">
                             <a href="https://wa.me/972${b.phone.replace(/^0|-/g, '')}" target="_blank" title="שלח וואטסאפ"
-                                class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 hover:bg-emerald-200 flex items-center justify-center transition">
-                                <i class="fa-brands fa-whatsapp"></i>
+                                class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 hover:bg-emerald-200 flex items-center justify-center transition">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
                             </a>
-                            <button onclick="deleteBooking(${b.id})" title="ביטול תור ושחרור השעה"
-                                class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 hover:bg-rose-200 flex items-center justify-center transition cursor-pointer">
+                            <button type="button" onclick="deleteBooking(${b.id})" title="ביטול תור ושחרור השעה"
+                                class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 hover:bg-rose-200 flex items-center justify-center transition cursor-pointer">
                                 <i class="fa-solid fa-trash-can"></i>
                             </button>
                         </div>
                     </td>
                 </tr>
             `).join('');
+
+            // Mobile Friendly Cards
+            if (mobileCards) {
+                mobileCards.innerHTML = filtered.map(b => `
+                    <div class="p-4 space-y-3 hover:bg-pink-50/40 transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="bg-brand-pink text-white font-extrabold px-3 py-1 rounded-xl text-xs shadow-sm">${b.time}</span>
+                                <span class="font-bold text-xs text-gray-700">${formatHebrewDate(b.date)}</span>
+                            </div>
+                            <span class="font-display font-extrabold text-base text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-lg">₪${b.price}</span>
+                        </div>
+                        
+                        <div>
+                            <div class="font-extrabold text-base text-gray-900">${b.clientName}</div>
+                            <div class="text-xs font-medium text-gray-600 mt-0.5">${b.service}</div>
+                            ${b.notes ? `<div class="text-xs text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg mt-1.5 inline-block"><i class="fa-regular fa-comment-dots ml-1"></i>${b.notes}</div>` : ''}
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-pink-100/80">
+                            <a href="tel:${b.phone}" dir="ltr" class="text-xs font-bold text-gray-700 bg-gray-100 px-3 py-2 rounded-xl flex items-center gap-1.5">
+                                <i class="fa-solid fa-phone text-brand-pink"></i> ${b.phone}
+                            </a>
+                            <div class="flex items-center gap-2">
+                                <a href="https://wa.me/972${b.phone.replace(/^0|-/g, '')}" target="_blank"
+                                    class="px-3.5 py-2 rounded-xl bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> וואטסאפ
+                                </a>
+                                <button type="button" onclick="deleteBooking(${b.id})"
+                                    class="px-3 py-2 rounded-xl bg-rose-100 text-rose-600 font-bold text-xs flex items-center gap-1 cursor-pointer">
+                                    <i class="fa-solid fa-trash-can"></i> ביטול
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function updateAdminStats() {
+            const totalEl = document.getElementById('stat-total');
+            const todayEl = document.getElementById('stat-today');
+            const revEl = document.getElementById('stat-revenue');
+            if (!totalEl || !todayEl || !revEl) return;
+
+            totalEl.innerText = bookings.length;
+            const todayBookings = bookings.filter(b => b.date === TODAY_STR);
+            todayEl.innerText = todayBookings.length;
+            const totalRev = bookings.reduce((sum, b) => sum + Number(b.price || 0), 0);
+            revEl.innerText = `₪${totalRev.toLocaleString()}`;
         }
 
         function deleteBooking(id) {
@@ -1390,18 +1455,10 @@ function doPost(e) {
             saveBookingsToStorage();
             renderAdminTable();
             updateAdminStats();
-            showToast("התור בוטל והשעה נפתחה מחדש ללקוחות!");
+            renderTimeSlots();
+            showToast("התור בוטל והשעה נפתחה מחדש באתר הלקוחות.");
         }
 
-        function updateAdminStats() {
-            document.getElementById('stat-total').innerText = bookings.length;
-            const todayCount = bookings.filter(b => b.date === TODAY_STR).length;
-            document.getElementById('stat-today').innerText = todayCount;
-            const totalRev = bookings.reduce((sum, b) => sum + Number(b.price || 0), 0);
-            document.getElementById('stat-revenue').innerText = `₪${totalRev.toLocaleString()}`;
-        }
-
-        // --- 7. FREE GOOGLE SHEETS INTEGRATION & CSV EXPORT ---
         function openSheetsModal() {
             document.getElementById('sheets-modal').classList.remove('hidden');
         }
@@ -1411,30 +1468,38 @@ function doPost(e) {
         }
 
         function copyAppsScript() {
-            const codeText = document.getElementById('apps-script-code').innerText;
+            const codeEl = document.getElementById('apps-script-code');
             const textarea = document.createElement('textarea');
-            textarea.value = codeText;
+            textarea.value = codeEl.innerText;
             document.body.appendChild(textarea);
             textarea.select();
             document.execCommand('copy');
             document.body.removeChild(textarea);
-            
-            document.getElementById('copy-btn-text').innerText = "הועתק! ✓";
-            showToast("הקוד הועתק! הדביקי אותו ב-Google Apps Script");
-            setTimeout(() => { document.getElementById('copy-btn-text').innerText = "העתק קוד"; }, 3000);
+
+            const btnText = document.getElementById('copy-btn-text');
+            if (btnText) btnText.innerText = "הועתק! ✓";
+            showToast("הקוד הועתק! הדביקי אותו ב-Apps Script.");
+            setTimeout(() => {
+                if (btnText) btnText.innerText = "העתק קוד";
+            }, 2500);
         }
 
         function saveGoogleSheetUrl() {
             const url = document.getElementById('google-sheet-url-input').value.trim();
+            if (!url) {
+                showToast("אנא הדביקי כתובת URL תקינה.", true);
+                return;
+            }
             googleSheetUrl = url;
             localStorage.setItem('zehava_sheet_url', url);
-            closeSheetsModal();
-            if (url) {
-                document.getElementById('stat-sheet-status').innerText = "מחובר ל-Google Sheets ✓";
-                document.getElementById('stat-sheet-status').classList.replace('text-amber-700', 'text-emerald-600');
-                showToast("החיבור ל-Google Sheets נשמר בהצלחה!");
-                syncWithGoogleSheets(true);
+            const statusEl = document.getElementById('stat-sheet-status');
+            if (statusEl) {
+                statusEl.innerText = "מחובר ל-Google Sheets ✓";
+                statusEl.classList.replace('text-amber-700', 'text-emerald-600');
             }
+            closeSheetsModal();
+            showToast("חובר בהצלחה ל-Google Sheets!");
+            syncWithGoogleSheets(true);
         }
 
         async function sendBookingToGoogleSheets(booking) {
