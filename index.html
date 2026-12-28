@@ -188,6 +188,7 @@
         body.a11y-high-contrast h1,
         body.a11y-high-contrast h2,
         body.a11y-high-contrast h3,
+        body.a11y-high-contrast h4,
         body.a11y-high-contrast label,
         body.a11y-high-contrast li {
             color: #FFFF00 !important;
@@ -283,7 +284,7 @@
                     <!-- Logo Banner -->
                     <div class="bg-[#ECECE7] py-8 px-4 flex flex-col items-center justify-center text-center">
                         <div class="w-52 h-52 sm:w-60 sm:h-60 flex items-center justify-center">
-                            <svg viewBox="0 0 300 300" class="w-full h-full drop-shadow-xs" role="img" aria-label="לוגו ZEHAVA mekonen NAILS">
+                            <svg viewBox="0 0 300 300" class="w-full h-full drop-shadow-sm" role="img" aria-label="לוגו ZEHAVA mekonen NAILS">
                                 <rect width="300" height="300" fill="#ECECE7" rx="150"/>
                                 <circle cx="150" cy="150" r="118" fill="none" stroke="#FFFFFF" stroke-width="14"/>
                                 <text x="150" y="164" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="54" font-weight="500" fill="#CCB6B0" letter-spacing="4">ZEHAVA</text>
@@ -337,7 +338,7 @@
                     </div>
                 </div>
 
-                <!-- Studio Policies & Guidelines Card (Updated Exact Text) -->
+                <!-- Studio Policies & Guidelines Card (Exact Text) -->
                 <div class="boutique-card p-6 sm:p-8 text-center space-y-5">
                     <div class="space-y-2">
                         <h2 class="text-lg sm:text-xl font-extrabold text-[#4A413E]">לקוחות יקרות ❤️</h2>
@@ -390,8 +391,23 @@
                     </div>
 
                     <div id="services-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <!-- Rendered dynamically by JS -->
+                        <!-- Rendered dynamically by JS (Includes nearest slot hint on each card) -->
                     </div>
+
+                    <!-- Smart Broken Nail Repair & 7-Day Warranty Check Card -->
+                    <button type="button" onclick="openRepairWarrantyModal()"
+                        class="w-full text-right p-4 rounded-2xl bg-[#F8F4F1] border border-dashed border-[#CCB6B0] hover:border-[#B39992] transition-all flex items-center justify-between gap-3 cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full bg-white border border-[#E5E0DA] text-[#8F7A74] flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-band-aid text-sm"></i>
+                            </span>
+                            <div class="space-y-0.5">
+                                <h3 class="font-extrabold text-xs sm:text-sm text-[#4A413E]">נשברה לך ציפורן? תיקון מהיר ובדיקת אחריות</h3>
+                                <p class="text-[11px] text-[#7A6C67]">בדיקה אוטומטית אם עבר שבוע מהטיפול האחרון (ללא עלות באחריות) בלי לתפוס תור שלם ביומן</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-xs text-[#B39992] shrink-0"></i>
+                    </button>
                 </div>
             </section>
 
@@ -399,7 +415,7 @@
                  SLIDE 2: DATE & TIME SELECTION
                  ========================================== -->
             <section id="slide-2" class="slide-section space-y-5">
-                <div class="boutique-card p-5 sm:p-7 space-y-6">
+                <div class="boutique-card p-5 sm:p-7 space-y-5">
                     <div class="flex items-center justify-between gap-2">
                         <div>
                             <span class="text-xs font-bold text-[#B39992]">שלב 2 מתוך 3</span>
@@ -411,34 +427,46 @@
                         </button>
                     </div>
 
-                    <!-- Selected Service Mini Pill -->
+                    <!-- Selected Service Mini Pill (with Duration) -->
                     <div class="bg-[#F8F4F1] border border-[#E5E0DA] rounded-2xl px-4 py-3 flex items-center justify-between gap-2 text-xs sm:text-sm">
-                        <span class="font-bold text-[#4A413E]" id="slide2-service-name"></span>
-                        <span class="font-extrabold text-[#8F7A74]" id="slide2-service-price"></span>
+                        <div class="text-right">
+                            <span class="font-bold text-[#4A413E]" id="slide2-service-name"></span>
+                            <span id="slide2-service-duration" class="block text-[11px] text-[#7A6C67] mt-0.5"></span>
+                        </div>
+                        <span class="font-extrabold text-[#8F7A74] shrink-0" id="slide2-service-price" dir="ltr"></span>
                     </div>
+
+                    <!-- One-Tap Next Available Slot Shortcut -->
+                    <div id="next-available-banner" class="hidden"></div>
 
                     <!-- Horizontal Date Strip -->
                     <div class="space-y-2.5">
-                        <span class="block text-xs font-bold text-[#8C7E7A]">בחרי תאריך:</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-[#8C7E7A]">בחרי יום פנוי:</span>
+                            <div class="flex items-center gap-3">
+                                <button type="button" id="toggle-closed-days-btn" onclick="toggleShowClosedDays()"
+                                    class="text-[11px] font-bold text-[#7A6C67] hover:text-[#4A413E] underline cursor-pointer">
+                                    הצג גם ימים סגורים
+                                </button>
+                                <button type="button" onclick="fetchPublicAvailabilityFromServer(true)" class="text-xs font-bold text-[#8F7A74] hover:text-[#4A413E] flex items-center gap-1 cursor-pointer">
+                                    <i class="fa-solid fa-rotate"></i>
+                                    <span>רענן</span>
+                                </button>
+                            </div>
+                        </div>
                         <div id="dates-strip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2">
                             <!-- Rendered dynamically by JS -->
                         </div>
                     </div>
 
-                    <!-- Available Slots Grid -->
+                    <!-- Available Slots Grid (Grouped by Morning / Afternoon / Evening) -->
                     <div class="space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-bold text-[#8C7E7A]">שעות פנויות ליום הנבחר:</span>
-                                <span id="selected-date-display" class="text-xs font-bold text-[#4A413E]"></span>
-                            </div>
-                            <button type="button" onclick="fetchPublicAvailabilityFromServer(true)" class="text-xs font-bold text-[#8F7A74] hover:text-[#4A413E] flex items-center gap-1 cursor-pointer">
-                                <i class="fa-solid fa-rotate"></i>
-                                <span>רענן זמינות</span>
-                            </button>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-[#8C7E7A]">שעות פנויות לתאריך:</span>
+                            <span id="selected-date-display" class="text-xs font-bold text-[#4A413E]"></span>
                         </div>
-                        <div id="slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl transition-all">
-                            <!-- Rendered dynamically by JS -->
+                        <div id="slots-grid" class="space-y-4 rounded-2xl transition-all">
+                            <!-- Rendered dynamically by JS (Overlapping / taken slots are completely hidden) -->
                         </div>
                         <p id="slot-error-inline" class="hidden text-xs font-bold text-red-600 flex items-center gap-1.5 pt-1">
                             <i class="fa-solid fa-circle-exclamation"></i>
@@ -446,8 +474,9 @@
                         </p>
                     </div>
 
-                    <!-- Continue Button -->
-                    <div class="pt-2">
+                    <!-- Live Selection Preview & Continue Button -->
+                    <div class="space-y-3 pt-2 border-t border-[#E5E0DA]/70">
+                        <div id="selected-slot-preview" class="hidden px-4 py-2.5 rounded-2xl bg-[#F8F4F1] border border-[#CCB6B0] text-xs sm:text-sm text-[#4A413E] flex items-center justify-between gap-2"></div>
                         <button type="button" onclick="validateAndGoToSlide3()"
                             class="boutique-pill w-full py-3.5 text-sm sm:text-base font-bold flex items-center justify-center gap-2 cursor-pointer">
                             <span>המשך לפרטים אישיים</span>
@@ -485,7 +514,7 @@
                                     <i class="fa-regular fa-clock text-[#B39992]"></i> 60 דקות
                                 </p>
                             </div>
-                            <div id="summary-price" class="shrink-0 bg-white border border-[#E5E0DA] text-[#4A413E] font-extrabold text-base sm:text-lg px-4 py-2 rounded-2xl shadow-2xs" dir="ltr">
+                            <div id="summary-price" class="shrink-0 bg-white border border-[#E5E0DA] text-[#4A413E] font-extrabold text-base sm:text-lg px-4 py-2 rounded-2xl shadow-sm" dir="ltr">
                                 ₪150
                             </div>
                         </div>
@@ -702,61 +731,314 @@
                     </div>
                 </div>
 
-                <!-- Flexible Schedule Manager (Custom Working Hours & Days Off) -->
-                <div class="boutique-card p-5 sm:p-6 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
+                <!-- Flexible Schedule Manager (Weekly Calendar View + Recurring Template + Daily Overrides) -->
+                <div class="boutique-card p-5 sm:p-6 space-y-5">
+                    <div class="flex flex-col gap-3">
                         <div>
                             <h3 class="text-base sm:text-lg font-extrabold text-[#4A413E]">ניהול ימי ושעות עבודה גמישים</h3>
-                            <p class="text-xs text-[#7A6C67]">בחרי תאריך כדי לפתוח טווח שעות מותאם, להדליק/לכבות שעות או לסמן יום חופש</p>
+                            <p class="text-xs text-[#7A6C67]">בחרי לערוך שבוע שלם (ראשון–שבת), תבנית קבועה לכל שבוע, או יום ספציפי</p>
                         </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
-                        <div>
-                            <label for="admin-schedule-date" class="block text-xs font-bold text-[#4A413E] mb-1">בחירת תאריך לעריכה:</label>
-                            <input id="admin-schedule-date" type="date" onchange="renderAdminScheduleEditor()"
-                                class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] text-sm font-bold text-[#4A413E]">
-                        </div>
-                        <div class="flex gap-2">
-                            <button type="button" onclick="toggleAdminDayOff()" id="btn-toggle-dayoff"
-                                class="flex-1 py-2.5 px-3 rounded-2xl border border-red-200 bg-red-50 text-red-700 text-xs font-bold cursor-pointer">
-                                סמני כיום חופש
+                        <!-- Mode Tabs (Prominent Full-Width Segmented Control) -->
+                        <div class="grid grid-cols-3 gap-1 bg-[#FAF8F5] p-1 rounded-2xl border border-[#E5E0DA]">
+                            <button id="btn-sched-tab-weekview" type="button" onclick="switchAdminScheduleTab('weekview')"
+                                class="px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-[#B39992] text-white cursor-pointer flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-calendar-days"></i>
+                                <span>לפי שבוע</span>
                             </button>
-                            <button type="button" onclick="resetAdminDayToDefault()"
-                                class="py-2.5 px-3 rounded-2xl border border-[#E5E0DA] bg-[#FAF8F5] text-[#4A413E] text-xs font-bold cursor-pointer">
-                                איפוס לברירת מחדל
+                            <button id="btn-sched-tab-weekly" type="button" onclick="switchAdminScheduleTab('weekly')"
+                                class="px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all text-[#7A6C67] hover:text-[#4A413E] cursor-pointer flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-repeat"></i>
+                                <span>תבנית קבועה</span>
+                            </button>
+                            <button id="btn-sched-tab-daily" type="button" onclick="switchAdminScheduleTab('daily')"
+                                class="px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all text-[#7A6C67] hover:text-[#4A413E] cursor-pointer flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>יום ספציפי</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Custom Time Range Picker (From -> To) -->
-                    <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] flex flex-wrap items-end gap-2.5">
-                        <div class="flex-1 min-w-[110px]">
-                            <label for="range-start-hour" class="block text-[11px] font-bold text-[#7A6C67] mb-1">משעה:</label>
-                            <select id="range-start-hour" class="w-full px-3 py-2 rounded-xl bg-white border border-[#E5E0DA] text-xs font-bold text-[#4A413E]"></select>
+                    <!-- CALENDAR WEEK VIEW PANEL (Edit any specific week Sun–Sat) -->
+                    <div id="admin-schedule-weekview-panel" class="space-y-4">
+                        <!-- Week Navigation Header -->
+                        <div class="p-3 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" onclick="shiftCalendarWeek(-1)"
+                                class="px-3 py-2 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] text-xs font-bold text-[#4A413E] flex items-center gap-1.5 cursor-pointer transition-all">
+                                <i class="fa-solid fa-chevron-right text-[10px] text-[#B39992]"></i>
+                                <span>שבוע קודם</span>
+                            </button>
+
+                            <div class="text-center flex-1 min-w-[140px]">
+                                <span id="weekview-range-title" class="block text-sm font-extrabold text-[#4A413E]" dir="ltr">--/-- – --/--</span>
+                                <button id="btn-weekview-jump-today" type="button" onclick="jumpCalendarWeekToToday()"
+                                    class="text-[11px] font-bold text-[#8F7A74] hover:underline cursor-pointer">
+                                    השבוע הנוכחי
+                                </button>
+                            </div>
+
+                            <button type="button" onclick="shiftCalendarWeek(1)"
+                                class="px-3 py-2 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] text-xs font-bold text-[#4A413E] flex items-center gap-1.5 cursor-pointer transition-all">
+                                <span>שבוע הבא</span>
+                                <i class="fa-solid fa-chevron-left text-[10px] text-[#B39992]"></i>
+                            </button>
                         </div>
-                        <div class="flex-1 min-w-[110px]">
-                            <label for="range-end-hour" class="block text-[11px] font-bold text-[#7A6C67] mb-1">עד שעה:</label>
-                            <select id="range-end-hour" class="w-full px-3 py-2 rounded-xl bg-white border border-[#E5E0DA] text-xs font-bold text-[#4A413E]"></select>
+
+                        <!-- Quick Whole-Week Actions -->
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[11px] font-bold text-[#7A6C67] ml-1">פעולות לשבוע:</span>
+                            <button type="button" onclick="applyCalendarWeekPreset('full')"
+                                class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-[11px] font-bold text-[#4A413E] cursor-pointer transition-all">
+                                א׳–ה׳ מלא (09:00–18:00)
+                            </button>
+                            <button type="button" onclick="applyCalendarWeekPreset('morning')"
+                                class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-[11px] font-bold text-[#4A413E] cursor-pointer transition-all">
+                                א׳–ה׳ בוקר (09:00–13:30)
+                            </button>
+                            <button type="button" onclick="copyPreviousCalendarWeek()"
+                                class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-[11px] font-bold text-[#4A413E] flex items-center gap-1 cursor-pointer transition-all">
+                                <i class="fa-regular fa-copy text-[#B39992]"></i>
+                                <span>העתק משבוע קודם</span>
+                            </button>
+                            <button type="button" onclick="saveCurrentCalendarWeekAsTemplate()"
+                                class="px-3 py-1.5 rounded-full bg-[#F8F4F1] hover:bg-[#ECECE7] border border-[#CCB6B0] text-[11px] font-bold text-[#4A413E] flex items-center gap-1 cursor-pointer transition-all">
+                                <i class="fa-solid fa-repeat text-[#8F7A74]"></i>
+                                <span>שמור כתבנית קבועה</span>
+                            </button>
+                            <button id="btn-weekview-reset-week" type="button" onclick="handleResetCalendarWeekClick()"
+                                class="px-3 py-1.5 rounded-full bg-white hover:bg-red-50 border border-[#E5E0DA] text-[11px] font-bold text-[#7A6C67] cursor-pointer transition-all">
+                                איפוס שבוע לתבנית
+                            </button>
                         </div>
-                        <button type="button" onclick="applyCustomTimeRange()"
-                            class="boutique-pill px-4 py-2 text-xs font-bold cursor-pointer">
-                            החל טווח שעות
-                        </button>
+
+                        <!-- 7 Day Cards (Sun–Sat of the Selected Calendar Week) -->
+                        <div id="admin-weekview-days" class="space-y-2.5">
+                            <!-- Rendered dynamically -->
+                        </div>
                     </div>
 
-                    <!-- Individual Hours Toggle Grid -->
-                    <div id="admin-hours-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                        <!-- Rendered dynamically -->
+                    <!-- DAILY OVERRIDE PANEL -->
+                    <div id="admin-schedule-daily-panel" class="hidden space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="admin-schedule-date" class="text-xs font-bold text-[#4A413E]">בחירת תאריך לעריכה:</label>
+                                    <span id="admin-daily-source-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FAF8F5] text-[#7A6C67] border border-[#E5E0DA]">מבוסס על התבנית השבועית</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="selectAdminQuickDate(0)" class="px-2.5 py-1 rounded-full bg-[#FAF8F5] hover:bg-[#F8F4F1] border border-[#E5E0DA] text-[11px] font-bold text-[#4A413E] cursor-pointer">היום</button>
+                                    <button type="button" onclick="selectAdminQuickDate(1)" class="px-2.5 py-1 rounded-full bg-[#FAF8F5] hover:bg-[#F8F4F1] border border-[#E5E0DA] text-[11px] font-bold text-[#4A413E] cursor-pointer">מחר</button>
+                                    <button type="button" onclick="selectAdminQuickDate(2)" class="px-2.5 py-1 rounded-full bg-[#FAF8F5] hover:bg-[#F8F4F1] border border-[#E5E0DA] text-[11px] font-bold text-[#4A413E] cursor-pointer">מחרתיים</button>
+                                </div>
+                                <input id="admin-schedule-date" type="date" onchange="renderAdminScheduleEditor()"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] text-sm font-bold text-[#4A413E]">
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="toggleAdminDayOff()" id="btn-toggle-dayoff"
+                                    class="flex-1 py-2.5 px-3 rounded-2xl border border-red-200 bg-red-50 text-red-700 text-xs font-bold cursor-pointer">
+                                    סמני כיום חופש
+                                </button>
+                                <button type="button" onclick="resetAdminDayToDefault()"
+                                    class="py-2.5 px-3 rounded-2xl border border-[#E5E0DA] bg-[#FAF8F5] text-[#4A413E] text-xs font-bold cursor-pointer">
+                                    איפוס לשבועי
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- One-Tap Daily Presets -->
+                        <div class="space-y-2">
+                            <span class="block text-[11px] font-bold text-[#7A6C67]">בחירה מהירה לתאריך זה:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="applyDailyPreset('morning')" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-xs font-bold text-[#4A413E] cursor-pointer transition-all">
+                                    ☀️ בוקר (09:00–13:30)
+                                </button>
+                                <button type="button" onclick="applyDailyPreset('afternoon')" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-xs font-bold text-[#4A413E] cursor-pointer transition-all">
+                                    🌙 צהריים-ערב (13:30–19:30)
+                                </button>
+                                <button type="button" onclick="applyDailyPreset('full')" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-xs font-bold text-[#4A413E] cursor-pointer transition-all">
+                                    יום מלא (09:00–18:00)
+                                </button>
+                                <button type="button" onclick="applyDailyPreset('long')" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-xs font-bold text-[#4A413E] cursor-pointer transition-all">
+                                    יום ארוך (09:00–19:30)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Custom Time Range Picker (From -> To + Step) -->
+                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] space-y-2">
+                            <span class="block text-[11px] font-bold text-[#7A6C67]">או הגדרת טווח שעות מותאם אישית:</span>
+                            <div class="flex flex-wrap items-end gap-2.5">
+                                <div class="flex-1 min-w-[90px]">
+                                    <label for="range-start-hour" class="block text-[11px] font-bold text-[#7A6C67] mb-1">משעה:</label>
+                                    <select id="range-start-hour" class="w-full px-3 py-2 rounded-xl bg-white border border-[#E5E0DA] text-xs font-bold text-[#4A413E]"></select>
+                                </div>
+                                <div class="flex-1 min-w-[90px]">
+                                    <label for="range-end-hour" class="block text-[11px] font-bold text-[#7A6C67] mb-1">עד שעה:</label>
+                                    <select id="range-end-hour" class="w-full px-3 py-2 rounded-xl bg-white border border-[#E5E0DA] text-xs font-bold text-[#4A413E]"></select>
+                                </div>
+                                <div class="flex-1 min-w-[95px]">
+                                    <label for="range-step-minutes" class="block text-[11px] font-bold text-[#7A6C67] mb-1">מרווח:</label>
+                                    <select id="range-step-minutes" class="w-full px-3 py-2 rounded-xl bg-white border border-[#E5E0DA] text-xs font-bold text-[#4A413E]">
+                                        <option value="30">כל 30 דק׳</option>
+                                        <option value="60">כל 60 דק׳</option>
+                                        <option value="90" selected>כל 90 דק׳</option>
+                                    </select>
+                                </div>
+                                <button type="button" onclick="applyCustomTimeRange()"
+                                    class="boutique-pill px-4 py-2 text-xs font-bold cursor-pointer">
+                                    החל טווח
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Individual Hours Toggle Grid with Quick Select/Clear -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2 text-[11px]">
+                                <span class="font-bold text-[#7A6C67]">לחצי על כל שעה לפתיחה/סגירה (✓ = פתוח, <i class="fa-solid fa-lock text-amber-700 text-[9px]"></i> = תפוס):</span>
+                                <div class="flex items-center gap-2.5">
+                                    <button type="button" onclick="setAllDailyHours(true)" class="font-bold text-[#8F7A74] hover:underline cursor-pointer">בחרי הכל</button>
+                                    <button type="button" onclick="setAllDailyHours(false)" class="font-bold text-[#7A6C67] hover:text-red-600 hover:underline cursor-pointer">נקי הכל</button>
+                                </div>
+                            </div>
+                            <div id="admin-hours-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Add Single Custom Hour -->
+                        <div class="flex items-center gap-2 pt-1">
+                            <input id="custom-hour-input" type="time" class="px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E5E0DA] text-xs font-bold text-[#4A413E]">
+                            <button type="button" onclick="addCustomHourToDay()"
+                                class="boutique-pill-outline px-4 py-2 text-xs font-bold cursor-pointer">
+                                + הוספת שעה ספציפית
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- Add Single Custom Hour -->
-                    <div class="flex items-center gap-2 pt-1">
-                        <input id="custom-hour-input" type="time" class="px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E5E0DA] text-xs font-bold text-[#4A413E]">
-                        <button type="button" onclick="addCustomHourToDay()"
-                            class="boutique-pill-outline px-4 py-2 text-xs font-bold cursor-pointer">
-                            + הוספת שעה ספציפית
-                        </button>
+                    <!-- WEEKLY RECURRING SCHEDULE PANEL -->
+                    <div id="admin-schedule-weekly-panel" class="hidden space-y-4">
+                        <!-- Compact Interactive Day Selector Chips (Single & Multi-Day) -->
+                        <div class="space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-[#4A413E]">1. בחרי יום (או כמה ימים יחד):</span>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" onclick="selectWeeklyDayGroup([0,1,2,3,4])"
+                                        class="px-2.5 py-1 rounded-full bg-[#FAF8F5] hover:bg-[#F8F4F1] border border-[#E5E0DA] text-[11px] font-bold text-[#4A413E] cursor-pointer">
+                                        א׳–ה׳ יחד
+                                    </button>
+                                    <button type="button" onclick="selectWeeklyDayGroup([0,1,2,3,4,5])"
+                                        class="px-2.5 py-1 rounded-full bg-[#FAF8F5] hover:bg-[#F8F4F1] border border-[#E5E0DA] text-[11px] font-bold text-[#4A413E] cursor-pointer">
+                                        א׳–ו׳ יחד
+                                    </button>
+                                    <button type="button" id="btn-weekly-multiselect" onclick="toggleWeeklyMultiSelectMode()"
+                                        class="px-2.5 py-1 rounded-full border border-[#E5E0DA] bg-white text-[11px] font-bold text-[#7A6C67] cursor-pointer">
+                                        בחירה מרובה
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="admin-weekly-day-chips" class="grid grid-cols-7 gap-1.5">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Selected Weekday(s) Detailed Editor -->
+                        <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] space-y-3.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 id="weekly-editing-day-title" class="text-sm font-extrabold text-[#4A413E]">עריכת יום ראשון</h4>
+                                <button type="button" onclick="toggleSelectedWeeklyDayOff()" id="btn-weekly-toggle-dayoff"
+                                    class="py-1.5 px-3.5 rounded-full border border-red-200 bg-red-50 text-red-700 text-xs font-bold cursor-pointer">
+                                    סמני כיום חופש קבוע
+                                </button>
+                            </div>
+
+                            <!-- One-Tap Presets for Selected Weekday(s) -->
+                            <div class="space-y-1.5">
+                                <span class="block text-[11px] font-bold text-[#7A6C67]">2. בחירה מהירה בלחיצה (חלה על כל הימים המסומנים):</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button type="button" onclick="applyWeeklyPreset('morning')" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-xs font-bold text-[#4A413E] cursor-pointer transition-all">
+                                        ☀️ בוקר (09:00–13:30)
+                                    </button>
+                                    <button type="button" onclick="applyWeeklyPreset('afternoon')" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-xs font-bold text-[#4A413E] cursor-pointer transition-all">
+                                        🌙 צהריים-ערב (13:30–19:30)
+                                    </button>
+                                    <button type="button" onclick="applyWeeklyPreset('full')" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-xs font-bold text-[#4A413E] cursor-pointer transition-all">
+                                        יום מלא (09:00–18:00)
+                                    </button>
+                                    <button type="button" onclick="applyWeeklyPreset('long')" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-xs font-bold text-[#4A413E] cursor-pointer transition-all">
+                                        יום ארוך (09:00–19:30)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Weekly Range Picker -->
+                            <div class="p-3 rounded-2xl bg-white border border-[#E5E0DA] space-y-2">
+                                <span class="block text-[11px] font-bold text-[#7A6C67]">או טווח שעות מותאם אישית:</span>
+                                <div class="flex flex-wrap items-end gap-2.5">
+                                    <div class="flex-1 min-w-[85px]">
+                                        <label for="weekly-range-start-hour" class="block text-[11px] font-bold text-[#7A6C67] mb-1">משעה:</label>
+                                        <select id="weekly-range-start-hour" class="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E5E0DA] text-xs font-bold text-[#4A413E]"></select>
+                                    </div>
+                                    <div class="flex-1 min-w-[85px]">
+                                        <label for="weekly-range-end-hour" class="block text-[11px] font-bold text-[#7A6C67] mb-1">עד שעה:</label>
+                                        <select id="weekly-range-end-hour" class="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E5E0DA] text-xs font-bold text-[#4A413E]"></select>
+                                    </div>
+                                    <div class="flex-1 min-w-[90px]">
+                                        <label for="weekly-range-step-minutes" class="block text-[11px] font-bold text-[#7A6C67] mb-1">מרווח:</label>
+                                        <select id="weekly-range-step-minutes" class="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E5E0DA] text-xs font-bold text-[#4A413E]">
+                                            <option value="30">כל 30 דק׳</option>
+                                            <option value="60">כל 60 דק׳</option>
+                                            <option value="90" selected>כל 90 דק׳</option>
+                                        </select>
+                                    </div>
+                                    <button type="button" onclick="applyWeeklyCustomTimeRange()"
+                                        class="boutique-pill px-4 py-2 text-xs font-bold cursor-pointer">
+                                        החל
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Individual Hours Toggle Grid with Quick Select/Clear -->
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2 text-[11px]">
+                                    <span class="font-bold text-[#7A6C67]">3. שעות מדויקות (✓ = פתוח):</span>
+                                    <div class="flex items-center gap-2.5">
+                                        <button type="button" onclick="setAllWeeklyHours(true)" class="font-bold text-[#8F7A74] hover:underline cursor-pointer">בחרי הכל</button>
+                                        <button type="button" onclick="setAllWeeklyHours(false)" class="font-bold text-[#7A6C67] hover:text-red-600 hover:underline cursor-pointer">נקי הכל</button>
+                                    </div>
+                                </div>
+                                <div id="admin-weekly-hours-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Add Custom Single Hour to Selected Weekday(s) -->
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <input id="weekly-custom-hour-input" type="time" class="px-3 py-2 rounded-xl bg-white border border-[#E5E0DA] text-xs font-bold text-[#4A413E]">
+                                <button type="button" onclick="addCustomHourToWeeklyDay()"
+                                    class="boutique-pill-outline px-4 py-2 text-xs font-bold cursor-pointer">
+                                    + הוספת שעה
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Compact 7-Day Summary At a Glance -->
+                        <div class="space-y-2">
+                            <span class="block text-xs font-bold text-[#4A413E]">סיכום שבועי (לחצי לשינוי מהיר של פתוח/חופש):</span>
+                            <div id="admin-weekly-days-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Future Date Overrides Info & Reset Weekly Template -->
+                        <div class="pt-2 border-t border-[#E5E0DA] flex flex-wrap items-center justify-between gap-2.5 text-xs">
+                            <div id="weekly-overrides-info" class="text-[#7A6C67] font-medium">
+                                <!-- Rendered dynamically -->
+                            </div>
+                            <button id="btn-reset-weekly-all" type="button" onclick="handleResetWeeklyTemplateClick()"
+                                class="py-2 px-3.5 rounded-full border border-[#E5E0DA] bg-[#FAF8F5] text-[#4A413E] hover:border-[#CCB6B0] text-xs font-bold cursor-pointer">
+                                איפוס תבנית שבועית לברירת מחדל
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -815,7 +1097,7 @@
 
     <!-- Error Popup Modal (Missing Time Slot / Validation) -->
     <div id="error-popup-modal" role="alertdialog" aria-modal="true" aria-labelledby="error-popup-title"
-        class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+        class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="boutique-card w-full max-w-sm p-6 text-center space-y-4">
             <div class="w-14 h-14 rounded-full bg-red-50 text-red-500 border border-red-100 flex items-center justify-center mx-auto text-2xl">
                 <i class="fa-solid fa-clock"></i>
@@ -833,16 +1115,41 @@
         </div>
     </div>
 
+    <!-- Broken Nail Repair & 7-Day Warranty Check Modal -->
+    <div id="repair-warranty-modal" role="dialog" aria-modal="true" aria-labelledby="repair-modal-title"
+        class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="boutique-card w-full max-w-md p-6 space-y-4 max-h-[88vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 id="repair-modal-title" class="font-extrabold text-lg text-[#4A413E]">תיקון ציפורן ובדיקת אחריות</h3>
+                <button type="button" onclick="closeRepairWarrantyModal()" aria-label="סגירה"
+                    class="w-8 h-8 rounded-full bg-[#FAF8F5] text-[#7A6C67] flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-[#7A6C67] leading-relaxed">
+                הזיני את מספר הטלפון שלך ונבדוק מיד אם את עדיין במסגרת <strong>שבוע האחריות (תיקון ללא עלות)</strong> או שמדובר בתיקון בתשלום — ותוכלי לתאם 15 דקות מהירות בוואטסאפ מול זהבה.
+            </p>
+            <div class="flex gap-2">
+                <input id="repair-phone-input" type="tel" inputmode="tel" placeholder="050-0000000" dir="ltr"
+                    class="flex-1 px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] text-sm">
+                <button type="button" onclick="checkRepairWarranty()" class="boutique-pill px-5 py-2.5 text-xs font-bold cursor-pointer">
+                    בדיקה
+                </button>
+            </div>
+            <div id="repair-warranty-results" class="space-y-3 pt-1"></div>
+        </div>
+    </div>
+
     <!-- Real-Time New Booking Popup for Admin -->
     <div id="new-booking-popup" role="dialog" aria-modal="true" aria-labelledby="new-booking-popup-title"
-        class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+        class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="boutique-card w-full max-w-md p-6 text-center space-y-4 border-2 border-[#B39992]">
             <div class="w-14 h-14 rounded-full bg-[#F8F4F1] border border-[#CCB6B0] text-[#8F7A74] flex items-center justify-center mx-auto text-2xl">
                 <i class="fa-solid fa-bell"></i>
             </div>
             <div class="space-y-1">
                 <h3 id="new-booking-popup-title" class="font-extrabold text-xl text-[#4A413E]">נקבע תור חדש! ✨</h3>
-                <p class="text-xs text-[#7A6C67]">התור נשמר ביומן והשעה נסגרה אוטומטית באתר</p>
+                <p class="text-xs text-[#7A6C67]">התור נשמר ביומן וכל השעות החופפות נסגרו אוטומטית</p>
             </div>
             <div class="bg-[#FAF8F5] rounded-2xl p-4 text-right space-y-1.5 border border-[#E5E0DA] text-xs sm:text-sm">
                 <div><span class="text-[#7A6C67]">לקוחה:</span> <strong id="popup-client" class="text-[#4A413E]"></strong></div>
@@ -863,7 +1170,7 @@
 
     <!-- My Appointments / Cancel Booking Modal -->
     <div id="my-appointments-modal" role="dialog" aria-modal="true" aria-labelledby="my-appts-title"
-        class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+        class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="boutique-card w-full max-w-md p-6 space-y-4 max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between">
                 <h3 id="my-appts-title" class="font-extrabold text-lg text-[#4A413E]">התורים שלי / ביטול תור</h3>
@@ -886,7 +1193,7 @@
 
     <!-- Google Sheets Setup Modal -->
     <div id="sheets-modal" role="dialog" aria-modal="true" aria-labelledby="sheets-modal-title"
-        class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+        class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="boutique-card w-full max-w-lg p-6 space-y-4 max-h-[88vh] overflow-y-auto">
             <div class="flex items-center justify-between">
                 <h3 id="sheets-modal-title" class="font-extrabold text-lg text-[#4A413E]">חיבור מאובטח ל-Google Sheets</h3>
@@ -907,7 +1214,7 @@
 
             <div class="space-y-2 pt-2 border-t border-[#E5E0DA]">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-[#4A413E]">קוד Google Apps Script מאובטח (להדבקה ב-Extensions -> Apps Script):</span>
+                    <span class="text-xs font-bold text-[#4A413E]">קוד Google Apps Script מאובטח (תומך חפיפות זמן + שעות שבועיות):</span>
                     <button type="button" onclick="copyAppsScript()" class="boutique-pill-outline px-3 py-1 text-[11px] font-bold cursor-pointer">
                         העתקת קוד
                     </button>
@@ -920,7 +1227,7 @@
 
     <!-- Accessibility Statement Modal (SI 5568) -->
     <div id="a11y-statement-modal" role="dialog" aria-modal="true" aria-labelledby="a11y-stmt-title"
-        class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+        class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="boutique-card w-full max-w-lg p-6 space-y-4 max-h-[85vh] overflow-y-auto text-right">
             <div class="flex items-center justify-between">
                 <h3 id="a11y-stmt-title" class="font-extrabold text-lg text-[#4A413E]">הצהרת נגישות</h3>
@@ -992,21 +1299,45 @@
             { id: 'feet-gel', name: 'לק ג׳ל רגליים', duration: 45, price: 120, desc: 'סידור ציפורניים, טיפול בעור ומריחת לק ג׳ל עמיד' }
         ];
 
+        const STUDIO_WHATSAPP = '972500000000';
         const DEFAULT_SLOTS = ['09:00', '10:30', '12:00', '13:30', '15:00', '16:30', '18:00', '19:30'];
+        const FRIDAY_DEFAULT_SLOTS = ['09:00', '10:30', '12:00', '13:30'];
         const ALL_POSSIBLE_HOURS = [
             '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
             '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30',
             '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30',
             '20:00', '20:30', '21:00'
         ];
+        const QUICK_ADMIN_HOURS = ['08:00', '09:00', '10:00', '10:30', '11:00', '12:00', '13:00', '13:30', '14:00', '15:00', '16:00', '16:30', '17:00', '18:00', '19:00', '19:30', '20:00'];
+        const WEEKDAY_NAMES = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'יום שבת'];
+        const WEEKDAY_SHORT_NAMES = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+        const SCHEDULE_PRESETS = {
+            morning: { label: 'בוקר', start: '09:00', end: '13:30', step: 90 },
+            afternoon: { label: 'צהריים-ערב', start: '13:30', end: '19:30', step: 90 },
+            full: { label: 'יום מלא', start: '09:00', end: '18:00', step: 90 },
+            long: { label: 'יום ארוך', start: '09:00', end: '19:30', step: 90 }
+        };
 
         // SHA-256 hash of local fallback PIN '1234' (never stored in plaintext)
         const FALLBACK_PIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 
+        function getDefaultWeeklySchedule() {
+            return {
+                '0': { dayOff: false, slots: [...DEFAULT_SLOTS] },
+                '1': { dayOff: false, slots: [...DEFAULT_SLOTS] },
+                '2': { dayOff: false, slots: [...DEFAULT_SLOTS] },
+                '3': { dayOff: false, slots: [...DEFAULT_SLOTS] },
+                '4': { dayOff: false, slots: [...DEFAULT_SLOTS] },
+                '5': { dayOff: false, slots: [...FRIDAY_DEFAULT_SLOTS] },
+                '6': { dayOff: true, slots: [] }
+            };
+        }
+
         let googleSheetUrl = localStorage.getItem('zehava_sheet_url') || '';
         let bookings = [];
-        let occupiedSlotsFromServer = []; // Privacy-safe [{date, time}]
+        let occupiedSlotsFromServer = []; // Privacy-safe [{date, time, duration}]
         let customSchedules = {}; // { 'YYYY-MM-DD': { dayOff: bool, slots: ['09:00', ...] } }
+        let weeklySchedule = getDefaultWeeklySchedule();
 
         let currentSlide = 0;
         let selectedService = SERVICES[0];
@@ -1016,8 +1347,20 @@
         let isAdminLoggedIn = false;
         let activeAdminPin = '';
 
+        // Schedule UI state
+        let adminScheduleMode = 'weekview'; // 'weekview' | 'weekly' | 'daily'
+        let weekViewStartISO = ''; // Sunday ISO of the currently displayed calendar week
+        let expandedWeekViewDate = ''; // Which date card is expanded inline inside weekview
+        let pendingResetWeekViewConfirm = false;
+        let selectedWeeklyDay = 0;
+        let selectedWeeklyDays = [0];
+        let weeklyMultiSelectMode = false;
+        let showClosedDatesInClient = false;
+        let pendingClearOverridesConfirm = false;
+        let pendingResetWeeklyConfirm = false;
+
         // ==========================================
-        // 2. SECURITY & HELPER UTILITIES
+        // 2. SECURITY, PHONE & TIME-INTERVAL HELPERS
         // ==========================================
         function escapeHTML(str) {
             if (str === null || str === undefined) return '';
@@ -1030,7 +1373,120 @@
         }
 
         function normalizePhone(phone) {
-            return String(phone || '').replace(/\D/g, '');
+            let digits = String(phone || '').replace(/\D/g, '');
+            if (digits.startsWith('972') && digits.length >= 11) {
+                digits = '0' + digits.slice(3);
+            }
+            return digits;
+        }
+
+        function timeToMinutes(timeStr) {
+            if (!timeStr || typeof timeStr !== 'string' || !timeStr.includes(':')) return -1;
+            const [hh, mm] = timeStr.split(':').map(Number);
+            if (isNaN(hh) || isNaN(mm)) return -1;
+            return hh * 60 + mm;
+        }
+
+        function minutesToTime(totalMin) {
+            const hh = String(Math.floor(totalMin / 60)).padStart(2, '0');
+            const mm = String(totalMin % 60).padStart(2, '0');
+            return `${hh}:${mm}`;
+        }
+
+        function formatTimeRange(startTime, durationMin) {
+            const start = timeToMinutes(startTime);
+            if (start < 0) return startTime || '--:--';
+            return `${startTime}–${minutesToTime(start + (Number(durationMin) || 60))}`;
+        }
+
+        function isIntervalOverlapping(startA, endA, startB, endB) {
+            return startA < endB && startB < endA;
+        }
+
+        function resolveBookingDuration(b) {
+            const explicit = Number(b && b.duration);
+            if (!isNaN(explicit) && explicit > 0) return explicit;
+            const byId = SERVICES.find(s => s.id === b?.serviceId);
+            if (byId) return byId.duration;
+            const byName = SERVICES.find(s => s.name === b?.serviceName);
+            if (byName) return byName.duration;
+            return 60;
+        }
+
+        function getBookedIntervalsForDate(dateStr) {
+            const intervals = [];
+            const seenKeys = new Set();
+
+            bookings.forEach(b => {
+                if (b.date !== dateStr || !b.time) return;
+                const startMin = timeToMinutes(b.time);
+                if (startMin < 0) return;
+                const dur = resolveBookingDuration(b);
+                seenKeys.add(`${b.date}|${b.time}`);
+                intervals.push({
+                    time: b.time,
+                    startMin,
+                    endMin: startMin + dur,
+                    endTime: minutesToTime(startMin + dur),
+                    duration: dur
+                });
+            });
+
+            occupiedSlotsFromServer.forEach(s => {
+                if (s.date !== dateStr || !s.time) return;
+                const key = `${s.date}|${s.time}`;
+                if (seenKeys.has(key)) return;
+                const startMin = timeToMinutes(s.time);
+                if (startMin < 0) return;
+                const dur = Number(s.duration) > 0 ? Number(s.duration) : 60;
+                intervals.push({
+                    time: s.time,
+                    startMin,
+                    endMin: startMin + dur,
+                    endTime: minutesToTime(startMin + dur),
+                    duration: dur
+                });
+            });
+
+            return intervals;
+        }
+
+        function isSlotAvailableForDuration(dateStr, startTime, durationMin) {
+            const candStart = timeToMinutes(startTime);
+            if (candStart < 0) return false;
+            const candEnd = candStart + (Number(durationMin) || 60);
+            const intervals = getBookedIntervalsForDate(dateStr);
+            return !intervals.some(inv => isIntervalOverlapping(candStart, candEnd, inv.startMin, inv.endMin));
+        }
+
+        function getDayOfWeekFromISO(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return new Date(y, m - 1, d).getDay();
+        }
+
+        function getWeeklyDaySchedule(dayOfWeek) {
+            const key = String(dayOfWeek);
+            const entry = weeklySchedule && weeklySchedule[key];
+            if (entry && typeof entry === 'object') {
+                return {
+                    dayOff: Boolean(entry.dayOff),
+                    slots: Array.isArray(entry.slots) ? [...entry.slots].sort() : []
+                };
+            }
+            return getDefaultWeeklySchedule()[key];
+        }
+
+        function generateSlotsInRange(startH, endH, stepMin) {
+            const startMin = timeToMinutes(startH);
+            const endMin = timeToMinutes(endH);
+            if (startMin < 0 || endMin < 0 || startMin >= endMin) return null;
+            // Generate time slots from startMin to endMin inclusive using the chosen interval
+            const step = Number(stepMin) > 0 ? Number(stepMin) : 90;
+            const generated = [];
+            for (let m = startMin; m <= endMin; m += step) {
+                generated.push(minutesToTime(m));
+            }
+            return generated;
         }
 
         async function sha256(message) {
@@ -1040,9 +1496,23 @@
             return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
-        function getTodayISO() {
-            const d = new Date();
+        function formatISODate(d) {
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function parseISODateLocal(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function getStartOfWeekSunday(dateObj) {
+            const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+            d.setDate(d.getDate() - d.getDay());
+            return d;
+        }
+
+        function getTodayISO() {
+            return formatISODate(new Date());
         }
 
         function formatHebrewDate(dateStr) {
@@ -1051,10 +1521,12 @@
             if (parts.length !== 3) return dateStr;
             const [y, m, d] = parts.map(Number);
             const dt = new Date(y, m - 1, d);
-            const days = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'];
             const todayISO = getTodayISO();
-            const suffix = dateStr === todayISO ? ' (היום)' : '';
-            return `${days[dt.getDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}${suffix}`;
+            const tomorrowDt = new Date();
+            tomorrowDt.setDate(tomorrowDt.getDate() + 1);
+            const tomorrowISO = `${tomorrowDt.getFullYear()}-${String(tomorrowDt.getMonth() + 1).padStart(2, '0')}-${String(tomorrowDt.getDate()).padStart(2, '0')}`;
+            const suffix = dateStr === todayISO ? ' (היום)' : dateStr === tomorrowISO ? ' (מחר)' : '';
+            return `${WEEKDAY_NAMES[dt.getDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}${suffix}`;
         }
 
         let toastTimer = null;
@@ -1072,16 +1544,36 @@
         // ==========================================
         // 3. LOCAL & SERVER STORAGE SYNC
         // ==========================================
+        function applyRemoteSchedulesPayload(schedulesObj) {
+            if (!schedulesObj || typeof schedulesObj !== 'object') return;
+            Object.entries(schedulesObj).forEach(([key, val]) => {
+                if (!val || typeof val !== 'object') return;
+                if (key === '__WEEKLY__') {
+                    weeklySchedule = { ...getDefaultWeeklySchedule(), ...val };
+                } else {
+                    customSchedules[key] = val;
+                }
+            });
+        }
+
         function loadLocalState() {
             try {
                 const rawBookings = localStorage.getItem('zehava_bookings_v2');
                 const rawSchedules = localStorage.getItem('zehava_schedules_v2');
+                const rawWeekly = localStorage.getItem('zehava_weekly_schedule_v2');
                 if (rawBookings) bookings = JSON.parse(rawBookings);
                 if (rawSchedules) customSchedules = JSON.parse(rawSchedules);
+                if (rawWeekly) {
+                    const parsed = JSON.parse(rawWeekly);
+                    if (parsed && typeof parsed === 'object') {
+                        weeklySchedule = { ...getDefaultWeeklySchedule(), ...parsed };
+                    }
+                }
             } catch (e) {
                 console.warn('Storage load error:', e);
                 bookings = [];
                 customSchedules = {};
+                weeklySchedule = getDefaultWeeklySchedule();
             }
         }
 
@@ -1089,6 +1581,7 @@
             try {
                 localStorage.setItem('zehava_bookings_v2', JSON.stringify(bookings));
                 localStorage.setItem('zehava_schedules_v2', JSON.stringify(customSchedules));
+                localStorage.setItem('zehava_weekly_schedule_v2', JSON.stringify(weeklySchedule));
             } catch (e) {
                 console.error('Storage save error', e);
             }
@@ -1108,11 +1601,15 @@
                     occupiedSlotsFromServer = data.slots;
                 }
                 if (data.schedules && typeof data.schedules === 'object') {
-                    customSchedules = { ...customSchedules, ...data.schedules };
+                    applyRemoteSchedulesPayload(data.schedules);
                     saveLocalState();
                 }
-                renderDatesStrip();
-                renderTimeSlots();
+                renderServices();
+                if (currentSlide === 2) {
+                    renderNextAvailableBanner();
+                    renderDatesStrip();
+                    renderTimeSlots();
+                }
                 if (notifyUser) showToast('השעות הפנויות עודכנו בזמן אמת!');
             } catch (e) {
                 console.warn('Could not fetch public slots from server:', e);
@@ -1136,7 +1633,7 @@
             }
         }
 
-        async function syncScheduleToGoogleSheet(dateStr, scheduleObj) {
+        async function syncScheduleToGoogleSheet(dateKey, scheduleObj) {
             if (!googleSheetUrl || !activeAdminPin) return;
             try {
                 await fetch(googleSheetUrl, {
@@ -1145,12 +1642,20 @@
                     body: JSON.stringify({
                         action: 'saveSchedule',
                         pin: activeAdminPin,
-                        date: dateStr,
+                        date: dateKey,
                         schedule: scheduleObj
                     })
                 });
             } catch (e) {
                 console.warn('Sync schedule error:', e);
+            }
+        }
+
+        // Sync multiple schedule updates sequentially to avoid Google Apps Script LockService contention
+        async function syncMultipleSchedulesSequentially(entries) {
+            if (!googleSheetUrl || !activeAdminPin || !Array.isArray(entries)) return;
+            for (const [dateKey, scheduleObj] of entries) {
+                await syncScheduleToGoogleSheet(dateKey, scheduleObj);
             }
         }
 
@@ -1173,6 +1678,9 @@
                 btnClient.classList.add('text-[#7A6C67]');
                 if (isAdminLoggedIn) {
                     renderAdminDashboard();
+                    renderAdminWeekView();
+                    renderAdminScheduleEditor();
+                    renderAdminWeeklyEditor();
                 }
             } else {
                 adminView.classList.add('hidden');
@@ -1181,8 +1689,12 @@
                 btnClient.classList.remove('text-[#7A6C67]');
                 btnAdmin.classList.remove('bg-[#B39992]', 'text-white');
                 btnAdmin.classList.add('text-[#7A6C67]');
-                renderDatesStrip();
-                renderTimeSlots();
+                renderServices();
+                if (currentSlide === 2) {
+                    renderNextAvailableBanner();
+                    renderDatesStrip();
+                    renderTimeSlots();
+                }
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -1211,9 +1723,23 @@
                 });
             }
 
+            if (slideNum === 1) {
+                renderServices();
+            }
+
             if (slideNum === 2) {
                 document.getElementById('slide2-service-name').textContent = selectedService.name;
                 document.getElementById('slide2-service-price').textContent = `₪${selectedService.price}`;
+                const durEl = document.getElementById('slide2-service-duration');
+                if (durEl) {
+                    durEl.textContent = `משך הטיפול: ${selectedService.duration} דקות • מוצגות רק שעות פנויות`;
+                }
+                // Auto-jump to nearest open date if selected date is closed or full
+                if (!selectedDate || getAvailableSlotsForDate(selectedDate, selectedService.duration).length === 0) {
+                    const nearest = findFirstAvailableSlot(selectedService.duration);
+                    if (nearest) selectedDate = nearest.date;
+                }
+                renderNextAvailableBanner();
                 renderDatesStrip();
                 renderTimeSlots();
             }
@@ -1233,6 +1759,10 @@
             if (!container) return;
             container.innerHTML = SERVICES.map(srv => {
                 const isSelected = selectedService && selectedService.id === srv.id;
+                const nearest = findFirstAvailableSlot(srv.duration);
+                const nearestBadge = nearest
+                    ? `<span class="text-[10px] font-bold text-[#8F7A74] bg-white px-2.5 py-0.5 rounded-full border border-[#E5E0DA]">הכי קרוב: ${escapeHTML(nearest.shortDate)} ב-${nearest.time}</span>`
+                    : '';
                 return `
                     <button type="button" onclick="selectService('${srv.id}')"
                         class="text-right p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-3 ${
@@ -1247,9 +1777,9 @@
                             </div>
                             <p class="text-xs text-[#7A6C67] leading-relaxed">${escapeHTML(srv.desc)}</p>
                         </div>
-                        <div class="flex items-center justify-between pt-2 border-t border-[#E5E0DA]/70 text-xs font-bold text-[#8C7E7A]">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-[#E5E0DA]/70 text-xs font-bold text-[#8C7E7A]">
                             <span><i class="fa-regular fa-clock text-[#B39992] ml-1"></i>${srv.duration} דקות</span>
-                            <span class="text-[#B39992]">בחירה <i class="fa-solid fa-chevron-left text-[10px]"></i></span>
+                            ${nearestBadge || `<span class="text-[#B39992]">בחירה <i class="fa-solid fa-chevron-left text-[10px]"></i></span>`}
                         </div>
                     </button>
                 `;
@@ -1260,43 +1790,131 @@
             const found = SERVICES.find(s => s.id === id);
             if (!found) return;
             selectedService = found;
+            // Clear stale selectedTime if incompatible with new duration
+            if (selectedTime && selectedDate && !isSlotAvailableForDuration(selectedDate, selectedTime, found.duration)) {
+                selectedTime = '';
+            }
             renderServices();
             goToSlide(2);
         }
 
         // ==========================================
-        // 5. DATE & TIME SLOTS (HIDDEN WHEN BOOKED)
+        // 5. DATE & TIME SLOTS (DURATION-AWARE + EASY PICK)
         // ==========================================
-        function getAvailableSlotsForDate(dateStr) {
+        function getBaseSlotsForDate(dateStr) {
             const custom = customSchedules[dateStr];
-            let baseSlots = [];
-
             if (custom) {
                 if (custom.dayOff) return [];
-                baseSlots = Array.isArray(custom.slots) ? [...custom.slots] : [];
-            } else {
-                const [y, m, d] = dateStr.split('-').map(Number);
-                const dayOfWeek = new Date(y, m - 1, d).getDay();
-                if (dayOfWeek === 6) return []; // Saturday closed by default
-                baseSlots = dayOfWeek === 5 ? ['09:00', '10:30', '12:00', '13:30'] : [...DEFAULT_SLOTS];
+                return Array.isArray(custom.slots) ? [...custom.slots].sort() : [];
             }
+            const daySched = getWeeklyDaySchedule(getDayOfWeekFromISO(dateStr));
+            if (daySched.dayOff) return [];
+            return daySched.slots;
+        }
 
-            // Collect booked slots from both local and server
-            const takenSet = new Set();
-            bookings.forEach(b => { if (b.date === dateStr) takenSet.add(b.time); });
-            occupiedSlotsFromServer.forEach(s => { if (s.date === dateStr) takenSet.add(s.time); });
+        function getAvailableSlotsForDate(dateStr, durationMin = (selectedService?.duration || 60)) {
+            const baseSlots = getBaseSlotsForDate(dateStr);
+            if (baseSlots.length === 0) return [];
+            const bookedIntervals = getBookedIntervalsForDate(dateStr);
 
-            // Completely hide taken slots
-            return baseSlots.filter(t => !takenSet.has(t)).sort();
+            // Hide every slot whose [slotStart, slotStart + duration) overlaps any existing booking
+            return baseSlots.filter(t => {
+                const startMin = timeToMinutes(t);
+                if (startMin < 0) return false;
+                const endMin = startMin + (Number(durationMin) || 60);
+                return !bookedIntervals.some(inv => isIntervalOverlapping(startMin, endMin, inv.startMin, inv.endMin));
+            }).sort();
+        }
+
+        function findFirstAvailableSlot(serviceDuration = (selectedService?.duration || 60)) {
+            const today = new Date();
+            const todayISO = getTodayISO();
+            const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+            const tomorrowISO = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
+
+            for (let i = 0; i < 21; i++) {
+                const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+                const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                const freeSlots = getAvailableSlotsForDate(iso, serviceDuration);
+                if (freeSlots.length > 0) {
+                    const shortDate = iso === todayISO ? 'היום' : iso === tomorrowISO ? 'מחר' : `${d.getDate()}/${d.getMonth() + 1}`;
+                    return { date: iso, time: freeSlots[0], shortDate };
+                }
+            }
+            return null;
+        }
+
+        function renderNextAvailableBanner() {
+            const banner = document.getElementById('next-available-banner');
+            if (!banner) return;
+            const nearest = findFirstAvailableSlot(selectedService?.duration || 60);
+            if (!nearest) {
+                banner.classList.add('hidden');
+                return;
+            }
+            banner.classList.remove('hidden');
+            banner.innerHTML = `
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-[#F8F4F1] border border-[#CCB6B0] flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5 text-right">
+                        <span class="w-9 h-9 rounded-full bg-white border border-[#E5E0DA] text-[#8F7A74] flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-bolt text-sm"></i>
+                        </span>
+                        <div class="leading-tight">
+                            <span class="block text-[11px] font-bold text-[#7A6C67]">התור הכי קרוב עבורך:</span>
+                            <span class="text-xs sm:text-sm font-extrabold text-[#4A413E]">${formatHebrewDate(nearest.date)} בשעה ${nearest.time}</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="quickPickNextAvailable('${nearest.date}', '${nearest.time}')"
+                        class="boutique-pill px-4 py-2 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                        <span>בחירה מהירה</span>
+                        <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function quickPickNextAvailable(dateStr, timeStr) {
+            selectedDate = dateStr;
+            selectedTime = timeStr;
+            updateSummaryBox();
+            validateAndGoToSlide3();
+        }
+
+        function toggleShowClosedDays() {
+            showClosedDatesInClient = !showClosedDatesInClient;
+            renderDatesStrip();
+        }
+
+        function updateSelectedSlotPreview() {
+            const preview = document.getElementById('selected-slot-preview');
+            if (!preview) return;
+            if (!selectedDate || !selectedTime) {
+                preview.classList.add('hidden');
+                return;
+            }
+            const duration = selectedService?.duration || 60;
+            preview.classList.remove('hidden');
+            preview.innerHTML = `
+                <span class="font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check text-[#B39992]"></i>
+                    <span>נבחר: ${formatHebrewDate(selectedDate)}</span>
+                </span>
+                <span class="font-extrabold text-[#8F7A74]" dir="ltr">${formatTimeRange(selectedTime, duration)}</span>
+            `;
         }
 
         function renderDatesStrip() {
             const strip = document.getElementById('dates-strip');
+            const toggleBtn = document.getElementById('toggle-closed-days-btn');
             if (!strip) return;
 
-            const daysShort = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+            if (toggleBtn) {
+                toggleBtn.textContent = showClosedDatesInClient ? 'הסתר ימים סגורים' : 'הצג גם ימים סגורים';
+            }
+
             const today = new Date();
-            let html = '';
+            const duration = selectedService?.duration || 60;
+            const dateItems = [];
 
             if (!selectedDate) {
                 selectedDate = getTodayISO();
@@ -1305,27 +1923,37 @@
             for (let i = 0; i < 21; i++) {
                 const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
                 const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-                const availableCount = getAvailableSlotsForDate(iso).length;
-                const isSelected = iso === selectedDate;
-                const isClosed = availableCount === 0;
+                const availableCount = getAvailableSlotsForDate(iso, duration).length;
+                dateItems.push({ d, iso, availableCount, isClosed: availableCount === 0, isToday: i === 0, isTomorrow: i === 1 });
+            }
 
-                html += `
-                    <button type="button" onclick="selectDate('${iso}')"
-                        class="shrink-0 w-16 py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
+            const visibleItems = showClosedDatesInClient
+                ? dateItems
+                : dateItems.filter(item => !item.isClosed || item.iso === selectedDate);
+
+            if (visibleItems.length === 0) {
+                strip.innerHTML = `<div class="w-full py-3 text-center text-xs text-[#7A6C67] bg-[#FAF8F5] rounded-2xl border border-[#E5E0DA]">אין כרגע ימים פנויים ב-3 השבועות הקרובים.</div>`;
+                return;
+            }
+
+            strip.innerHTML = visibleItems.map(item => {
+                const isSelected = item.iso === selectedDate;
+                const topLabel = item.isToday ? 'היום' : item.isTomorrow ? 'מחר' : WEEKDAY_SHORT_NAMES[item.d.getDay()];
+                return `
+                    <button type="button" onclick="selectDate('${item.iso}')"
+                        class="shrink-0 min-w-[66px] py-3 px-2.5 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center gap-0.5 ${
                             isSelected
                                 ? 'bg-[#B39992] text-white border-[#B39992] shadow-md'
-                                : isClosed
+                                : item.isClosed
                                     ? 'bg-[#ECECE7]/60 text-[#A89E9A] border-[#E5E0DA]'
                                     : 'bg-[#FAF8F5] text-[#4A413E] border-[#E5E0DA] hover:border-[#CCB6B0]'
                         }">
-                        <span class="text-[11px] font-bold">${daysShort[d.getDay()]}</span>
-                        <span class="text-base font-extrabold">${d.getDate()}/${d.getMonth() + 1}</span>
-                        <span class="text-[10px] ${isSelected ? 'text-white/90' : 'text-[#8C7E7A]'}">${isClosed ? 'סגור' : availableCount + ' פנויים'}</span>
+                        <span class="text-[11px] font-bold">${topLabel}</span>
+                        <span class="text-base font-extrabold">${item.d.getDate()}/${item.d.getMonth() + 1}</span>
+                        <span class="text-[10px] ${isSelected ? 'text-white/90' : 'text-[#8C7E7A]'}">${item.isClosed ? 'סגור' : item.availableCount + ' פנויים'}</span>
                     </button>
                 `;
-            }
-
-            strip.innerHTML = html;
+            }).join('');
         }
 
         function selectDate(iso) {
@@ -1333,6 +1961,7 @@
             selectedTime = '';
             renderDatesStrip();
             renderTimeSlots();
+            updateSelectedSlotPreview();
         }
 
         function renderTimeSlots() {
@@ -1341,39 +1970,87 @@
             if (!grid) return;
             if (display) display.textContent = formatHebrewDate(selectedDate);
 
-            const freeSlots = getAvailableSlotsForDate(selectedDate);
+            const duration = selectedService?.duration || 60;
+            const freeSlots = getAvailableSlotsForDate(selectedDate, duration);
+
+            if (selectedTime && !freeSlots.includes(selectedTime)) {
+                selectedTime = '';
+            }
 
             if (freeSlots.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full py-6 px-4 text-center rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] text-xs sm:text-sm text-[#7A6C67]">
-                        אין שעות פנויות בתאריך זה. אנא בחרי תאריך אחר למעלה 🌸
+                    <div class="py-6 px-4 text-center rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] text-xs sm:text-sm text-[#7A6C67]">
+                        אין שעות פנויות המתאימות למשך טיפול של ${duration} דקות בתאריך זה. אנא בחרי תאריך אחר למעלה 🌸
                     </div>
                 `;
+                updateSelectedSlotPreview();
                 return;
             }
 
-            grid.innerHTML = freeSlots.map(time => {
-                const isSelected = time === selectedTime;
-                return `
-                    <button type="button" onclick="selectTime('${time}')"
-                        class="py-3 px-3 rounded-2xl border font-bold text-sm transition-all cursor-pointer ${
-                            isSelected
-                                ? 'bg-[#B39992] text-white border-[#B39992] shadow-sm scale-[1.02]'
-                                : 'bg-[#FAF8F5] text-[#4A413E] border-[#E5E0DA] hover:border-[#B39992] hover:bg-white'
-                        }">
-                        ${time}
-                    </button>
-                `;
-            }).join('');
+            // Group available slots by Morning / Afternoon / Evening
+            const groups = [
+                { key: 'morning', title: 'בוקר', icon: 'fa-regular fa-sun', slots: [] },
+                { key: 'afternoon', title: 'צהריים', icon: 'fa-solid fa-cloud-sun', slots: [] },
+                { key: 'evening', title: 'ערב', icon: 'fa-regular fa-moon', slots: [] }
+            ];
+
+            freeSlots.forEach(time => {
+                const mins = timeToMinutes(time);
+                if (mins < 12 * 60) groups[0].slots.push(time);
+                else if (mins < 16 * 60) groups[1].slots.push(time);
+                else groups[2].slots.push(time);
+            });
+
+            grid.innerHTML = groups
+                .filter(g => g.slots.length > 0)
+                .map(g => `
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#7A6C67]">
+                            <i class="${g.icon} text-[#B39992]"></i>
+                            <span>${g.title}</span>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                            ${g.slots.map(time => {
+                                const isSelected = time === selectedTime;
+                                const endLabel = minutesToTime(timeToMinutes(time) + duration);
+                                return `
+                                    <button type="button" onclick="selectTime('${time}')"
+                                        class="py-3 px-2 rounded-2xl border font-bold text-sm transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                                            isSelected
+                                                ? 'bg-[#B39992] text-white border-[#B39992] shadow-sm scale-[1.02]'
+                                                : 'bg-[#FAF8F5] text-[#4A413E] border-[#E5E0DA] hover:border-[#B39992] hover:bg-white'
+                                        }">
+                                        <span class="flex items-center gap-1">${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}${time}</span>
+                                        <span class="text-[10px] font-medium ${isSelected ? 'text-white/90' : 'text-[#8C7E7A]'}">עד ${endLabel}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `).join('');
+
+            updateSelectedSlotPreview();
         }
 
         function selectTime(time) {
+            if (!isSlotAvailableForDuration(selectedDate, time, selectedService.duration)) {
+                openErrorPopup(
+                    'השעה חופפת לתור קיים',
+                    'השעה שבחרת מתנגשת עם תור אחר קיים לפי משך הטיפול. אנא בחרי שעה פנויה אחרת.'
+                );
+                selectedTime = '';
+                renderTimeSlots();
+                updateSelectedSlotPreview();
+                return;
+            }
             selectedTime = time;
             const inlineErr = document.getElementById('slot-error-inline');
             const slotsGrid = document.getElementById('slots-grid');
             if (inlineErr) inlineErr.classList.add('hidden');
             if (slotsGrid) slotsGrid.classList.remove('ring-2', 'ring-red-400', 'p-2', 'bg-red-50/40');
             renderTimeSlots();
+            updateSelectedSlotPreview();
+            updateSummaryBox();
         }
 
         function validateAndGoToSlide3() {
@@ -1388,6 +2065,16 @@
                 openErrorPopup(
                     'לא נבחרה שעה לתור',
                     'כדי להמשיך לשלב הבא, יש לבחור תחילה שעה פנויה מהרשימה של היום שבחרת.'
+                );
+                return;
+            }
+
+            if (!isSlotAvailableForDuration(selectedDate, selectedTime, selectedService.duration)) {
+                selectedTime = '';
+                renderTimeSlots();
+                openErrorPopup(
+                    'השעה כבר לא פנויה למשך הטיפול',
+                    'חלה חפיפה עם תור קיים. אנא בחרי שעה פנויה אחרת מהרשימה.'
                 );
                 return;
             }
@@ -1407,8 +2094,131 @@
         }
 
         function closeErrorPopup() {
-            const modal = document.getElementById('error-popup-modal');
-            if (modal) modal.classList.add('hidden');
+            document.getElementById('error-popup-modal')?.classList.add('hidden');
+        }
+
+        // ==========================================
+        // 5B. BROKEN NAIL REPAIR & 7-DAY WARRANTY CHECK
+        // ==========================================
+        function openRepairWarrantyModal() {
+            document.getElementById('repair-warranty-results').innerHTML = '';
+            document.getElementById('repair-warranty-modal')?.classList.remove('hidden');
+        }
+
+        function closeRepairWarrantyModal() {
+            document.getElementById('repair-warranty-modal')?.classList.add('hidden');
+        }
+
+        async function checkRepairWarranty() {
+            const raw = document.getElementById('repair-phone-input')?.value || '';
+            const norm = normalizePhone(raw);
+            const resultsBox = document.getElementById('repair-warranty-results');
+            if (!resultsBox) return;
+
+            if (norm.length < 9) {
+                resultsBox.innerHTML = `<p class="text-xs font-bold text-red-600">אנא הזיני מספר טלפון תקין (9–10 ספרות).</p>`;
+                return;
+            }
+
+            if (googleSheetUrl) {
+                resultsBox.innerHTML = `<p class="text-center text-xs text-[#7A6C67] py-3"><i class="fa-solid fa-spinner fa-spin ml-1"></i> בודקת את היסטוריית הטיפולים שלך...</p>`;
+                try {
+                    const sep = googleSheetUrl.includes('?') ? '&' : '?';
+                    const res = await fetch(`${googleSheetUrl}${sep}mode=my_appts&phone=${encodeURIComponent(norm)}`);
+                    const data = await res.json();
+                    if (data && Array.isArray(data.bookings)) {
+                        const otherLocal = bookings.filter(b => normalizePhone(b.phone) !== norm);
+                        bookings = [...otherLocal, ...data.bookings];
+                        saveLocalState();
+                    }
+                } catch (e) {
+                    console.warn('Warranty lookup fallback to local');
+                }
+            }
+
+            const today = new Date();
+            const todayISO = getTodayISO();
+            const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+            const pastBookings = bookings
+                .filter(b => normalizePhone(b.phone) === norm && b.date <= todayISO)
+                .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+            if (pastBookings.length === 0) {
+                const waText = encodeURIComponent(`היי זהבה, נשברה לי ציפורן ואשמח לתיאום תיקון מהיר בין תורים 🙏\nטלפון: ${raw}\nסטטוס בדיקה באתר: לא נמצא טיפול קודם ב-7 הימים האחרונים (תיקון בתשלום / לבירור). אשלח לך תמונה כאן.`);
+                resultsBox.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] space-y-3 text-right">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0 text-sm">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </span>
+                            <div class="space-y-1">
+                                <p class="font-extrabold text-sm text-[#4A413E]">לא נמצא טיפול קודם למספר זה</p>
+                                <p class="text-xs text-[#7A6C67] leading-relaxed">במידה וביקרת בסטודיו בשבוע האחרון (או קבעת ממספר אחר), צייני זאת לזהבה בוואטסאפ. אחרת התיקון הינו בתשלום.</p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/${STUDIO_WHATSAPP}?text=${waText}" target="_blank" rel="noopener noreferrer"
+                            class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-2.5 px-4 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>לתיאום תיקון מהיר בוואטסאפ</span>
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            const lastAppt = pastBookings[0];
+            const [y, m, d] = lastAppt.date.split('-').map(Number);
+            const lastMidnight = new Date(y, m - 1, d);
+            const diffDays = Math.round((todayMidnight.getTime() - lastMidnight.getTime()) / 86400000);
+            const inWarranty = diffDays >= 0 && diffDays <= 7;
+
+            if (inWarranty) {
+                const daysText = diffDays === 0 ? 'היום' : diffDays === 1 ? 'אתמול (יום אחד)' : `לפני ${diffDays} ימים`;
+                const waText = encodeURIComponent(`היי זהבה, נשברה לי ציפורן ואשמח לתיקון מהיר בין תורים 🙏\nשם: ${lastAppt.clientName}\nטלפון: ${raw}\nטיפול אחרון: ${lastAppt.serviceName} (${formatHebrewDate(lastAppt.date)} - ${daysText})\nסטטוס: במסגרת שבוע האחריות (ללא עלות) ✅\nאשלח לך תמונה כאן.`);
+                resultsBox.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3 text-right">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-white border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 text-sm">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                            <div class="space-y-1">
+                                <p class="font-extrabold text-sm text-emerald-900">זכאית לתיקון באחריות (ללא עלות) ✅</p>
+                                <p class="text-xs text-emerald-800 leading-relaxed">
+                                    הטיפול האחרון שלך (<strong>${escapeHTML(lastAppt.serviceName)}</strong>) בוצע בתאריך <strong>${formatHebrewDate(lastAppt.date)}</strong> (${daysText}).
+                                </p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/${STUDIO_WHATSAPP}?text=${waText}" target="_blank" rel="noopener noreferrer"
+                            class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-2.5 px-4 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>שליחה לזהבה לתיאום תיקון ללא עלות</span>
+                        </a>
+                    </div>
+                `;
+            } else {
+                const waText = encodeURIComponent(`היי זהבה, נשברה לי ציפורן ואשמח לתיאום תיקון מהיר בין תורים 🙏\nשם: ${lastAppt.clientName}\nטלפון: ${raw}\nטיפול אחרון: ${lastAppt.serviceName} (${formatHebrewDate(lastAppt.date)} - לפני ${diffDays} ימים)\nסטטוס: מעל שבוע מהטיפול האחרון (תיקון בתשלום).\nאשלח לך תמונה כאן.`);
+                resultsBox.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#CCB6B0] space-y-3 text-right">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-white border border-[#CCB6B0] text-[#8F7A74] flex items-center justify-center shrink-0 text-sm">
+                                <i class="fa-regular fa-clock"></i>
+                            </span>
+                            <div class="space-y-1">
+                                <p class="font-extrabold text-sm text-[#4A413E]">תיקון בתשלום (עברו ${diffDays} ימים)</p>
+                                <p class="text-xs text-[#7A6C67] leading-relaxed">
+                                    הטיפול האחרון שלך (<strong>${escapeHTML(lastAppt.serviceName)}</strong>) היה בתאריך <strong>${formatHebrewDate(lastAppt.date)}</strong>. בהתאם לנוהל הסטודיו, לאחר שבוע התיקון כרוך בתשלום.
+                                </p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/${STUDIO_WHATSAPP}?text=${waText}" target="_blank" rel="noopener noreferrer"
+                            class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-2.5 px-4 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>לתיאום תיקון בתשלום בוואטסאפ</span>
+                        </a>
+                    </div>
+                `;
+            }
         }
 
         // ==========================================
@@ -1425,7 +2235,8 @@
             if (srvMeta) srvMeta.innerHTML = `<i class="fa-regular fa-clock text-[#B39992]"></i> ${selectedService.duration} דקות`;
             if (dateEl) dateEl.textContent = formatHebrewDate(selectedDate);
             if (timeEl) {
-                timeEl.innerHTML = `<i class="fa-regular fa-clock text-[11px]"></i><span>${escapeHTML(selectedTime || '--:--')}</span>`;
+                const rangeText = selectedTime ? formatTimeRange(selectedTime, selectedService.duration) : '--:--';
+                timeEl.innerHTML = `<i class="fa-regular fa-clock text-[11px]"></i><span dir="ltr">${escapeHTML(rangeText)}</span>`;
             }
             if (priceEl) priceEl.textContent = `₪${selectedService.price}`;
         }
@@ -1441,7 +2252,10 @@
             if (norm.length < 9) {
                 if (banner) banner.classList.add('hidden');
                 if (dupWarn) dupWarn.classList.add('hidden');
-                if (submitBtn) submitBtn.disabled = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
                 return;
             }
 
@@ -1456,8 +2270,8 @@
                     nameInput.value = latestName;
                 }
                 if (banner) {
-                    let listHtml = futureBookings.map(b =>
-                        `<li class="text-xs text-[#5C5350]">• ${formatHebrewDate(b.date)} בשעה ${escapeHTML(b.time)} (${escapeHTML(b.serviceName)})</li>`
+                    const listHtml = futureBookings.map(b =>
+                        `<li class="text-xs text-[#5C5350]">• ${formatHebrewDate(b.date)} בשעה ${escapeHTML(formatTimeRange(b.time, resolveBookingDuration(b)))} (${escapeHTML(b.serviceName)})</li>`
                     ).join('');
                     banner.innerHTML = `
                         <p class="font-bold text-[#4A413E]">איזה כיף שחזרת אלינו, ${escapeHTML(latestName)}! 🌸</p>
@@ -1481,6 +2295,12 @@
 
         async function handleBookingSubmit(e) {
             e.preventDefault();
+
+            if (!selectedDate || !selectedTime || !isSlotAvailableForDuration(selectedDate, selectedTime, selectedService.duration)) {
+                openErrorPopup('השעה שבחרת כבר לא פנויה', 'השעה חופפת לתור אחר קיים. אנא חזרי לבחור שעה פנויה אחרת מהיומן.');
+                goToSlide(2);
+                return;
+            }
 
             const nameVal = (document.getElementById('client-name')?.value || '').trim();
             const phoneVal = (document.getElementById('client-phone')?.value || '').trim();
@@ -1518,14 +2338,14 @@
 
             const serverStatus = await syncBookingToGoogleSheet(newBooking);
             if (serverStatus === 'taken') {
-                openErrorPopup('השעה נתפסה הרגע', 'אופס! לקוחה אחרת תפסה את השעה הזו ממש עכשיו. אנא חזרי לבחור שעה פנויה אחרת.');
+                openErrorPopup('השעה נתפסה הרגע', 'אופס! לקוחה אחרת תפסה טווח שעות חופף ממש עכשיו. אנא חזרי לבחור שעה פנויה אחרת.');
                 await fetchPublicAvailabilityFromServer(false);
                 goToSlide(2);
                 return;
             }
 
             bookings.push(newBooking);
-            occupiedSlotsFromServer.push({ date: newBooking.date, time: newBooking.time });
+            occupiedSlotsFromServer.push({ date: newBooking.date, time: newBooking.time, duration: newBooking.duration });
             lastConfirmedBooking = newBooking;
             saveLocalState();
 
@@ -1538,8 +2358,8 @@
                 if (detailsEl) {
                     detailsEl.innerHTML = `
                         <p class="font-bold text-base text-[#4A413E]">${escapeHTML(newBooking.clientName)}</p>
-                        <p class="text-sm text-[#5C5350]">${escapeHTML(newBooking.serviceName)} • ₪${newBooking.price}</p>
-                        <p class="text-sm font-bold text-[#8C7A74] mt-1">${formatHebrewDate(newBooking.date)} בשעה ${escapeHTML(newBooking.time)}</p>
+                        <p class="text-sm text-[#5C5350]">${escapeHTML(newBooking.serviceName)} (${newBooking.duration} דק׳) • ₪${newBooking.price}</p>
+                        <p class="text-sm font-bold text-[#8C7A74] mt-1">${formatHebrewDate(newBooking.date)} | <span dir="ltr">${escapeHTML(formatTimeRange(newBooking.time, newBooking.duration))}</span></p>
                     `;
                 }
                 const paymentDisplay = document.getElementById('confirmed-payment-method');
@@ -1547,21 +2367,21 @@
                     paymentDisplay.textContent = newBooking.paymentMethod;
                 }
 
-                // Build Google Calendar Link
                 const gcalBtn = document.getElementById('btn-google-cal');
                 if (gcalBtn) {
                     gcalBtn.href = buildGoogleCalendarUrl(newBooking);
                 }
 
-                // Build WhatsApp Confirmation Share Link
                 const waBtn = document.getElementById('whatsapp-share-btn');
                 if (waBtn) {
                     const waText = encodeURIComponent(
-                        `היי זהבה! קבעתי תור דרך האתר שלך 🌸\nשם: ${newBooking.clientName}\nטיפול: ${newBooking.serviceName} (₪${newBooking.price})\nתאריך: ${formatHebrewDate(newBooking.date)}\nשעה: ${newBooking.time}\nאופן תשלום במקום: ${newBooking.paymentMethod}`
+                        `היי זהבה! קבעתי תור דרך האתר שלך 🌸\nשם: ${newBooking.clientName}\nטיפול: ${newBooking.serviceName} (${newBooking.duration} דק׳ • ₪${newBooking.price})\nתאריך: ${formatHebrewDate(newBooking.date)}\nשעה: ${formatTimeRange(newBooking.time, newBooking.duration)}\nאופן תשלום במקום: ${newBooking.paymentMethod}`
                     );
-                    waBtn.href = `https://wa.me/972500000000?text=${waText}`;
+                    waBtn.href = `https://wa.me/${STUDIO_WHATSAPP}?text=${waText}`;
                 }
             }
+            selectedTime = '';
+            renderServices();
             showToast('התור נקבע ונשמר בהצלחה! 🌸');
             triggerAdminNotificationPopup(newBooking);
         }
@@ -1581,7 +2401,7 @@
             const [y, m, d] = booking.date.split('-').map(Number);
             const [hh, mm] = booking.time.split(':').map(Number);
             const start = new Date(y, m - 1, d, hh, mm);
-            const end = new Date(start.getTime() + (booking.duration || 60) * 60000);
+            const end = new Date(start.getTime() + resolveBookingDuration(booking) * 60000);
             const fmt = dt =>
                 dt.getFullYear() +
                 String(dt.getMonth() + 1).padStart(2, '0') +
@@ -1642,8 +2462,7 @@
         }
 
         function closeMyAppointmentsModal() {
-            const modal = document.getElementById('my-appointments-modal');
-            if (modal) modal.classList.add('hidden');
+            document.getElementById('my-appointments-modal')?.classList.add('hidden');
         }
 
         async function searchClientAppointments() {
@@ -1657,7 +2476,6 @@
                 return;
             }
 
-            // If connected to Google Sheets, fetch this client's bookings securely across devices
             if (googleSheetUrl) {
                 resultsBox.innerHTML = `<p class="text-center text-xs text-[#7A6C67] py-4"><i class="fa-solid fa-spinner fa-spin ml-1"></i> מחפש את התורים שלך ביומן...</p>`;
                 try {
@@ -1689,16 +2507,16 @@
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <p class="font-bold text-sm text-[#4A413E]">${escapeHTML(b.serviceName)}</p>
-                            <p class="text-xs text-[#7A6C67]">${formatHebrewDate(b.date)} בשעה <b>${escapeHTML(b.time)}</b></p>
+                            <p class="text-xs text-[#7A6C67]">${formatHebrewDate(b.date)} | <b dir="ltr">${escapeHTML(formatTimeRange(b.time, resolveBookingDuration(b)))}</b></p>
                         </div>
-                        <span class="font-bold text-xs text-[#8F7A74]" dir="ltr">₪${b.price}</span>
+                        <span class="font-bold text-xs text-[#8F7A74]" dir="ltr">₪${escapeHTML(b.price)}</span>
                     </div>
-                    <div id="cancel-actions-${b.id}" class="flex flex-wrap gap-2 pt-1">
-                        <button type="button" onclick="promptClientCancel('${b.id}')"
+                    <div id="cancel-actions-${escapeHTML(b.id)}" class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="promptClientCancel('${escapeHTML(b.id)}')"
                             class="px-3.5 py-1.5 rounded-full bg-red-50 text-red-600 border border-red-200 text-xs font-bold cursor-pointer">
                             ביטול תור
                         </button>
-                        <a href="https://wa.me/972500000000?text=${encodeURIComponent('היי זהבה, לגבי התור שלי בתאריך ' + b.date + ' בשעה ' + b.time)}"
+                        <a href="https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent('היי זהבה, לגבי התור שלי בתאריך ' + b.date + ' בשעה ' + b.time)}"
                             target="_blank" rel="noopener noreferrer"
                             class="px-3.5 py-1.5 rounded-full bg-white text-[#4A413E] border border-[#E5E0DA] text-xs font-bold">
                             עדכון זהבה בוואטסאפ
@@ -1713,7 +2531,7 @@
             if (!box) return;
             box.innerHTML = `
                 <span class="text-xs font-bold text-red-700 w-full">בטוחה שברצונך לבטל תור זה?</span>
-                <button type="button" onclick="confirmClientCancel('${bookingId}')"
+                <button type="button" onclick="confirmClientCancel('${escapeHTML(bookingId)}')"
                     class="px-3.5 py-1.5 rounded-full bg-red-600 text-white text-xs font-bold cursor-pointer">
                     כן, בטלי את התור
                 </button>
@@ -1727,6 +2545,9 @@
         async function confirmClientCancel(bookingId) {
             const target = bookings.find(b => b.id === bookingId);
             bookings = bookings.filter(b => b.id !== bookingId);
+            if (target) {
+                occupiedSlotsFromServer = occupiedSlotsFromServer.filter(s => !(s.date === target.date && s.time === target.time));
+            }
             saveLocalState();
 
             if (googleSheetUrl && target) {
@@ -1739,14 +2560,15 @@
                 } catch (e) { console.warn(e); }
             }
 
-            showToast('התור בוטל והשעה נפתחה מחדש.');
+            showToast('התור בוטל והשעות נפתחו מחדש ביומן.');
             searchClientAppointments();
+            renderServices();
             renderDatesStrip();
             renderTimeSlots();
         }
 
         // ==========================================
-        // 9. ADMIN LOGIN, FLEXIBLE SCHEDULE & MANAGEMENT
+        // 9. ADMIN LOGIN, DAILY & WEEKLY SCHEDULE MANAGER
         // ==========================================
         async function handleAdminLogin(e) {
             e.preventDefault();
@@ -1767,15 +2589,23 @@
                         valid = true;
                         if (Array.isArray(data.bookings)) {
                             bookings = data.bookings;
-                            saveLocalState();
                         }
+                        if (data.schedules && typeof data.schedules === 'object') {
+                            applyRemoteSchedulesPayload(data.schedules);
+                        }
+                        saveLocalState();
                     }
                 } catch (err) {
                     console.warn('Admin server auth failed, checking fallback hash');
                 }
             }
 
-            if (!valid) {
+            if (!valid && !googleSheetUrl) {
+                const hashed = await sha256(pin);
+                if (hashed === FALLBACK_PIN_HASH) {
+                    valid = true;
+                }
+            } else if (!valid && googleSheetUrl) {
                 const hashed = await sha256(pin);
                 if (hashed === FALLBACK_PIN_HASH) {
                     valid = true;
@@ -1803,50 +2633,188 @@
             document.getElementById('admin-lock-screen')?.classList.remove('hidden');
         }
 
+        function switchAdminScheduleTab(mode) {
+            adminScheduleMode = mode;
+            const weekViewPanel = document.getElementById('admin-schedule-weekview-panel');
+            const dailyPanel = document.getElementById('admin-schedule-daily-panel');
+            const weeklyPanel = document.getElementById('admin-schedule-weekly-panel');
+            const tabWeekView = document.getElementById('btn-sched-tab-weekview');
+            const tabDaily = document.getElementById('btn-sched-tab-daily');
+            const tabWeekly = document.getElementById('btn-sched-tab-weekly');
+
+            const setTabActive = (btn, active) => {
+                if (!btn) return;
+                if (active) {
+                    btn.classList.add('bg-[#B39992]', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-[#7A6C67]', 'hover:text-[#4A413E]');
+                } else {
+                    btn.classList.remove('bg-[#B39992]', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-[#7A6C67]', 'hover:text-[#4A413E]');
+                }
+            };
+
+            weekViewPanel?.classList.toggle('hidden', mode !== 'weekview');
+            weeklyPanel?.classList.toggle('hidden', mode !== 'weekly');
+            dailyPanel?.classList.toggle('hidden', mode !== 'daily');
+
+            setTabActive(tabWeekView, mode === 'weekview');
+            setTabActive(tabWeekly, mode === 'weekly');
+            setTabActive(tabDaily, mode === 'daily');
+
+            if (mode === 'weekview') {
+                renderAdminWeekView();
+            } else if (mode === 'weekly') {
+                syncWeeklyRangeInputsToDay(selectedWeeklyDay);
+                renderAdminWeeklyEditor();
+            } else {
+                renderAdminScheduleEditor();
+            }
+        }
+
         function initAdminScheduleControls() {
             const dateInput = document.getElementById('admin-schedule-date');
             if (dateInput && !dateInput.value) {
                 dateInput.value = getTodayISO();
             }
+
+            if (!weekViewStartISO) {
+                weekViewStartISO = formatISODate(getStartOfWeekSunday(new Date()));
+            }
+
+            const populateHourDropdowns = (startId, endId) => {
+                const startSel = document.getElementById(startId);
+                const endSel = document.getElementById(endId);
+                if (startSel && endSel && startSel.options.length === 0) {
+                    ALL_POSSIBLE_HOURS.forEach(h => {
+                        startSel.add(new Option(h, h));
+                        endSel.add(new Option(h, h));
+                    });
+                    startSel.value = '09:00';
+                    endSel.value = '18:00';
+                }
+            };
+
+            populateHourDropdowns('range-start-hour', 'range-end-hour');
+            populateHourDropdowns('weekly-range-start-hour', 'weekly-range-end-hour');
+
+            syncWeeklyRangeInputsToDay(selectedWeeklyDay);
+            renderAdminWeekView();
+            renderAdminScheduleEditor();
+            renderAdminWeeklyEditor();
+            switchAdminScheduleTab(adminScheduleMode || 'weekview');
+        }
+
+        function getBaseEditableDayObject(dateStr) {
+            if (customSchedules[dateStr]) {
+                return {
+                    dayOff: Boolean(customSchedules[dateStr].dayOff),
+                    slots: Array.isArray(customSchedules[dateStr].slots) ? [...customSchedules[dateStr].slots] : []
+                };
+            }
+            return getWeeklyDaySchedule(getDayOfWeekFromISO(dateStr));
+        }
+
+        function selectAdminQuickDate(offsetDays) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const dateInput = document.getElementById('admin-schedule-date');
+            if (dateInput) dateInput.value = iso;
+            renderAdminScheduleEditor();
+        }
+
+        function applyDailyPreset(presetKey) {
+            const preset = SCHEDULE_PRESETS[presetKey];
+            if (!preset) return;
+            const dateStr = document.getElementById('admin-schedule-date')?.value || getTodayISO();
+            const generated = generateSlotsInRange(preset.start, preset.end, preset.step);
+            if (!generated) return;
+            const updated = { dayOff: false, slots: generated };
+            customSchedules[dateStr] = updated;
             const startSel = document.getElementById('range-start-hour');
             const endSel = document.getElementById('range-end-hour');
-            if (startSel && endSel && startSel.options.length === 0) {
-                ALL_POSSIBLE_HOURS.forEach(h => {
-                    startSel.add(new Option(h, h));
-                    endSel.add(new Option(h, h));
-                });
-                startSel.value = '09:00';
-                endSel.value = '18:00';
-            }
+            const stepSel = document.getElementById('range-step-minutes');
+            if (startSel) startSel.value = preset.start;
+            if (endSel) endSel.value = preset.end;
+            if (stepSel) stepSel.value = String(preset.step);
+            saveLocalState();
+            syncScheduleToGoogleSheet(dateStr, updated);
+            renderAdminWeekView();
             renderAdminScheduleEditor();
+            renderAdminWeeklyOverridesInfo();
+            renderServices();
+            renderDatesStrip();
+            renderTimeSlots();
+            showToast(`הוחלה תבנית ${preset.label} (${preset.start}–${preset.end}) לתאריך הנבחר!`);
+        }
+
+        function setAllDailyHours(enableAll) {
+            const dateStr = document.getElementById('admin-schedule-date')?.value || getTodayISO();
+            const prev = getBaseEditableDayObject(dateStr);
+            const updated = enableAll
+                ? { dayOff: false, slots: Array.from(new Set([...QUICK_ADMIN_HOURS, ...prev.slots])).sort() }
+                : { dayOff: true, slots: [] };
+            customSchedules[dateStr] = updated;
+            saveLocalState();
+            syncScheduleToGoogleSheet(dateStr, updated);
+            renderAdminWeekView();
+            renderAdminScheduleEditor();
+            renderAdminWeeklyOverridesInfo();
+            renderServices();
+            renderDatesStrip();
+            renderTimeSlots();
+            showToast(enableAll ? 'כל השעות נפתחו לתאריך זה!' : 'היום נוקה וסומן כסגור.');
         }
 
         function renderAdminScheduleEditor() {
             const dateStr = document.getElementById('admin-schedule-date')?.value || getTodayISO();
             const grid = document.getElementById('admin-hours-grid');
             const dayOffBtn = document.getElementById('btn-toggle-dayoff');
+            const sourceBadge = document.getElementById('admin-daily-source-badge');
             if (!grid) return;
 
             const custom = customSchedules[dateStr];
-            const isDayOff = custom ? !!custom.dayOff : false;
-            const activeSlots = custom ? (custom.slots || []) : [...DEFAULT_SLOTS];
+            const effective = custom || getWeeklyDaySchedule(getDayOfWeekFromISO(dateStr));
+            const isDayOff = !!effective.dayOff;
+            const activeSlots = Array.isArray(effective.slots) ? effective.slots : [];
+            const bookedIntervals = getBookedIntervalsForDate(dateStr);
+
+            if (sourceBadge) {
+                if (custom) {
+                    sourceBadge.textContent = 'שינוי נקודתי לתאריך זה';
+                    sourceBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+                } else {
+                    sourceBadge.textContent = 'מבוסס על התבנית השבועית';
+                    sourceBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FAF8F5] text-[#7A6C67] border border-[#E5E0DA]';
+                }
+            }
 
             if (dayOffBtn) {
                 dayOffBtn.textContent = isDayOff ? 'בטלי יום חופש (פתחי יום)' : 'סמני כיום חופש';
             }
 
-            const unionHours = Array.from(new Set([...DEFAULT_SLOTS, ...activeSlots])).sort();
+            const unionHours = Array.from(new Set([...QUICK_ADMIN_HOURS, ...activeSlots])).sort();
 
             grid.innerHTML = unionHours.map(h => {
                 const isActive = !isDayOff && activeSlots.includes(h);
+                const hMin = timeToMinutes(h);
+                const overlappingBooking = bookedIntervals.find(b => b.startMin <= hMin && hMin < b.endMin);
+                const isLockedByBooking = Boolean(overlappingBooking);
+                const lockTitle = isLockedByBooking
+                    ? `חופף לתור קיים (${overlappingBooking.time}-${overlappingBooking.endTime})`
+                    : '';
+
                 return `
-                    <button type="button" onclick="toggleAdminSingleHour('${h}')"
-                        class="py-2 px-2 rounded-xl border text-xs font-bold cursor-pointer transition-all ${
-                            isActive
-                                ? 'bg-[#B39992] text-white border-[#B39992]'
-                                : 'bg-[#FAF8F5] text-[#8C7E7A] border-[#E5E0DA] line-through'
+                    <button type="button" onclick="toggleAdminSingleHour('${h}')" title="${escapeHTML(lockTitle)}"
+                        class="py-2.5 px-2 rounded-xl border text-xs font-bold cursor-pointer transition-all flex items-center justify-center gap-1 ${
+                            isLockedByBooking
+                                ? 'bg-amber-50 text-amber-800 border-amber-300'
+                                : isActive
+                                    ? 'bg-[#B39992] text-white border-[#B39992]'
+                                    : 'bg-white text-[#8C7E7A] border-[#E5E0DA] hover:border-[#B39992]'
                         }">
-                        ${h}
+                        ${isLockedByBooking ? '<i class="fa-solid fa-lock text-[10px]"></i>' : (isActive ? '<i class="fa-solid fa-check text-[10px]"></i>' : '')}
+                        <span>${h}</span>
                     </button>
                 `;
             }).join('');
@@ -1854,12 +2822,18 @@
 
         function toggleAdminDayOff() {
             const dateStr = document.getElementById('admin-schedule-date')?.value || getTodayISO();
-            const prev = customSchedules[dateStr] || { dayOff: false, slots: [...DEFAULT_SLOTS] };
-            const updated = { dayOff: !prev.dayOff, slots: prev.slots || [...DEFAULT_SLOTS] };
+            const prev = getBaseEditableDayObject(dateStr);
+            const fallbackSlots = prev.slots.length > 0 ? prev.slots : [...DEFAULT_SLOTS];
+            const updated = { dayOff: !prev.dayOff, slots: fallbackSlots };
             customSchedules[dateStr] = updated;
             saveLocalState();
             syncScheduleToGoogleSheet(dateStr, updated);
+            renderAdminWeekView();
             renderAdminScheduleEditor();
+            renderAdminWeeklyOverridesInfo();
+            renderServices();
+            renderDatesStrip();
+            renderTimeSlots();
             showToast(updated.dayOff ? 'היום סומן כיום חופש!' : 'היום נפתח מחדש לקביעת תורים!');
         }
 
@@ -1868,46 +2842,43 @@
             delete customSchedules[dateStr];
             saveLocalState();
             syncScheduleToGoogleSheet(dateStr, null);
+            renderAdminWeekView();
             renderAdminScheduleEditor();
-            showToast('שעות היום אופסו לברירת המחדל.');
+            renderAdminWeeklyOverridesInfo();
+            renderServices();
+            renderDatesStrip();
+            renderTimeSlots();
+            showToast('התאריך הוחזר לשעות התבנית השבועית.');
         }
 
         function applyCustomTimeRange() {
             const dateStr = document.getElementById('admin-schedule-date')?.value || getTodayISO();
             const startH = document.getElementById('range-start-hour')?.value || '09:00';
             const endH = document.getElementById('range-end-hour')?.value || '18:00';
+            const stepMin = Number(document.getElementById('range-step-minutes')?.value) || 90;
 
-            if (startH >= endH) {
+            const generated = generateSlotsInRange(startH, endH, stepMin);
+            if (!generated) {
                 showToast('שעת ההתחלה חייבת להיות מוקדמת משעת הסיום.');
                 return;
-            }
-
-            const toMinutes = t => {
-                const [hh, mm] = t.split(':').map(Number);
-                return hh * 60 + mm;
-            };
-
-            const startMin = toMinutes(startH);
-            const endMin = toMinutes(endH);
-            const generated = [];
-
-            for (let m = startMin; m <= endMin; m += 90) {
-                const hh = String(Math.floor(m / 60)).padStart(2, '0');
-                const mm = String(m % 60).padStart(2, '0');
-                generated.push(`${hh}:${mm}`);
             }
 
             const updated = { dayOff: false, slots: generated };
             customSchedules[dateStr] = updated;
             saveLocalState();
             syncScheduleToGoogleSheet(dateStr, updated);
+            renderAdminWeekView();
             renderAdminScheduleEditor();
+            renderAdminWeeklyOverridesInfo();
+            renderServices();
+            renderDatesStrip();
+            renderTimeSlots();
             showToast(`עודכן טווח שעות (${startH} - ${endH}) לתאריך הנבחר!`);
         }
 
         function toggleAdminSingleHour(hour) {
             const dateStr = document.getElementById('admin-schedule-date')?.value || getTodayISO();
-            const prev = customSchedules[dateStr] || { dayOff: false, slots: [...DEFAULT_SLOTS] };
+            const prev = getBaseEditableDayObject(dateStr);
             let slots = [...(prev.slots || [])];
             if (slots.includes(hour)) {
                 slots = slots.filter(s => s !== hour);
@@ -1915,25 +2886,789 @@
                 slots.push(hour);
                 slots.sort();
             }
-            const updated = { dayOff: false, slots };
+            const updated = { dayOff: slots.length === 0, slots };
             customSchedules[dateStr] = updated;
             saveLocalState();
             syncScheduleToGoogleSheet(dateStr, updated);
+            renderAdminWeekView();
             renderAdminScheduleEditor();
+            renderAdminWeeklyOverridesInfo();
+            renderServices();
+            renderDatesStrip();
+            renderTimeSlots();
         }
 
         function addCustomHourToDay() {
             const dateStr = document.getElementById('admin-schedule-date')?.value || getTodayISO();
             const val = document.getElementById('custom-hour-input')?.value;
             if (!val) return;
-            const prev = customSchedules[dateStr] || { dayOff: false, slots: [...DEFAULT_SLOTS] };
+            const prev = getBaseEditableDayObject(dateStr);
             const slots = Array.from(new Set([...(prev.slots || []), val])).sort();
             const updated = { dayOff: false, slots };
             customSchedules[dateStr] = updated;
             saveLocalState();
             syncScheduleToGoogleSheet(dateStr, updated);
+            renderAdminWeekView();
             renderAdminScheduleEditor();
+            renderAdminWeeklyOverridesInfo();
+            renderServices();
+            renderDatesStrip();
+            renderTimeSlots();
             showToast(`השעה ${val} נוספה ליום הנבחר!`);
+        }
+
+        // --- CALENDAR WEEK VIEW EDITOR (EDIT SPECIFIC WEEK SUN–SAT) ---
+        function getCalendarWeekDates(startSundayISO) {
+            const base = parseISODateLocal(startSundayISO);
+            const arr = [];
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+                arr.push({ dateObj: d, iso: formatISODate(d), dayIdx: d.getDay() });
+            }
+            return arr;
+        }
+
+        function refreshAllScheduleViews() {
+            renderAdminWeekView();
+            renderAdminScheduleEditor();
+            renderAdminWeeklyOverridesInfo();
+            renderServices();
+            renderDatesStrip();
+            renderTimeSlots();
+        }
+
+        function persistCalendarDayChange(dateStr, scheduleObj) {
+            if (scheduleObj === null) {
+                delete customSchedules[dateStr];
+            } else {
+                customSchedules[dateStr] = scheduleObj;
+            }
+            saveLocalState();
+            syncScheduleToGoogleSheet(dateStr, scheduleObj);
+            refreshAllScheduleViews();
+        }
+
+        function shiftCalendarWeek(deltaWeeks) {
+            if (!weekViewStartISO) {
+                weekViewStartISO = formatISODate(getStartOfWeekSunday(new Date()));
+            }
+            const d = parseISODateLocal(weekViewStartISO);
+            d.setDate(d.getDate() + deltaWeeks * 7);
+            weekViewStartISO = formatISODate(d);
+            expandedWeekViewDate = '';
+            pendingResetWeekViewConfirm = false;
+            renderAdminWeekView();
+        }
+
+        function jumpCalendarWeekToToday() {
+            weekViewStartISO = formatISODate(getStartOfWeekSunday(new Date()));
+            expandedWeekViewDate = '';
+            pendingResetWeekViewConfirm = false;
+            renderAdminWeekView();
+        }
+
+        function toggleWeekViewExpandDay(dateStr) {
+            expandedWeekViewDate = expandedWeekViewDate === dateStr ? '' : dateStr;
+            renderAdminWeekView();
+        }
+
+        function toggleWeekViewDayOff(dateStr) {
+            const prev = getBaseEditableDayObject(dateStr);
+            const dayIdx = getDayOfWeekFromISO(dateStr);
+            const fallbackSlots = prev.slots.length > 0 ? prev.slots : (dayIdx === 5 ? [...FRIDAY_DEFAULT_SLOTS] : [...DEFAULT_SLOTS]);
+            const updated = { dayOff: !prev.dayOff, slots: fallbackSlots };
+            pendingResetWeekViewConfirm = false;
+            persistCalendarDayChange(dateStr, updated);
+            showToast(updated.dayOff ? `${formatHebrewDate(dateStr)} סומן כיום חופש!` : `${formatHebrewDate(dateStr)} נפתח לעבודה!`);
+        }
+
+        function applyWeekViewDayPreset(dateStr, presetKey) {
+            const preset = SCHEDULE_PRESETS[presetKey];
+            if (!preset) return;
+            const generated = generateSlotsInRange(preset.start, preset.end, preset.step);
+            if (!generated) return;
+            pendingResetWeekViewConfirm = false;
+            persistCalendarDayChange(dateStr, { dayOff: false, slots: generated });
+            showToast(`הוחלה תבנית ${preset.label} ל${formatHebrewDate(dateStr)}!`);
+        }
+
+        function applyWeekViewDayRange(dateStr) {
+            const startH = document.getElementById(`wv-range-start-${dateStr}`)?.value || '09:00';
+            const endH = document.getElementById(`wv-range-end-${dateStr}`)?.value || '18:00';
+            const stepMin = Number(document.getElementById(`wv-range-step-${dateStr}`)?.value) || 90;
+            const generated = generateSlotsInRange(startH, endH, stepMin);
+            if (!generated) {
+                showToast('שעת ההתחלה חייבת להיות מוקדמת משעת הסיום.');
+                return;
+            }
+            pendingResetWeekViewConfirm = false;
+            persistCalendarDayChange(dateStr, { dayOff: false, slots: generated });
+            showToast(`עודכן טווח שעות (${startH}–${endH}) ל${formatHebrewDate(dateStr)}!`);
+        }
+
+        function toggleWeekViewSingleHour(dateStr, hour) {
+            const prev = getBaseEditableDayObject(dateStr);
+            let slots = [...(prev.slots || [])];
+            if (slots.includes(hour)) {
+                slots = slots.filter(s => s !== hour);
+            } else {
+                slots.push(hour);
+                slots.sort();
+            }
+            pendingResetWeekViewConfirm = false;
+            persistCalendarDayChange(dateStr, { dayOff: slots.length === 0, slots });
+        }
+
+        function setAllWeekViewDayHours(dateStr, enableAll) {
+            const prev = getBaseEditableDayObject(dateStr);
+            const updated = enableAll
+                ? { dayOff: false, slots: Array.from(new Set([...QUICK_ADMIN_HOURS, ...prev.slots])).sort() }
+                : { dayOff: true, slots: [] };
+            pendingResetWeekViewConfirm = false;
+            persistCalendarDayChange(dateStr, updated);
+            showToast(enableAll ? `כל השעות נפתחו ל${formatHebrewDate(dateStr)}!` : `${formatHebrewDate(dateStr)} נוקה וסומן כסגור.`);
+        }
+
+        function addCustomHourToWeekViewDay(dateStr) {
+            const val = document.getElementById(`wv-custom-hour-${dateStr}`)?.value;
+            if (!val) return;
+            const prev = getBaseEditableDayObject(dateStr);
+            const slots = Array.from(new Set([...(prev.slots || []), val])).sort();
+            pendingResetWeekViewConfirm = false;
+            persistCalendarDayChange(dateStr, { dayOff: false, slots });
+            showToast(`השעה ${val} נוספה ל${formatHebrewDate(dateStr)}!`);
+        }
+
+        function resetWeekViewSingleDay(dateStr) {
+            pendingResetWeekViewConfirm = false;
+            persistCalendarDayChange(dateStr, null);
+            showToast(`${formatHebrewDate(dateStr)} הוחזר לתבנית השבועית הקבועה.`);
+        }
+
+        function applyCalendarWeekPreset(presetKey) {
+            const preset = SCHEDULE_PRESETS[presetKey];
+            if (!preset || !weekViewStartISO) return;
+            const generated = generateSlotsInRange(preset.start, preset.end, preset.step);
+            if (!generated) return;
+            const weekDates = getCalendarWeekDates(weekViewStartISO);
+            const syncEntries = [];
+            // Apply preset to Sunday–Thursday (0–4) of the displayed week
+            weekDates.forEach(({ iso, dayIdx }) => {
+                if (dayIdx >= 0 && dayIdx <= 4) {
+                    const obj = { dayOff: false, slots: [...generated] };
+                    customSchedules[iso] = obj;
+                    syncEntries.push([iso, obj]);
+                }
+            });
+            pendingResetWeekViewConfirm = false;
+            saveLocalState();
+            syncMultipleSchedulesSequentially(syncEntries);
+            refreshAllScheduleViews();
+            showToast(`ימי א׳–ה׳ בשבוע זה עודכנו לתבנית ${preset.label}!`);
+        }
+
+        function copyPreviousCalendarWeek() {
+            if (!weekViewStartISO) return;
+            const weekDates = getCalendarWeekDates(weekViewStartISO);
+            const syncEntries = [];
+            weekDates.forEach(({ dateObj, iso }) => {
+                const prevDate = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() - 7);
+                const prevISO = formatISODate(prevDate);
+                const src = getBaseEditableDayObject(prevISO);
+                const cloned = { dayOff: Boolean(src.dayOff), slots: [...src.slots] };
+                customSchedules[iso] = cloned;
+                syncEntries.push([iso, cloned]);
+            });
+            pendingResetWeekViewConfirm = false;
+            saveLocalState();
+            syncMultipleSchedulesSequentially(syncEntries);
+            refreshAllScheduleViews();
+            showToast('שעות השבוע הקודם הועתקו לשבוע הנבחר!');
+        }
+
+        function saveCurrentCalendarWeekAsTemplate() {
+            if (!weekViewStartISO) return;
+            const weekDates = getCalendarWeekDates(weekViewStartISO);
+            weekDates.forEach(({ iso, dayIdx }) => {
+                const eff = getBaseEditableDayObject(iso);
+                weeklySchedule[String(dayIdx)] = {
+                    dayOff: Boolean(eff.dayOff),
+                    slots: [...eff.slots].sort()
+                };
+            });
+            pendingResetWeekViewConfirm = false;
+            saveAndBroadcastWeeklySchedule();
+            showToast('השבוע הנבחר נשמר כתבנית שבועית קבועה לכל השבועות הבאים!');
+        }
+
+        function handleResetCalendarWeekClick() {
+            if (!weekViewStartISO) return;
+            if (!pendingResetWeekViewConfirm) {
+                pendingResetWeekViewConfirm = true;
+                renderAdminWeekView();
+                return;
+            }
+            const weekDates = getCalendarWeekDates(weekViewStartISO);
+            const syncEntries = [];
+            weekDates.forEach(({ iso }) => {
+                if (customSchedules[iso]) {
+                    delete customSchedules[iso];
+                    syncEntries.push([iso, null]);
+                }
+            });
+            pendingResetWeekViewConfirm = false;
+            saveLocalState();
+            syncMultipleSchedulesSequentially(syncEntries);
+            refreshAllScheduleViews();
+            showToast('השבוע כולו הוחזר לתבנית השבועית הקבועה!');
+        }
+
+        function renderAdminWeekView() {
+            const container = document.getElementById('admin-weekview-days');
+            const rangeTitle = document.getElementById('weekview-range-title');
+            const jumpBtn = document.getElementById('btn-weekview-jump-today');
+            const resetWeekBtn = document.getElementById('btn-weekview-reset-week');
+            if (!container) return;
+
+            if (!weekViewStartISO) {
+                weekViewStartISO = formatISODate(getStartOfWeekSunday(new Date()));
+            }
+
+            const todayISO = getTodayISO();
+            const currentWeekStartISO = formatISODate(getStartOfWeekSunday(new Date()));
+            const weekDates = getCalendarWeekDates(weekViewStartISO);
+            const firstD = weekDates[0].dateObj;
+            const lastD = weekDates[6].dateObj;
+
+            if (rangeTitle) {
+                rangeTitle.textContent = `${String(firstD.getDate()).padStart(2, '0')}/${String(firstD.getMonth() + 1).padStart(2, '0')} – ${String(lastD.getDate()).padStart(2, '0')}/${String(lastD.getMonth() + 1).padStart(2, '0')}/${lastD.getFullYear()}`;
+            }
+
+            if (jumpBtn) {
+                jumpBtn.textContent = weekViewStartISO === currentWeekStartISO ? 'השבוע הנוכחי' : 'חזור לשבוע הנוכחי';
+            }
+
+            const hasAnyOverrideInWeek = weekDates.some(({ iso }) => Boolean(customSchedules[iso]));
+            if (resetWeekBtn) {
+                resetWeekBtn.classList.toggle('hidden', !hasAnyOverrideInWeek);
+                resetWeekBtn.textContent = pendingResetWeekViewConfirm ? 'לחצי שוב לאישור איפוס השבוע' : 'איפוס שבוע לתבנית';
+                resetWeekBtn.className = pendingResetWeekViewConfirm
+                    ? 'px-3 py-1.5 rounded-full bg-red-600 text-white border border-red-600 text-[11px] font-bold cursor-pointer transition-all'
+                    : 'px-3 py-1.5 rounded-full bg-white hover:bg-red-50 border border-[#E5E0DA] text-[11px] font-bold text-[#7A6C67] cursor-pointer transition-all';
+            }
+
+            container.innerHTML = weekDates.map(({ dateObj, iso, dayIdx }) => {
+                const custom = customSchedules[iso];
+                const effective = custom || getWeeklyDaySchedule(dayIdx);
+                const isClosed = Boolean(effective.dayOff) || !Array.isArray(effective.slots) || effective.slots.length === 0;
+                const activeSlots = Array.isArray(effective.slots) ? [...effective.slots].sort() : [];
+                const bookedIntervals = getBookedIntervalsForDate(iso);
+                const bookedCount = bookings.filter(b => b.date === iso).length;
+                const isToday = iso === todayISO;
+                const isPast = iso < todayISO;
+                const isExpanded = expandedWeekViewDate === iso;
+                const dateShort = `${String(dateObj.getDate()).padStart(2, '0')}/${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
+                const summaryText = isClosed
+                    ? 'יום חופש / סגור'
+                    : `${activeSlots[0]}–${activeSlots[activeSlots.length - 1]} (${activeSlots.length} משבצות)`;
+
+                const defaultStart = (!isClosed && activeSlots[0] && ALL_POSSIBLE_HOURS.includes(activeSlots[0])) ? activeSlots[0] : '09:00';
+                const defaultEnd = (!isClosed && activeSlots.length > 0 && ALL_POSSIBLE_HOURS.includes(activeSlots[activeSlots.length - 1])) ? activeSlots[activeSlots.length - 1] : '18:00';
+
+                let expandedHtml = '';
+                if (isExpanded) {
+                    const unionHours = Array.from(new Set([...QUICK_ADMIN_HOURS, ...activeSlots])).sort();
+                    const startOptions = ALL_POSSIBLE_HOURS.map(h => `<option value="${h}" ${h === defaultStart ? 'selected' : ''}>${h}</option>`).join('');
+                    const endOptions = ALL_POSSIBLE_HOURS.map(h => `<option value="${h}" ${h === defaultEnd ? 'selected' : ''}>${h}</option>`).join('');
+
+                    expandedHtml = `
+                        <div class="pt-3 mt-3 border-t border-[#E5E0DA] space-y-3">
+                            <!-- Inline Day Presets -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="applyWeekViewDayPreset('${iso}', 'morning')"
+                                    class="px-2.5 py-1 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-[11px] font-bold text-[#4A413E] cursor-pointer">
+                                    ☀️ בוקר
+                                </button>
+                                <button type="button" onclick="applyWeekViewDayPreset('${iso}', 'afternoon')"
+                                    class="px-2.5 py-1 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-[11px] font-bold text-[#4A413E] cursor-pointer">
+                                    🌙 צהריים-ערב
+                                </button>
+                                <button type="button" onclick="applyWeekViewDayPreset('${iso}', 'full')"
+                                    class="px-2.5 py-1 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-[11px] font-bold text-[#4A413E] cursor-pointer">
+                                    יום מלא
+                                </button>
+                                <button type="button" onclick="applyWeekViewDayPreset('${iso}', 'long')"
+                                    class="px-2.5 py-1 rounded-full bg-white hover:bg-[#F8F4F1] border border-[#E5E0DA] hover:border-[#B39992] text-[11px] font-bold text-[#4A413E] cursor-pointer">
+                                    יום ארוך
+                                </button>
+                                ${custom ? `
+                                    <button type="button" onclick="resetWeekViewSingleDay('${iso}')"
+                                        class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-bold text-amber-800 cursor-pointer">
+                                        איפוס לתבנית
+                                    </button>
+                                ` : ''}
+                            </div>
+
+                            <!-- Inline Range Picker -->
+                            <div class="p-2.5 rounded-xl bg-white border border-[#E5E0DA] flex flex-wrap items-end gap-2">
+                                <div class="flex-1 min-w-[78px]">
+                                    <label for="wv-range-start-${iso}" class="block text-[10px] font-bold text-[#7A6C67] mb-0.5">משעה:</label>
+                                    <select id="wv-range-start-${iso}" class="w-full px-2 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#E5E0DA] text-xs font-bold text-[#4A413E]">${startOptions}</select>
+                                </div>
+                                <div class="flex-1 min-w-[78px]">
+                                    <label for="wv-range-end-${iso}" class="block text-[10px] font-bold text-[#7A6C67] mb-0.5">עד שעה:</label>
+                                    <select id="wv-range-end-${iso}" class="w-full px-2 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#E5E0DA] text-xs font-bold text-[#4A413E]">${endOptions}</select>
+                                </div>
+                                <div class="flex-1 min-w-[82px]">
+                                    <label for="wv-range-step-${iso}" class="block text-[10px] font-bold text-[#7A6C67] mb-0.5">מרווח:</label>
+                                    <select id="wv-range-step-${iso}" class="w-full px-2 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#E5E0DA] text-xs font-bold text-[#4A413E]">
+                                        <option value="30">30 דק׳</option>
+                                        <option value="60">60 דק׳</option>
+                                        <option value="90" selected>90 דק׳</option>
+                                    </select>
+                                </div>
+                                <button type="button" onclick="applyWeekViewDayRange('${iso}')"
+                                    class="boutique-pill px-3.5 py-1.5 text-xs font-bold cursor-pointer">
+                                    החל
+                                </button>
+                            </div>
+
+                            <!-- Individual Hours Grid -->
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between text-[11px]">
+                                    <span class="font-bold text-[#7A6C67]">שעות פתוחות ליום זה:</span>
+                                    <div class="flex items-center gap-2.5">
+                                        <button type="button" onclick="setAllWeekViewDayHours('${iso}', true)" class="font-bold text-[#8F7A74] hover:underline cursor-pointer">בחרי הכל</button>
+                                        <button type="button" onclick="setAllWeekViewDayHours('${iso}', false)" class="font-bold text-[#7A6C67] hover:text-red-600 hover:underline cursor-pointer">נקי הכל</button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                                    ${unionHours.map(h => {
+                                        const isActive = !isClosed && activeSlots.includes(h);
+                                        const hMin = timeToMinutes(h);
+                                        const overlapping = bookedIntervals.find(b => b.startMin <= hMin && hMin < b.endMin);
+                                        const isLocked = Boolean(overlapping);
+                                        const lockTitle = isLocked ? `חופף לתור קיים (${overlapping.time}-${overlapping.endTime})` : '';
+                                        return `
+                                            <button type="button" onclick="toggleWeekViewSingleHour('${iso}', '${h}')" title="${escapeHTML(lockTitle)}"
+                                                class="py-2 px-1.5 rounded-xl border text-[11px] font-bold cursor-pointer transition-all flex items-center justify-center gap-1 ${
+                                                    isLocked
+                                                        ? 'bg-amber-50 text-amber-800 border-amber-300'
+                                                        : isActive
+                                                            ? 'bg-[#B39992] text-white border-[#B39992]'
+                                                            : 'bg-white text-[#8C7E7A] border-[#E5E0DA] hover:border-[#B39992]'
+                                                }">
+                                                ${isLocked ? '<i class="fa-solid fa-lock text-[9px]"></i>' : (isActive ? '<i class="fa-solid fa-check text-[9px]"></i>' : '')}
+                                                <span>${h}</span>
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Add Custom Single Hour -->
+                            <div class="flex items-center gap-2">
+                                <input id="wv-custom-hour-${iso}" type="time" class="px-2.5 py-1.5 rounded-xl bg-white border border-[#E5E0DA] text-xs font-bold text-[#4A413E]">
+                                <button type="button" onclick="addCustomHourToWeekViewDay('${iso}')"
+                                    class="boutique-pill-outline px-3 py-1.5 text-[11px] font-bold cursor-pointer">
+                                    + הוספת שעה
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="p-3.5 sm:p-4 rounded-2xl border transition-all ${
+                        isToday
+                            ? 'bg-[#F8F4F1] border-[#B39992] ring-1 ring-[#CCB6B0]/60'
+                            : isPast
+                                ? 'bg-[#FAF8F5]/60 border-[#E5E0DA] opacity-75'
+                                : 'bg-[#FAF8F5] border-[#E5E0DA]'
+                    }">
+                        <div class="flex flex-wrap items-center justify-between gap-2.5">
+                            <!-- Day & Summary -->
+                            <div class="space-y-1 flex-1 min-w-[165px]">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="font-extrabold text-sm text-[#4A413E]">${WEEKDAY_NAMES[dayIdx]}</span>
+                                    <span class="text-xs font-bold text-[#8F7A74]" dir="ltr">${dateShort}</span>
+                                    ${isToday ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#B39992] text-white">היום</span>' : ''}
+                                    ${custom ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">שינוי נקודתי</span>' : ''}
+                                    ${bookedCount > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#4A413E] border border-[#CCB6B0]"><i class="fa-solid fa-user-check text-[#B39992] ml-1"></i>${bookedCount} ${bookedCount === 1 ? 'תור' : 'תורים'}</span>` : ''}
+                                </div>
+                                <p class="text-xs ${isClosed ? 'text-red-600 font-bold' : 'text-[#7A6C67]'}">${escapeHTML(summaryText)}</p>
+                                ${isClosed && bookedCount > 0 ? `<p class="text-[11px] font-bold text-amber-700"><i class="fa-solid fa-triangle-exclamation ml-1"></i>שימי לב: קיימים ${bookedCount} תורים שמורים ביום זה</p>` : ''}
+                            </div>
+
+                            <!-- Row Quick Actions -->
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="toggleWeekViewDayOff('${iso}')"
+                                    class="px-3 py-1.5 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
+                                        isClosed
+                                            ? 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100'
+                                            : 'bg-[#B39992] text-white border-[#B39992] hover:brightness-105'
+                                    }">
+                                    ${isClosed ? 'חופש' : 'פתוח'}
+                                </button>
+                                <button type="button" onclick="toggleWeekViewExpandDay('${iso}')"
+                                    class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white hover:bg-[#F8F4F1] text-[#4A413E] border border-[#E5E0DA] flex items-center gap-1 cursor-pointer transition-all">
+                                    <span>${isExpanded ? 'סגור' : 'ערוך שעות'}</span>
+                                    <i class="fa-solid ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-[9px] text-[#8F7A74]"></i>
+                                </button>
+                            </div>
+                        </div>
+                        ${expandedHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- WEEKLY RECURRING SCHEDULE EDITOR (SINGLE & MULTI-DAY) ---
+        function getSelectedWeeklyDaysLabel() {
+            const sorted = [...selectedWeeklyDays].sort((a, b) => a - b);
+            if (sorted.length === 1) return WEEKDAY_NAMES[sorted[0]];
+            if (sorted.length === 5 && sorted.join(',') === '0,1,2,3,4') return 'ימים א׳–ה׳ (5 ימים יחד)';
+            if (sorted.length === 6 && sorted.join(',') === '0,1,2,3,4,5') return 'ימים א׳–ו׳ (6 ימים יחד)';
+            if (sorted.length === 7) return 'כל ימות השבוע';
+            return `ימים ${sorted.map(d => WEEKDAY_SHORT_NAMES[d]).join(', ')} (${sorted.length} ימים יחד)`;
+        }
+
+        function syncWeeklyRangeInputsToDay(dayIdx) {
+            const daySched = getWeeklyDaySchedule(dayIdx);
+            const startSel = document.getElementById('weekly-range-start-hour');
+            const endSel = document.getElementById('weekly-range-end-hour');
+            if (!startSel || !endSel) return;
+            if (!daySched.dayOff && daySched.slots.length >= 2) {
+                const first = daySched.slots[0];
+                const last = daySched.slots[daySched.slots.length - 1];
+                if (ALL_POSSIBLE_HOURS.includes(first)) startSel.value = first;
+                if (ALL_POSSIBLE_HOURS.includes(last)) endSel.value = last;
+            }
+        }
+
+        function saveAndBroadcastWeeklySchedule() {
+            saveLocalState();
+            syncScheduleToGoogleSheet('__WEEKLY__', weeklySchedule);
+            renderAdminWeekView();
+            renderAdminWeeklyEditor();
+            renderAdminScheduleEditor();
+            renderServices();
+            renderDatesStrip();
+            renderTimeSlots();
+        }
+
+        function toggleWeeklyMultiSelectMode() {
+            weeklyMultiSelectMode = !weeklyMultiSelectMode;
+            if (!weeklyMultiSelectMode && selectedWeeklyDays.length > 1) {
+                selectedWeeklyDays = [selectedWeeklyDays[0]];
+                selectedWeeklyDay = selectedWeeklyDays[0];
+            }
+            renderAdminWeeklyEditor();
+        }
+
+        function selectWeeklyDayGroup(daysArr) {
+            selectedWeeklyDays = [...daysArr].sort((a, b) => a - b);
+            selectedWeeklyDay = selectedWeeklyDays[0];
+            weeklyMultiSelectMode = true;
+            pendingResetWeeklyConfirm = false;
+            syncWeeklyRangeInputsToDay(selectedWeeklyDay);
+            renderAdminWeeklyEditor();
+        }
+
+        function renderAdminWeeklyEditor() {
+            const chipsEl = document.getElementById('admin-weekly-day-chips');
+            const multiBtn = document.getElementById('btn-weekly-multiselect');
+            const listEl = document.getElementById('admin-weekly-days-list');
+            const titleEl = document.getElementById('weekly-editing-day-title');
+            const dayOffBtn = document.getElementById('btn-weekly-toggle-dayoff');
+            const hoursGrid = document.getElementById('admin-weekly-hours-grid');
+            if (!hoursGrid) return;
+
+            if (multiBtn) {
+                multiBtn.className = weeklyMultiSelectMode
+                    ? 'px-2.5 py-1 rounded-full border border-[#B39992] bg-[#B39992] text-white text-[11px] font-bold cursor-pointer'
+                    : 'px-2.5 py-1 rounded-full border border-[#E5E0DA] bg-white text-[11px] font-bold text-[#7A6C67] cursor-pointer';
+                multiBtn.textContent = weeklyMultiSelectMode ? '✓ בחירה מרובה' : 'בחירה מרובה';
+            }
+
+            if (chipsEl) {
+                chipsEl.innerHTML = WEEKDAY_SHORT_NAMES.map((shortName, idx) => {
+                    const sched = getWeeklyDaySchedule(idx);
+                    const isSelected = selectedWeeklyDays.includes(idx);
+                    const isClosed = sched.dayOff || sched.slots.length === 0;
+                    return `
+                        <button type="button" onclick="selectWeeklyEditDay(${idx})"
+                            class="py-2.5 px-1 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center gap-0.5 ${
+                                isSelected
+                                    ? 'bg-[#B39992] text-white border-[#B39992] shadow-sm'
+                                    : 'bg-white text-[#4A413E] border-[#E5E0DA] hover:border-[#B39992]'
+                            }">
+                            <span class="text-xs sm:text-sm font-extrabold">${shortName}</span>
+                            <span class="text-[9px] font-bold ${isSelected ? 'text-white/90' : (isClosed ? 'text-red-500' : 'text-[#8F7A74]')}">
+                                ${isClosed ? 'חופש' : `${sched.slots.length} תור׳`}
+                            </span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            if (listEl) {
+                listEl.innerHTML = WEEKDAY_NAMES.map((name, idx) => {
+                    const sched = getWeeklyDaySchedule(idx);
+                    const isClosed = sched.dayOff || sched.slots.length === 0;
+                    const summary = isClosed
+                        ? 'חופש / סגור'
+                        : `${sched.slots[0]}–${sched.slots[sched.slots.length - 1]} (${sched.slots.length})`;
+                    return `
+                        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border border-[#E5E0DA] bg-[#FAF8F5]">
+                            <button type="button" onclick="weeklyMultiSelectMode=false; selectWeeklyEditDay(${idx})"
+                                class="text-right cursor-pointer flex-1 leading-tight">
+                                <span class="font-bold text-xs text-[#4A413E] block">${name}</span>
+                                <span class="text-[11px] ${isClosed ? 'text-red-600' : 'text-[#7A6C67]'}">${escapeHTML(summary)}</span>
+                            </button>
+                            <button type="button" onclick="toggleWeeklyDayOffQuick(${idx})"
+                                class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
+                                    isClosed
+                                        ? 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100'
+                                        : 'bg-[#B39992] text-white border-[#B39992] hover:brightness-105'
+                                }">
+                                ${isClosed ? 'חופש' : 'פתוח'}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const allSelectedAreOff = selectedWeeklyDays.every(d => getWeeklyDaySchedule(d).dayOff);
+            if (titleEl) titleEl.textContent = `עורכת כעת: ${getSelectedWeeklyDaysLabel()}`;
+            if (dayOffBtn) {
+                dayOffBtn.textContent = allSelectedAreOff
+                    ? 'פתיחת הימים המסומנים לעבודה'
+                    : (selectedWeeklyDays.length > 1 ? 'סמני ימים אלו כחופש' : 'סמני כיום חופש קבוע');
+            }
+
+            const allSelectedSlotsUnion = selectedWeeklyDays.flatMap(d => getWeeklyDaySchedule(d).slots);
+            const unionHours = Array.from(new Set([...QUICK_ADMIN_HOURS, ...allSelectedSlotsUnion])).sort();
+
+            hoursGrid.innerHTML = unionHours.map(h => {
+                const activeCount = selectedWeeklyDays.filter(d => {
+                    const s = getWeeklyDaySchedule(d);
+                    return !s.dayOff && s.slots.includes(h);
+                }).length;
+                const isAllActive = activeCount === selectedWeeklyDays.length;
+                const isPartial = activeCount > 0 && activeCount < selectedWeeklyDays.length;
+
+                return `
+                    <button type="button" onclick="toggleWeeklySingleHour('${h}')"
+                        class="py-2.5 px-2 rounded-xl border text-xs font-bold cursor-pointer transition-all flex items-center justify-center gap-1 ${
+                            isAllActive
+                                ? 'bg-[#B39992] text-white border-[#B39992]'
+                                : isPartial
+                                    ? 'bg-[#F8F4F1] text-[#4A413E] border-dashed border-[#8F7A74]'
+                                    : 'bg-white text-[#8C7E7A] border-[#E5E0DA] hover:border-[#B39992]'
+                        }">
+                        ${isAllActive ? '<i class="fa-solid fa-check text-[10px]"></i>' : (isPartial ? '<span class="text-[10px]">~</span>' : '')}
+                        <span>${h}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const resetBtn = document.getElementById('btn-reset-weekly-all');
+            if (resetBtn) {
+                resetBtn.textContent = pendingResetWeeklyConfirm
+                    ? 'לחצי שוב לאישור איפוס שבועי'
+                    : 'איפוס תבנית שבועית לברירת מחדל';
+                resetBtn.className = pendingResetWeeklyConfirm
+                    ? 'py-2 px-3.5 rounded-full border border-red-300 bg-red-600 text-white text-xs font-bold cursor-pointer'
+                    : 'py-2 px-3.5 rounded-full border border-[#E5E0DA] bg-[#FAF8F5] text-[#4A413E] hover:border-[#CCB6B0] text-xs font-bold cursor-pointer';
+            }
+
+            renderAdminWeeklyOverridesInfo();
+        }
+
+        function renderAdminWeeklyOverridesInfo() {
+            const box = document.getElementById('weekly-overrides-info');
+            if (!box) return;
+            const todayISO = getTodayISO();
+            const futureKeys = Object.keys(customSchedules).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k >= todayISO);
+            if (futureKeys.length === 0) {
+                box.innerHTML = '<span>כל התאריכים העתידיים פועלים לפי התבנית השבועית.</span>';
+                pendingClearOverridesConfirm = false;
+                return;
+            }
+            box.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2">
+                    <span>קיימים <b>${futureKeys.length}</b> תאריכים עתידיים עם שינוי נקודתי.</span>
+                    <button type="button" onclick="handleClearFutureOverridesClick()"
+                        class="underline font-bold ${pendingClearOverridesConfirm ? 'text-red-600' : 'text-[#8F7A74]'} cursor-pointer">
+                        ${pendingClearOverridesConfirm ? 'לחצי שוב לניקוי כל החריגים' : 'נקה חריגים עתידיים'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function handleClearFutureOverridesClick() {
+            if (!pendingClearOverridesConfirm) {
+                pendingClearOverridesConfirm = true;
+                renderAdminWeeklyOverridesInfo();
+                return;
+            }
+            const todayISO = getTodayISO();
+            const futureKeys = Object.keys(customSchedules).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k >= todayISO);
+            futureKeys.forEach(k => {
+                delete customSchedules[k];
+                syncScheduleToGoogleSheet(k, null);
+            });
+            pendingClearOverridesConfirm = false;
+            saveLocalState();
+            renderAdminWeekView();
+            renderAdminWeeklyOverridesInfo();
+            renderAdminScheduleEditor();
+            renderServices();
+            renderDatesStrip();
+            renderTimeSlots();
+            showToast('כל השינויים הנקודתיים העתידיים נוקו!');
+        }
+
+        function selectWeeklyEditDay(dayIdx) {
+            if (weeklyMultiSelectMode) {
+                if (selectedWeeklyDays.includes(dayIdx)) {
+                    if (selectedWeeklyDays.length > 1) {
+                        selectedWeeklyDays = selectedWeeklyDays.filter(d => d !== dayIdx);
+                    }
+                } else {
+                    selectedWeeklyDays = [...selectedWeeklyDays, dayIdx].sort((a, b) => a - b);
+                }
+                selectedWeeklyDay = selectedWeeklyDays[0];
+            } else {
+                selectedWeeklyDays = [dayIdx];
+                selectedWeeklyDay = dayIdx;
+            }
+            pendingResetWeeklyConfirm = false;
+            syncWeeklyRangeInputsToDay(selectedWeeklyDay);
+            renderAdminWeeklyEditor();
+        }
+
+        function toggleWeeklyDayOffQuick(dayIdx) {
+            const key = String(dayIdx);
+            const prev = getWeeklyDaySchedule(dayIdx);
+            const fallbackSlots = prev.slots.length > 0 ? prev.slots : (dayIdx === 5 ? [...FRIDAY_DEFAULT_SLOTS] : [...DEFAULT_SLOTS]);
+            weeklySchedule[key] = { dayOff: !prev.dayOff, slots: fallbackSlots };
+            pendingResetWeeklyConfirm = false;
+            saveAndBroadcastWeeklySchedule();
+            showToast(weeklySchedule[key].dayOff
+                ? `${WEEKDAY_NAMES[dayIdx]} סומן כיום חופש קבוע!`
+                : `${WEEKDAY_NAMES[dayIdx]} נפתח לעבודה קבועה!`);
+        }
+
+        function toggleSelectedWeeklyDayOff() {
+            const allSelectedAreOff = selectedWeeklyDays.every(d => getWeeklyDaySchedule(d).dayOff);
+            selectedWeeklyDays.forEach(dayIdx => {
+                const prev = getWeeklyDaySchedule(dayIdx);
+                const fallbackSlots = prev.slots.length > 0 ? prev.slots : (dayIdx === 5 ? [...FRIDAY_DEFAULT_SLOTS] : [...DEFAULT_SLOTS]);
+                weeklySchedule[String(dayIdx)] = { dayOff: !allSelectedAreOff, slots: fallbackSlots };
+            });
+            pendingResetWeeklyConfirm = false;
+            saveAndBroadcastWeeklySchedule();
+            showToast(!allSelectedAreOff
+                ? `${getSelectedWeeklyDaysLabel()} סומנו כחופש קבוע!`
+                : `${getSelectedWeeklyDaysLabel()} נפתחו לעבודה!`);
+        }
+
+        function applyWeeklyPreset(presetKey) {
+            const preset = SCHEDULE_PRESETS[presetKey];
+            if (!preset) return;
+            const generated = generateSlotsInRange(preset.start, preset.end, preset.step);
+            if (!generated) return;
+            selectedWeeklyDays.forEach(dayIdx => {
+                weeklySchedule[String(dayIdx)] = { dayOff: false, slots: [...generated] };
+            });
+            const startSel = document.getElementById('weekly-range-start-hour');
+            const endSel = document.getElementById('weekly-range-end-hour');
+            const stepSel = document.getElementById('weekly-range-step-minutes');
+            if (startSel) startSel.value = preset.start;
+            if (endSel) endSel.value = preset.end;
+            if (stepSel) stepSel.value = String(preset.step);
+            pendingResetWeeklyConfirm = false;
+            saveAndBroadcastWeeklySchedule();
+            showToast(`נשמרה תבנית ${preset.label} (${preset.start}–${preset.end}) עבור ${getSelectedWeeklyDaysLabel()}!`);
+        }
+
+        function setAllWeeklyHours(enableAll) {
+            selectedWeeklyDays.forEach(dayIdx => {
+                const prev = getWeeklyDaySchedule(dayIdx);
+                weeklySchedule[String(dayIdx)] = enableAll
+                    ? { dayOff: false, slots: Array.from(new Set([...QUICK_ADMIN_HOURS, ...prev.slots])).sort() }
+                    : { dayOff: true, slots: [] };
+            });
+            pendingResetWeeklyConfirm = false;
+            saveAndBroadcastWeeklySchedule();
+            showToast(enableAll ? `כל השעות נפתחו עבור ${getSelectedWeeklyDaysLabel()}!` : `${getSelectedWeeklyDaysLabel()} נוקו וסומנו כסגורים.`);
+        }
+
+        function applyWeeklyCustomTimeRange() {
+            const startH = document.getElementById('weekly-range-start-hour')?.value || '09:00';
+            const endH = document.getElementById('weekly-range-end-hour')?.value || '18:00';
+            const stepMin = Number(document.getElementById('weekly-range-step-minutes')?.value) || 90;
+
+            const generated = generateSlotsInRange(startH, endH, stepMin);
+            if (!generated) {
+                showToast('שעת ההתחלה חייבת להיות מוקדמת משעת הסיום.');
+                return;
+            }
+
+            selectedWeeklyDays.forEach(dayIdx => {
+                weeklySchedule[String(dayIdx)] = { dayOff: false, slots: [...generated] };
+            });
+            pendingResetWeeklyConfirm = false;
+            saveAndBroadcastWeeklySchedule();
+            showToast(`נשמר טווח קבוע (${startH}–${endH}) עבור ${getSelectedWeeklyDaysLabel()}!`);
+        }
+
+        function toggleWeeklySingleHour(hour) {
+            const allHaveHour = selectedWeeklyDays.every(d => {
+                const s = getWeeklyDaySchedule(d);
+                return !s.dayOff && s.slots.includes(hour);
+            });
+            selectedWeeklyDays.forEach(dayIdx => {
+                const prev = getWeeklyDaySchedule(dayIdx);
+                let slots = [...prev.slots];
+                if (allHaveHour) {
+                    slots = slots.filter(s => s !== hour);
+                } else if (!slots.includes(hour)) {
+                    slots.push(hour);
+                    slots.sort();
+                }
+                weeklySchedule[String(dayIdx)] = { dayOff: slots.length === 0, slots };
+            });
+            pendingResetWeeklyConfirm = false;
+            saveAndBroadcastWeeklySchedule();
+        }
+
+        function addCustomHourToWeeklyDay() {
+            const val = document.getElementById('weekly-custom-hour-input')?.value;
+            if (!val) return;
+            selectedWeeklyDays.forEach(dayIdx => {
+                const prev = getWeeklyDaySchedule(dayIdx);
+                const slots = Array.from(new Set([...prev.slots, val])).sort();
+                weeklySchedule[String(dayIdx)] = { dayOff: false, slots };
+            });
+            pendingResetWeeklyConfirm = false;
+            saveAndBroadcastWeeklySchedule();
+            showToast(`השעה ${val} נוספה קבוע ל${getSelectedWeeklyDaysLabel()}!`);
+        }
+
+        function handleResetWeeklyTemplateClick() {
+            if (!pendingResetWeeklyConfirm) {
+                pendingResetWeeklyConfirm = true;
+                renderAdminWeeklyEditor();
+                return;
+            }
+            weeklySchedule = getDefaultWeeklySchedule();
+            pendingResetWeeklyConfirm = false;
+            syncWeeklyRangeInputsToDay(selectedWeeklyDay);
+            saveAndBroadcastWeeklySchedule();
+            showToast('התבנית השבועית אופסה לברירת המחדל!');
         }
 
         function renderAdminDashboard() {
@@ -1962,23 +3697,25 @@
             if (tbody) {
                 tbody.innerHTML = sorted.map(b => {
                     const isReturning = (b.visitNumber || 1) > 1;
+                    const dur = resolveBookingDuration(b);
+                    const waPhone = normalizePhone(b.phone).replace(/^0/, '');
                     return `
                         <tr>
-                            <td class="py-3 px-2 font-bold text-[#4A413E]">${formatHebrewDate(b.date)}<br><span class="text-[#8F7A74]">${escapeHTML(b.time)}</span></td>
+                            <td class="py-3 px-2 font-bold text-[#4A413E]">${formatHebrewDate(b.date)}<br><span class="text-[#8F7A74]" dir="ltr">${escapeHTML(formatTimeRange(b.time, dur))}</span></td>
                             <td class="py-3 px-2">
                                 <span class="font-bold text-[#4A413E]">${escapeHTML(b.clientName)}</span>
                                 ${isReturning ? `<span class="inline-block mr-1 text-[10px] bg-[#F8F4F1] border border-[#CCB6B0] text-[#8F7A74] px-2 py-0.5 rounded-full">חוזרת ⭐ (${b.visitNumber})</span>` : ''}
                                 <br><span class="text-xs text-[#7A6C67]" dir="ltr">${escapeHTML(b.phone)}</span>
                             </td>
-                            <td class="py-3 px-2">${escapeHTML(b.serviceName)}<br><b dir="ltr">₪${b.price}</b></td>
+                            <td class="py-3 px-2">${escapeHTML(b.serviceName)}<br><span class="text-[11px] text-[#7A6C67]">${dur} דק׳ • </span><b dir="ltr">₪${escapeHTML(b.price)}</b></td>
                             <td class="py-3 px-2 text-xs text-[#5C5350]">${escapeHTML(b.notes || b.paymentMethod || '')}</td>
                             <td class="py-3 px-2">
                                 <div class="flex items-center gap-1.5">
-                                    <a href="https://wa.me/972${normalizePhone(b.phone).replace(/^0/, '')}" target="_blank" rel="noopener noreferrer"
+                                    <a href="https://wa.me/972${waPhone}" target="_blank" rel="noopener noreferrer"
                                         class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center" title="וואטסאפ">
                                         <i class="fa-brands fa-whatsapp"></i>
                                     </a>
-                                    <button type="button" onclick="deleteBookingAdmin('${b.id}')"
+                                    <button type="button" onclick="deleteBookingAdmin('${escapeHTML(b.id)}')"
                                         class="w-8 h-8 rounded-full bg-red-50 text-red-600 flex items-center justify-center cursor-pointer" title="מחיקת תור">
                                         <i class="fa-solid fa-trash-can text-xs"></i>
                                     </button>
@@ -1992,6 +3729,8 @@
             if (mobileList) {
                 mobileList.innerHTML = sorted.map(b => {
                     const isReturning = (b.visitNumber || 1) > 1;
+                    const dur = resolveBookingDuration(b);
+                    const waPhone = normalizePhone(b.phone).replace(/^0/, '');
                     return `
                         <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] space-y-2.5">
                             <div class="flex items-start justify-between gap-2">
@@ -2000,9 +3739,9 @@
                                         ${escapeHTML(b.clientName)}
                                         ${isReturning ? `<span class="text-[10px] bg-white border border-[#CCB6B0] text-[#8F7A74] px-2 py-0.5 rounded-full mr-1">חוזרת ⭐</span>` : ''}
                                     </p>
-                                    <p class="text-xs text-[#7A6C67]">${escapeHTML(b.serviceName)} • ₪${b.price}</p>
+                                    <p class="text-xs text-[#7A6C67]">${escapeHTML(b.serviceName)} (${dur} דק׳) • ₪${escapeHTML(b.price)}</p>
                                 </div>
-                                <span class="bg-[#B39992] text-white text-xs font-bold px-2.5 py-1 rounded-full">${escapeHTML(b.time)}</span>
+                                <span class="bg-[#B39992] text-white text-xs font-bold px-2.5 py-1 rounded-full shrink-0" dir="ltr">${escapeHTML(formatTimeRange(b.time, dur))}</span>
                             </div>
                             <p class="text-xs font-bold text-[#4A413E]">${formatHebrewDate(b.date)}</p>
                             ${b.notes ? `<p class="text-xs text-[#5C5350] bg-white p-2 rounded-xl border border-[#E5E0DA]">${escapeHTML(b.notes)}</p>` : ''}
@@ -2010,11 +3749,11 @@
                                 <a href="tel:${escapeHTML(b.phone)}" class="flex-1 py-2 rounded-xl bg-white border border-[#E5E0DA] text-center text-xs font-bold text-[#4A413E]">
                                     <i class="fa-solid fa-phone ml-1 text-[#B39992]"></i>התקשרות
                                 </a>
-                                <a href="https://wa.me/972${normalizePhone(b.phone).replace(/^0/, '')}" target="_blank" rel="noopener noreferrer"
+                                <a href="https://wa.me/972${waPhone}" target="_blank" rel="noopener noreferrer"
                                     class="flex-1 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-center text-xs font-bold text-emerald-700">
                                     <i class="fa-brands fa-whatsapp ml-1"></i>וואטסאפ
                                 </a>
-                                <button type="button" onclick="deleteBookingAdmin('${b.id}')"
+                                <button type="button" onclick="deleteBookingAdmin('${escapeHTML(b.id)}')"
                                     class="py-2 px-3 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-600 cursor-pointer">
                                     ביטול
                                 </button>
@@ -2052,12 +3791,18 @@
                 } catch (e) { console.warn(e); }
             }
             renderAdminDashboard();
-            showToast('התור הוסר מהיומן.');
+            renderAdminWeekView();
+            renderAdminScheduleEditor();
+            renderServices();
+            showToast('התור הוסר והשעות נפתחו מחדש ביומן.');
         }
 
         async function refreshAdminData() {
             if (!googleSheetUrl || !activeAdminPin) {
                 renderAdminDashboard();
+                renderAdminWeekView();
+                renderAdminScheduleEditor();
+                renderAdminWeeklyEditor();
                 showToast('הנתונים רעננו מהזיכרון המקומי.');
                 return;
             }
@@ -2068,10 +3813,17 @@
                     body: JSON.stringify({ action: 'adminFetch', pin: activeAdminPin })
                 });
                 const data = await res.json();
-                if (data.status === 'ok' && Array.isArray(data.bookings)) {
-                    bookings = data.bookings;
+                if (data.status === 'ok') {
+                    if (Array.isArray(data.bookings)) bookings = data.bookings;
+                    if (data.schedules && typeof data.schedules === 'object') {
+                        applyRemoteSchedulesPayload(data.schedules);
+                    }
                     saveLocalState();
                     renderAdminDashboard();
+                    renderAdminWeekView();
+                    renderAdminScheduleEditor();
+                    renderAdminWeeklyEditor();
+                    renderServices();
                     showToast('היומן סונכרן מול Google Sheets!');
                 }
             } catch (e) {
@@ -2080,9 +3832,9 @@
         }
 
         function exportToCSV() {
-            const headers = ['תאריך', 'שעה', 'שם לקוחה', 'טלפון', 'סוג טיפול', 'מחיר', 'תשלום', 'הערות'];
+            const headers = ['תאריך', 'שעה', 'משך (דקות)', 'שם לקוחה', 'טלפון', 'סוג טיפול', 'מחיר', 'תשלום', 'הערות'];
             const rows = bookings.map(b => [
-                b.date, b.time, b.clientName, b.phone, b.serviceName, b.price, b.paymentMethod || '', b.notes || ''
+                b.date, b.time, resolveBookingDuration(b), b.clientName, b.phone, b.serviceName, b.price, b.paymentMethod || '', b.notes || ''
             ]);
             const csvContent = '\uFEFF' + [headers, ...rows]
                 .map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
@@ -2123,7 +3875,7 @@
             if (pClient) pClient.textContent = booking.clientName;
             if (pPhone) pPhone.textContent = booking.phone;
             if (pService) pService.textContent = `${booking.serviceName} (₪${booking.price})`;
-            if (pDt) pDt.textContent = `${formatHebrewDate(booking.date)} בשעה ${booking.time}`;
+            if (pDt) pDt.textContent = `${formatHebrewDate(booking.date)} | ${formatTimeRange(booking.time, resolveBookingDuration(booking))}`;
             document.getElementById('new-booking-popup')?.classList.remove('hidden');
         }
 
@@ -2134,7 +3886,7 @@
 
         function simulateIncomingBooking() {
             const today = getTodayISO();
-            const free = getAvailableSlotsForDate(today);
+            const free = getAvailableSlotsForDate(today, SERVICES[0].duration);
             const slot = free.length > 0 ? free[0] : '18:00';
             const demo = {
                 id: 'bk_demo_' + Date.now(),
@@ -2154,14 +3906,38 @@
             bookings.push(demo);
             saveLocalState();
             renderAdminDashboard();
+            renderAdminWeekView();
+            renderAdminScheduleEditor();
+            renderServices();
             renderTimeSlots();
             triggerAdminNotificationPopup(demo);
         }
 
         // ==========================================
-        // 10. GOOGLE SHEETS SETUP MODAL
+        // 10. GOOGLE SHEETS SETUP MODAL (DURATION + WEEKLY SUPPORT)
         // ==========================================
         const APPS_SCRIPT_TEMPLATE = `var ADMIN_SECRET_PIN = "CHANGE_ME_TO_SECRET_PIN";
+
+function toMinutes(t) {
+  var p = String(t || "").split(":");
+  if (p.length !== 2) return -1;
+  return Number(p[0]) * 60 + Number(p[1]);
+}
+
+function normPhone(p) {
+  var d = String(p || "").replace(/\\D/g, "");
+  if (d.indexOf("972") === 0 && d.length >= 11) d = "0" + d.slice(3);
+  return d;
+}
+
+function readSchedulesMap(schedSheet) {
+  var schedules = {};
+  var sRows = schedSheet.getDataRange().getValues();
+  for (var j = 1; j < sRows.length; j++) {
+    try { schedules[String(sRows[j][0])] = JSON.parse(sRows[j][1]); } catch (err) {}
+  }
+  return schedules;
+}
 
 function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -2171,12 +3947,16 @@ function doGet(e) {
   var rows = sheet.getDataRange().getValues();
 
   if (mode === "my_appts") {
-    var reqPhone = String(e.parameter.phone || "").replace(/\\D/g, "");
+    var reqPhone = normPhone(e.parameter.phone || "");
     var clientList = [];
     for (var m = 1; m < rows.length; m++) {
-      var rowPhone = String(rows[m][2] || "").replace(/\\D/g, "");
-      if (reqPhone.length >= 9 && rowPhone === reqPhone) {
-        clientList.push({ id: rows[m][0], clientName: rows[m][1], phone: rows[m][2], serviceName: rows[m][3], date: String(rows[m][4]), time: String(rows[m][5]), price: rows[m][6], paymentMethod: rows[m][7], notes: rows[m][8], visitNumber: rows[m][9] });
+      if (reqPhone.length >= 9 && normPhone(rows[m][2]) === reqPhone) {
+        clientList.push({
+          id: rows[m][0], clientName: rows[m][1], phone: rows[m][2], serviceName: rows[m][3],
+          date: String(rows[m][4]), time: String(rows[m][5]), price: rows[m][6],
+          paymentMethod: rows[m][7], notes: rows[m][8], visitNumber: rows[m][9],
+          duration: Number(rows[m][11]) || 60
+        });
       }
     }
     return ContentService.createTextOutput(JSON.stringify({ status: "ok", bookings: clientList })).setMimeType(ContentService.MimeType.JSON);
@@ -2184,13 +3964,11 @@ function doGet(e) {
 
   var slots = [];
   for (var i = 1; i < rows.length; i++) {
-    if (rows[i][4] && rows[i][5]) slots.push({ date: String(rows[i][4]), time: String(rows[i][5]) });
+    if (rows[i][4] && rows[i][5]) {
+      slots.push({ date: String(rows[i][4]), time: String(rows[i][5]), duration: Number(rows[i][11]) || 60 });
+    }
   }
-  var schedules = {};
-  var sRows = schedSheet.getDataRange().getValues();
-  for (var j = 1; j < sRows.length; j++) {
-    try { schedules[sRows[j][0]] = JSON.parse(sRows[j][1]); } catch (err) {}
-  }
+  var schedules = readSchedulesMap(schedSheet);
   return ContentService.createTextOutput(JSON.stringify({ status: "ok", slots: slots, schedules: schedules }))
     .setMimeType(ContentService.MimeType.JSON);
 }
@@ -2202,30 +3980,44 @@ function doPost(e) {
     var req = JSON.parse(e.postData.contents);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = ss.getSheetByName("Bookings") || ss.insertSheet("Bookings");
+    var schedSheet = ss.getSheetByName("Schedules") || ss.insertSheet("Schedules");
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(["ID", "Name", "Phone", "Service", "Date", "Time", "Price", "Payment", "Notes", "Visit", "CreatedAt"]);
+      sheet.appendRow(["ID", "Name", "Phone", "Service", "Date", "Time", "Price", "Payment", "Notes", "Visit", "CreatedAt", "Duration"]);
     }
     if (req.action === "create") {
       var b = req.booking;
+      var newStart = toMinutes(b.time);
+      var newDur = Number(b.duration) || 60;
+      var newEnd = newStart + newDur;
       var data = sheet.getDataRange().getValues();
       for (var i = 1; i < data.length; i++) {
-        if (String(data[i][4]) === String(b.date) && String(data[i][5]) === String(b.time)) {
-          return ContentService.createTextOutput(JSON.stringify({ status: "taken" })).setMimeType(ContentService.MimeType.JSON);
+        if (String(data[i][4]) === String(b.date)) {
+          var exStart = toMinutes(data[i][5]);
+          var exDur = Number(data[i][11]) || 60;
+          var exEnd = exStart + exDur;
+          if (newStart < exEnd && exStart < newEnd) {
+            return ContentService.createTextOutput(JSON.stringify({ status: "taken" })).setMimeType(ContentService.MimeType.JSON);
+          }
         }
       }
-      sheet.appendRow([b.id, b.clientName, b.phone, b.serviceName, b.date, b.time, b.price, b.paymentMethod || "", b.notes || "", b.visitNumber || 1, b.createdAt]);
+      sheet.appendRow([b.id, b.clientName, b.phone, b.serviceName, b.date, b.time, b.price, b.paymentMethod || "", b.notes || "", b.visitNumber || 1, b.createdAt, newDur]);
       return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
     }
     if (req.action === "adminFetch" && req.pin === ADMIN_SECRET_PIN && ADMIN_SECRET_PIN !== "CHANGE_ME_TO_SECRET_PIN") {
       var rows = sheet.getDataRange().getValues();
       var list = [];
       for (var r = 1; r < rows.length; r++) {
-        list.push({ id: rows[r][0], clientName: rows[r][1], phone: rows[r][2], serviceName: rows[r][3], date: String(rows[r][4]), time: String(rows[r][5]), price: rows[r][6], paymentMethod: rows[r][7], notes: rows[r][8], visitNumber: rows[r][9] });
+        list.push({
+          id: rows[r][0], clientName: rows[r][1], phone: rows[r][2], serviceName: rows[r][3],
+          date: String(rows[r][4]), time: String(rows[r][5]), price: rows[r][6],
+          paymentMethod: rows[r][7], notes: rows[r][8], visitNumber: rows[r][9],
+          duration: Number(rows[r][11]) || 60
+        });
       }
-      return ContentService.createTextOutput(JSON.stringify({ status: "ok", bookings: list })).setMimeType(ContentService.MimeType.JSON);
+      var schedules = readSchedulesMap(schedSheet);
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok", bookings: list, schedules: schedules })).setMimeType(ContentService.MimeType.JSON);
     }
-    if (req.action === "saveSchedule" && req.pin === ADMIN_SECRET_PIN) {
-      var schedSheet = ss.getSheetByName("Schedules") || ss.insertSheet("Schedules");
+    if (req.action === "saveSchedule" && req.pin === ADMIN_SECRET_PIN && ADMIN_SECRET_PIN !== "CHANGE_ME_TO_SECRET_PIN") {
       if (schedSheet.getLastRow() === 0) schedSheet.appendRow(["Date", "JSON"]);
       var sData = schedSheet.getDataRange().getValues();
       for (var k = 1; k < sData.length; k++) {
@@ -2243,7 +4035,7 @@ function doPost(e) {
       for (var d = 1; d < dRows.length; d++) {
         if (String(dRows[d][0]) === String(req.id)) {
           var isPinOk = req.pin === ADMIN_SECRET_PIN && ADMIN_SECRET_PIN !== "CHANGE_ME_TO_SECRET_PIN";
-          var isPhoneOk = req.phone && String(dRows[d][2]).replace(/\\D/g, "") === String(req.phone);
+          var isPhoneOk = req.phone && normPhone(dRows[d][2]) === normPhone(req.phone);
           if (isPinOk || isPhoneOk) {
             sheet.deleteRow(d + 1);
             return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
@@ -2339,7 +4131,8 @@ function doPost(e) {
         // ==========================================
         window.onload = function () {
             loadLocalState();
-            selectedDate = getTodayISO();
+            const nearest = findFirstAvailableSlot(selectedService.duration);
+            selectedDate = nearest ? nearest.date : getTodayISO();
             renderServices();
             renderDatesStrip();
             renderTimeSlots();
