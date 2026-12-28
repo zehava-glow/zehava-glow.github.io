@@ -662,17 +662,17 @@
                     <p class="text-xs text-[#7A6C67]">הזיני קוד גישה אישי לניהול התורים והיומן</p>
                 </div>
 
-                <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+                <form onsubmit="handleAdminLogin(event)" class="space-y-3" autocomplete="off">
                     <label for="admin-pin-input" class="sr-only">קוד גישה</label>
-                    <input id="admin-pin-input" type="password" inputmode="numeric" required placeholder="הזיני קוד גישה"
+                    <input id="admin-pin-input" type="password" inputmode="numeric" autocomplete="off" required placeholder="הזיני קוד גישה"
                         class="w-full px-4 py-3 text-center tracking-widest text-lg font-bold rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] focus:bg-white">
                     <p id="admin-login-error" class="hidden text-xs font-bold text-red-600">קוד גישה שגוי, נסי שוב.</p>
-                    <button type="submit" class="boutique-pill w-full py-3 text-sm font-bold cursor-pointer">
+                    <button id="admin-login-submit" type="submit" class="boutique-pill w-full py-3 text-sm font-bold cursor-pointer">
                         כניסה ליומן הניהול
                     </button>
                 </form>
-                <p class="text-[11px] text-[#8C7E7A]">קוד ברירת מחדל לבדיקה מקומית: 1234 (מוחלף אוטומטית לקוד הסודי שלך בחיבור ל-Google Sheets)</p>
-                <div class="pt-3 border-t border-[#E5E0DA]">
+                <p id="admin-demo-pin-hint" class="text-[11px] text-[#8C7E7A]">קוד ברירת מחדל לבדיקה מקומית: 1234 (מוסר ומבוטל אוטומטית בחיבור ל-Google Sheets)</p>
+                <div id="admin-initial-sheets-wrap" class="pt-3 border-t border-[#E5E0DA]">
                     <button type="button" onclick="openSheetsModal()" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">
                         <i class="fa-solid fa-table ml-1"></i> הגדרת חיבור ראשוני ל-Google Sheets
                     </button>
@@ -698,7 +698,7 @@
                             <i class="fa-solid fa-file-csv text-[#B39992]"></i>
                             <span>ייצוא לאקסל</span>
                         </button>
-                        <button type="button" onclick="simulateIncomingBooking()"
+                        <button id="btn-admin-simulate-demo" type="button" onclick="simulateIncomingBooking()"
                             class="boutique-pill-outline px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-bell text-[#8F7A74]"></i>
                             <span>בדיקת התראה</span>
@@ -1203,24 +1203,44 @@
                 </button>
             </div>
 
-            <div class="space-y-2">
+            <div id="sheets-connected-note" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+                <p class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-shield-halved"></i> חיבור פעיל ומאובטח ל-Google Sheets</p>
+                <p>מסך הנעילה מוסתר מהגדרות חיבור, גיבוי ברירת המחדל (1234) מבוטל, ופרטי לקוחות אינם נשמרים באחסון הדפדפן.</p>
+            </div>
+
+            <div id="sheets-url-edit-wrap" class="space-y-2">
                 <label for="google-sheet-url-input" class="block text-xs font-bold text-[#4A413E]">כתובת ה-Web App מ-Google Apps Script:</label>
-                <input id="google-sheet-url-input" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"
+                <input id="google-sheet-url-input" type="url" dir="ltr" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec"
                     class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5E0DA] text-xs">
                 <button type="button" onclick="saveGoogleSheetUrl()" class="boutique-pill w-full py-2.5 text-xs font-bold cursor-pointer">
                     שמירה וחיבור לגליון
                 </button>
+                <button id="btn-disconnect-sheet" type="button" onclick="handleDisconnectSheetClick()"
+                    class="hidden w-full py-2 rounded-full border border-red-200 bg-red-50 text-red-700 text-xs font-bold cursor-pointer">
+                    ניתוק החיבור מהגליון
+                </button>
+            </div>
+
+            <div id="sheets-production-locked-note" class="hidden p-3 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] text-xs text-[#7A6C67]">
+                כתובת הגליון נעולה בקוד האתר (<code dir="ltr">PRODUCTION_SHEET_URL</code>) לשימוש מאובטח בכל המכשירים.
             </div>
 
             <div class="space-y-2 pt-2 border-t border-[#E5E0DA]">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-[#4A413E]">קוד Google Apps Script מאובטח (תומך חפיפות זמן + שעות שבועיות):</span>
-                    <button type="button" onclick="copyAppsScript()" class="boutique-pill-outline px-3 py-1 text-[11px] font-bold cursor-pointer">
-                        העתקת קוד
-                    </button>
+                <button id="btn-toggle-apps-script" type="button" onclick="toggleAppsScriptSection()"
+                    class="w-full py-2 px-3 rounded-full bg-[#FAF8F5] hover:bg-[#F8F4F1] border border-[#E5E0DA] text-xs font-bold text-[#4A413E] flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-code text-[#8F7A74]"></i>
+                    <span>הצגת קוד Apps Script לעדכון / הגדרה</span>
+                </button>
+                <div id="apps-script-section" class="hidden space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-[#4A413E]">קוד Google Apps Script מאובטח (מומלץ להעתיק ולהגדיר פעם אחת):</span>
+                        <button type="button" onclick="copyAppsScript()" class="boutique-pill-outline px-3 py-1 text-[11px] font-bold cursor-pointer shrink-0">
+                            העתקת קוד
+                        </button>
+                    </div>
+                    <textarea id="apps-script-code" readonly rows="8" dir="ltr"
+                        class="w-full p-3 rounded-xl bg-[#FAF8F5] border border-[#E5E0DA] text-[11px] font-mono text-[#4A413E]"></textarea>
                 </div>
-                <textarea id="apps-script-code" readonly rows="8" dir="ltr"
-                    class="w-full p-3 rounded-xl bg-[#FAF8F5] border border-[#E5E0DA] text-[11px] font-mono text-[#4A413E]"></textarea>
             </div>
         </div>
     </div>
@@ -1299,27 +1319,54 @@
             { id: 'feet-gel', name: 'לק ג׳ל רגליים', duration: 45, price: 120, desc: 'סידור ציפורניים, טיפול בעור ומריחת לק ג׳ל עמיד' }
         ];
 
+        // Studio WhatsApp number (international format, digits only)
         const STUDIO_WHATSAPP = '972500000000';
+
+        // Default available time slots for weekdays and Fridays
         const DEFAULT_SLOTS = ['09:00', '10:30', '12:00', '13:30', '15:00', '16:30', '18:00', '19:30'];
         const FRIDAY_DEFAULT_SLOTS = ['09:00', '10:30', '12:00', '13:30'];
+
+        // Full list of selectable start/end hours for range pickers (30-min increments)
         const ALL_POSSIBLE_HOURS = [
             '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
             '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30',
             '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30',
             '20:00', '20:30', '21:00'
         ];
-        const QUICK_ADMIN_HOURS = ['08:00', '09:00', '10:00', '10:30', '11:00', '12:00', '13:00', '13:30', '14:00', '15:00', '16:00', '16:30', '17:00', '18:00', '19:00', '19:30', '20:00'];
-        const WEEKDAY_NAMES = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'יום שבת'];
+
+        // Hours shown in the admin quick-toggle grids (18 buttons for balanced 3/6-column layout)
+        const QUICK_ADMIN_HOURS = [
+            '08:00', '09:00', '10:00', '10:30', '11:00', '12:00',
+            '13:00', '13:30', '14:00', '15:00', '16:00', '16:30',
+            '17:00', '18:00', '19:00', '19:30', '20:00', '21:00'
+        ];
+
+        // Hebrew weekday labels (index 0 = Sunday ... 6 = Saturday)
+        const WEEKDAY_NAMES = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'];
         const WEEKDAY_SHORT_NAMES = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+
+        // One-tap schedule presets used by week view, weekly template, and daily override editors
         const SCHEDULE_PRESETS = {
-            morning: { label: 'בוקר', start: '09:00', end: '13:30', step: 90 },
+            morning:   { label: 'בוקר',       start: '09:00', end: '13:30', step: 90 },
             afternoon: { label: 'צהריים-ערב', start: '13:30', end: '19:30', step: 90 },
-            full: { label: 'יום מלא', start: '09:00', end: '18:00', step: 90 },
-            long: { label: 'יום ארוך', start: '09:00', end: '19:30', step: 90 }
+            full:      { label: 'יום מלא',    start: '09:00', end: '18:00', step: 90 },
+            long:      { label: 'יום ארוך',   start: '09:00', end: '19:30', step: 90 }
         };
 
-        // SHA-256 hash of local fallback PIN '1234' (never stored in plaintext)
+        // Optional: Before publishing publicly for clients on other devices, paste your deployed
+        // Google Apps Script Web App URL here so EVERY device starts locked in production mode
+        // with zero setup UI, zero default PIN hint, and zero local fallback.
+        const PRODUCTION_SHEET_URL = '';
+
+        // SHA-256 hash of local preview PIN '1234' (strictly disabled once Google Sheets is connected)
         const FALLBACK_PIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+        const MAX_LOGIN_ATTEMPTS = 5;
+        const LOGIN_COOLDOWN_MS = 30000;
+
+        function isValidSheetUrl(url) {
+            if (typeof url !== 'string') return false;
+            return /^https:\/\/script\.google\.com\/(?:macros\/s|a\/macros\/[^/]+\/s)\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/.test(url.trim());
+        }
 
         function getDefaultWeeklySchedule() {
             return {
@@ -1333,8 +1380,13 @@
             };
         }
 
-        let googleSheetUrl = localStorage.getItem('zehava_sheet_url') || '';
+        const storedSheetUrl = localStorage.getItem('zehava_sheet_url') || '';
+        const isProductionLockedUrl = isValidSheetUrl(PRODUCTION_SHEET_URL);
+        let googleSheetUrl = isProductionLockedUrl
+            ? PRODUCTION_SHEET_URL.trim()
+            : (isValidSheetUrl(storedSheetUrl) ? storedSheetUrl.trim() : '');
         let bookings = [];
+        let clientLookupCache = []; // In-memory only for the currently open "My Appointments" modal
         let occupiedSlotsFromServer = []; // Privacy-safe [{date, time, duration}]
         let customSchedules = {}; // { 'YYYY-MM-DD': { dayOff: bool, slots: ['09:00', ...] } }
         let weeklySchedule = getDefaultWeeklySchedule();
@@ -1346,6 +1398,9 @@
         let lastConfirmedBooking = null;
         let isAdminLoggedIn = false;
         let activeAdminPin = '';
+        let failedAdminAttempts = 0;
+        let adminLockoutUntil = 0;
+        let pendingDisconnectSheetConfirm = false;
 
         // Schedule UI state
         let adminScheduleMode = 'weekview'; // 'weekview' | 'weekly' | 'daily'
@@ -1370,6 +1425,14 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function safeId(id) {
+            return String(id ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
+        }
+
+        function sanitizeTel(phone) {
+            return String(phone ?? '').replace(/[^0-9+]/g, '');
         }
 
         function normalizePhone(phone) {
@@ -1558,10 +1621,16 @@
 
         function loadLocalState() {
             try {
-                const rawBookings = localStorage.getItem('zehava_bookings_v2');
+                // In connected production mode, never load client PII from browser storage
+                if (googleSheetUrl) {
+                    localStorage.removeItem('zehava_bookings_v2');
+                    bookings = [];
+                } else {
+                    const rawBookings = localStorage.getItem('zehava_bookings_v2');
+                    if (rawBookings) bookings = JSON.parse(rawBookings);
+                }
                 const rawSchedules = localStorage.getItem('zehava_schedules_v2');
                 const rawWeekly = localStorage.getItem('zehava_weekly_schedule_v2');
-                if (rawBookings) bookings = JSON.parse(rawBookings);
                 if (rawSchedules) customSchedules = JSON.parse(rawSchedules);
                 if (rawWeekly) {
                     const parsed = JSON.parse(rawWeekly);
@@ -1579,12 +1648,24 @@
 
         function saveLocalState() {
             try {
-                localStorage.setItem('zehava_bookings_v2', JSON.stringify(bookings));
+                // Only cache bookings locally in offline demo mode; connected mode keeps PII in RAM only while admin is signed in
+                if (googleSheetUrl) {
+                    localStorage.removeItem('zehava_bookings_v2');
+                } else {
+                    localStorage.setItem('zehava_bookings_v2', JSON.stringify(bookings));
+                }
                 localStorage.setItem('zehava_schedules_v2', JSON.stringify(customSchedules));
                 localStorage.setItem('zehava_weekly_schedule_v2', JSON.stringify(weeklySchedule));
             } catch (e) {
                 console.error('Storage save error', e);
             }
+        }
+
+        function updateAdminLockScreenUI() {
+            const isConnected = Boolean(googleSheetUrl);
+            document.getElementById('admin-demo-pin-hint')?.classList.toggle('hidden', isConnected);
+            document.getElementById('admin-initial-sheets-wrap')?.classList.toggle('hidden', isConnected);
+            document.getElementById('btn-admin-simulate-demo')?.classList.toggle('hidden', isConnected);
         }
 
         async function fetchPublicAvailabilityFromServer(notifyUser = false) {
@@ -1618,7 +1699,7 @@
         }
 
         async function syncBookingToGoogleSheet(booking) {
-            if (!googleSheetUrl) return 'local';
+            if (!googleSheetUrl) return { status: 'local', visitNumber: booking.visitNumber || 1 };
             try {
                 const res = await fetch(googleSheetUrl, {
                     method: 'POST',
@@ -1626,17 +1707,17 @@
                     body: JSON.stringify({ action: 'create', booking })
                 });
                 const data = await res.json();
-                return data.status || 'ok';
+                return data && typeof data === 'object' ? data : { status: 'error' };
             } catch (e) {
                 console.warn('Sync booking error:', e);
-                return 'error';
+                return { status: 'error' };
             }
         }
 
         async function syncScheduleToGoogleSheet(dateKey, scheduleObj) {
-            if (!googleSheetUrl || !activeAdminPin) return;
+            if (!googleSheetUrl || !activeAdminPin) return 'local';
             try {
-                await fetch(googleSheetUrl, {
+                const res = await fetch(googleSheetUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
@@ -1646,8 +1727,21 @@
                         schedule: scheduleObj
                     })
                 });
+                const data = await res.json();
+                if (data.status === 'unauthorized' || data.status === 'locked') {
+                    showToast('פג תוקף ההתחברות לניהול — התחברי מחדש.');
+                    logoutAdmin();
+                    return 'unauthorized';
+                }
+                if (data.status !== 'ok') {
+                    showToast('שגיאה בשמירת השעות בגליון Google Sheets.');
+                    return 'error';
+                }
+                return 'ok';
             } catch (e) {
                 console.warn('Sync schedule error:', e);
+                showToast('שגיאת חיבור בשמירת השעות בגליון.');
+                return 'error';
             }
         }
 
@@ -1655,7 +1749,8 @@
         async function syncMultipleSchedulesSequentially(entries) {
             if (!googleSheetUrl || !activeAdminPin || !Array.isArray(entries)) return;
             for (const [dateKey, scheduleObj] of entries) {
-                await syncScheduleToGoogleSheet(dateKey, scheduleObj);
+                const res = await syncScheduleToGoogleSheet(dateKey, scheduleObj);
+                if (res === 'unauthorized') break;
             }
         }
 
@@ -1667,6 +1762,7 @@
             const adminView = document.getElementById('view-admin');
             const btnClient = document.getElementById('nav-btn-client');
             const btnAdmin = document.getElementById('nav-btn-admin');
+            updateAdminLockScreenUI();
 
             if (mode === 'admin') {
                 clientView.classList.add('hidden');
@@ -2107,6 +2203,10 @@
 
         function closeRepairWarrantyModal() {
             document.getElementById('repair-warranty-modal')?.classList.add('hidden');
+            const inp = document.getElementById('repair-phone-input');
+            const box = document.getElementById('repair-warranty-results');
+            if (inp) inp.value = '';
+            if (box) box.innerHTML = '';
         }
 
         async function checkRepairWarranty() {
@@ -2120,19 +2220,17 @@
                 return;
             }
 
+            let sourceBookings = bookings;
             if (googleSheetUrl) {
                 resultsBox.innerHTML = `<p class="text-center text-xs text-[#7A6C67] py-3"><i class="fa-solid fa-spinner fa-spin ml-1"></i> בודקת את היסטוריית הטיפולים שלך...</p>`;
                 try {
                     const sep = googleSheetUrl.includes('?') ? '&' : '?';
                     const res = await fetch(`${googleSheetUrl}${sep}mode=my_appts&phone=${encodeURIComponent(norm)}`);
                     const data = await res.json();
-                    if (data && Array.isArray(data.bookings)) {
-                        const otherLocal = bookings.filter(b => normalizePhone(b.phone) !== norm);
-                        bookings = [...otherLocal, ...data.bookings];
-                        saveLocalState();
-                    }
+                    sourceBookings = (data && Array.isArray(data.bookings)) ? data.bookings : [];
                 } catch (e) {
-                    console.warn('Warranty lookup fallback to local');
+                    resultsBox.innerHTML = `<p class="text-xs font-bold text-red-600">שגיאת חיבור בבדיקת היסטוריית הטיפולים. אנא נסי שוב או פני בוואטסאפ לזהבה.</p>`;
+                    return;
                 }
             }
 
@@ -2140,8 +2238,8 @@
             const todayISO = getTodayISO();
             const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
-            const pastBookings = bookings
-                .filter(b => normalizePhone(b.phone) === norm && b.date <= todayISO)
+            const pastBookings = sourceBookings
+                .filter(b => (googleSheetUrl || normalizePhone(b.phone) === norm) && b.date <= todayISO)
                 .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
 
             if (pastBookings.length === 0) {
@@ -2248,6 +2346,18 @@
             const dupWarn = document.getElementById('duplicate-day-warning');
             const submitBtn = document.getElementById('submit-booking-btn');
 
+            // In connected production mode, client records are never exposed to the public browser;
+            // duplicate same-day checks and returning-visit numbering are enforced securely on the server.
+            if (googleSheetUrl && !isAdminLoggedIn) {
+                if (banner) banner.classList.add('hidden');
+                if (dupWarn) dupWarn.classList.add('hidden');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+                return;
+            }
+
             const norm = normalizePhone(phoneInput?.value || '');
             if (norm.length < 9) {
                 if (banner) banner.classList.add('hidden');
@@ -2302,9 +2412,9 @@
                 return;
             }
 
-            const nameVal = (document.getElementById('client-name')?.value || '').trim();
-            const phoneVal = (document.getElementById('client-phone')?.value || '').trim();
-            const notesVal = (document.getElementById('client-notes')?.value || '').trim();
+            const nameVal = (document.getElementById('client-name')?.value || '').trim().slice(0, 60);
+            const phoneVal = (document.getElementById('client-phone')?.value || '').trim().slice(0, 20);
+            const notesVal = (document.getElementById('client-notes')?.value || '').trim().slice(0, 200);
             const paymentMethodVal = document.querySelector('input[name="payment-method"]:checked')?.value || 'ביט (Bit)';
 
             if (!nameVal || normalizePhone(phoneVal).length < 9) {
@@ -2313,12 +2423,14 @@
             }
 
             const normPhone = normalizePhone(phoneVal);
-            if (bookings.some(b => normalizePhone(b.phone) === normPhone && b.date === selectedDate)) {
+            if ((!googleSheetUrl || isAdminLoggedIn) && bookings.some(b => normalizePhone(b.phone) === normPhone && b.date === selectedDate)) {
                 openErrorPopup('כפל תור באותו יום', 'כבר קיים לך תור בתאריך הזה. ניתן לשנות או לבטל דרך "התורים שלי".');
                 return;
             }
 
-            const pastCount = bookings.filter(b => normalizePhone(b.phone) === normPhone).length;
+            const pastCount = (!googleSheetUrl || isAdminLoggedIn)
+                ? bookings.filter(b => normalizePhone(b.phone) === normPhone).length
+                : 0;
 
             const newBooking = {
                 id: 'bk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
@@ -2336,15 +2448,45 @@
                 createdAt: new Date().toISOString()
             };
 
-            const serverStatus = await syncBookingToGoogleSheet(newBooking);
-            if (serverStatus === 'taken') {
-                openErrorPopup('השעה נתפסה הרגע', 'אופס! לקוחה אחרת תפסה טווח שעות חופף ממש עכשיו. אנא חזרי לבחור שעה פנויה אחרת.');
-                await fetchPublicAvailabilityFromServer(false);
-                goToSlide(2);
-                return;
+            const submitBtn = document.getElementById('submit-booking-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
             }
 
-            bookings.push(newBooking);
+            let serverResult;
+            try {
+                serverResult = await syncBookingToGoogleSheet(newBooking);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+                }
+            }
+
+            if (googleSheetUrl) {
+                if (serverResult.status === 'taken') {
+                    openErrorPopup('השעה נתפסה הרגע', 'אופס! לקוחה אחרת תפסה טווח שעות חופף ממש עכשיו. אנא חזרי לבחור שעה פנויה אחרת.');
+                    await fetchPublicAvailabilityFromServer(false);
+                    goToSlide(2);
+                    return;
+                }
+                if (serverResult.status === 'duplicate_day') {
+                    openErrorPopup('כפל תור באותו יום', 'כבר קיים לך תור בתאריך הזה. ניתן לצפות או לבטל דרך "התורים שלי".');
+                    return;
+                }
+                if (serverResult.status !== 'ok') {
+                    openErrorPopup('לא הצלחנו לשמור את התור', 'חלה תקלת תקשורת עם יומן התורים. אנא נסי שוב בעוד רגע או שלחי הודעה בוואטסאפ לזהבה.');
+                    return;
+                }
+                if (Number(serverResult.visitNumber) > 0) {
+                    newBooking.visitNumber = Number(serverResult.visitNumber);
+                }
+            }
+
+            if (!googleSheetUrl || isAdminLoggedIn) {
+                bookings.push(newBooking);
+            }
             occupiedSlotsFromServer.push({ date: newBooking.date, time: newBooking.time, duration: newBooking.duration });
             lastConfirmedBooking = newBooking;
             saveLocalState();
@@ -2383,11 +2525,15 @@
             selectedTime = '';
             renderServices();
             showToast('התור נקבע ונשמר בהצלחה! 🌸');
-            triggerAdminNotificationPopup(newBooking);
+            // Never display the Admin popup or admin badge to public clients in connected mode
+            if (!googleSheetUrl || isAdminLoggedIn) {
+                triggerAdminNotificationPopup(newBooking);
+            }
         }
 
         function resetBookingForm() {
             selectedTime = '';
+            lastConfirmedBooking = null;
             document.getElementById('booking-form')?.reset();
             document.getElementById('returning-client-banner')?.classList.add('hidden');
             document.getElementById('duplicate-day-warning')?.classList.add('hidden');
@@ -2457,12 +2603,18 @@
         function openMyAppointmentsModal() {
             const modal = document.getElementById('my-appointments-modal');
             const resultsBox = document.getElementById('my-appointments-results');
+            clientLookupCache = [];
             if (resultsBox) resultsBox.innerHTML = '';
             if (modal) modal.classList.remove('hidden');
         }
 
         function closeMyAppointmentsModal() {
             document.getElementById('my-appointments-modal')?.classList.add('hidden');
+            clientLookupCache = [];
+            const inp = document.getElementById('lookup-phone-input');
+            const box = document.getElementById('my-appointments-results');
+            if (inp) inp.value = '';
+            if (box) box.innerHTML = '';
         }
 
         async function searchClientAppointments() {
@@ -2476,33 +2628,37 @@
                 return;
             }
 
+            let sourceBookings = bookings;
             if (googleSheetUrl) {
                 resultsBox.innerHTML = `<p class="text-center text-xs text-[#7A6C67] py-4"><i class="fa-solid fa-spinner fa-spin ml-1"></i> מחפש את התורים שלך ביומן...</p>`;
                 try {
                     const sep = googleSheetUrl.includes('?') ? '&' : '?';
                     const res = await fetch(`${googleSheetUrl}${sep}mode=my_appts&phone=${encodeURIComponent(norm)}`);
                     const data = await res.json();
-                    if (data && Array.isArray(data.bookings)) {
-                        const otherLocal = bookings.filter(b => normalizePhone(b.phone) !== norm);
-                        bookings = [...otherLocal, ...data.bookings];
-                        saveLocalState();
-                    }
+                    sourceBookings = (data && Array.isArray(data.bookings)) ? data.bookings : [];
                 } catch (err) {
-                    console.warn('Server my_appts lookup fallback to local');
+                    resultsBox.innerHTML = `<p class="text-xs font-bold text-red-600 text-center py-3">תקלת חיבור לשרת. אנא נסי שוב בעוד רגע.</p>`;
+                    return;
                 }
             }
 
             const todayISO = getTodayISO();
-            const found = bookings
-                .filter(b => normalizePhone(b.phone) === norm && b.date >= todayISO)
-                .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+            const found = sourceBookings
+                .filter(b => (googleSheetUrl || normalizePhone(b.phone) === norm) && b.date >= todayISO)
+                .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
+                .map(b => ({ ...b, _lookupPhone: norm }));
+
+            // Store solely in modal memory — never in localStorage or global admin cache
+            clientLookupCache = found;
 
             if (found.length === 0) {
                 resultsBox.innerHTML = `<p class="text-xs text-[#7A6C67] bg-[#FAF8F5] p-4 rounded-2xl text-center">לא נמצאו תורים עתידיים למספר זה.</p>`;
                 return;
             }
 
-            resultsBox.innerHTML = found.map(b => `
+            resultsBox.innerHTML = found.map(b => {
+                const sid = safeId(b.id);
+                return `
                 <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] space-y-2.5">
                     <div class="flex items-start justify-between gap-2">
                         <div>
@@ -2511,8 +2667,8 @@
                         </div>
                         <span class="font-bold text-xs text-[#8F7A74]" dir="ltr">₪${escapeHTML(b.price)}</span>
                     </div>
-                    <div id="cancel-actions-${escapeHTML(b.id)}" class="flex flex-wrap gap-2 pt-1">
-                        <button type="button" onclick="promptClientCancel('${escapeHTML(b.id)}')"
+                    <div id="cancel-actions-${sid}" class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="promptClientCancel('${sid}')"
                             class="px-3.5 py-1.5 rounded-full bg-red-50 text-red-600 border border-red-200 text-xs font-bold cursor-pointer">
                             ביטול תור
                         </button>
@@ -2523,15 +2679,17 @@
                         </a>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
         function promptClientCancel(bookingId) {
-            const box = document.getElementById(`cancel-actions-${bookingId}`);
+            const sid = safeId(bookingId);
+            const box = document.getElementById(`cancel-actions-${sid}`);
             if (!box) return;
             box.innerHTML = `
                 <span class="text-xs font-bold text-red-700 w-full">בטוחה שברצונך לבטל תור זה?</span>
-                <button type="button" onclick="confirmClientCancel('${escapeHTML(bookingId)}')"
+                <button type="button" onclick="confirmClientCancel('${sid}')"
                     class="px-3.5 py-1.5 rounded-full bg-red-600 text-white text-xs font-bold cursor-pointer">
                     כן, בטלי את התור
                 </button>
@@ -2543,22 +2701,33 @@
         }
 
         async function confirmClientCancel(bookingId) {
-            const target = bookings.find(b => b.id === bookingId);
-            bookings = bookings.filter(b => b.id !== bookingId);
-            if (target) {
-                occupiedSlotsFromServer = occupiedSlotsFromServer.filter(s => !(s.date === target.date && s.time === target.time));
-            }
-            saveLocalState();
+            const sid = safeId(bookingId);
+            const target = clientLookupCache.find(b => safeId(b.id) === sid) || bookings.find(b => safeId(b.id) === sid);
+            if (!target) return;
+            const phoneNorm = target._lookupPhone || normalizePhone(target.phone);
 
-            if (googleSheetUrl && target) {
+            if (googleSheetUrl) {
                 try {
-                    await fetch(googleSheetUrl, {
+                    const res = await fetch(googleSheetUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'delete', id: bookingId, phone: normalizePhone(target.phone) })
+                        body: JSON.stringify({ action: 'delete', id: target.id, phone: phoneNorm })
                     });
-                } catch (e) { console.warn(e); }
+                    const data = await res.json();
+                    if (data.status !== 'ok') {
+                        showToast('לא ניתן לבטל את התור כרגע. אנא פני לזהבה בוואטסאפ.');
+                        return;
+                    }
+                } catch (e) {
+                    showToast('שגיאת חיבור בביטול התור. אנא נסי שוב או פני בוואטסאפ.');
+                    return;
+                }
             }
+
+            clientLookupCache = clientLookupCache.filter(b => safeId(b.id) !== sid);
+            bookings = bookings.filter(b => safeId(b.id) !== sid);
+            occupiedSlotsFromServer = occupiedSlotsFromServer.filter(s => !(s.date === target.date && s.time === target.time));
+            saveLocalState();
 
             showToast('התור בוטל והשעות נפתחו מחדש ביומן.');
             searchClientAppointments();
@@ -2572,65 +2741,132 @@
         // ==========================================
         async function handleAdminLogin(e) {
             e.preventDefault();
-            const pin = (document.getElementById('admin-pin-input')?.value || '').trim();
+            const pinInput = document.getElementById('admin-pin-input');
+            const submitBtn = document.getElementById('admin-login-submit');
             const errEl = document.getElementById('admin-login-error');
+            const pin = (pinInput?.value || '').trim();
+
+            const showLoginErr = msg => {
+                if (!errEl) return;
+                errEl.textContent = msg;
+                errEl.classList.remove('hidden');
+            };
+
+            if (Date.now() < adminLockoutUntil) {
+                const secsLeft = Math.ceil((adminLockoutUntil - Date.now()) / 1000);
+                showLoginErr(`יותר מדי ניסיונות שגויים. המתיני ${secsLeft} שניות ונסי שוב.`);
+                return;
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-60');
+            }
 
             let valid = false;
 
-            if (googleSheetUrl) {
-                try {
-                    const res = await fetch(googleSheetUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'adminFetch', pin })
-                    });
-                    const data = await res.json();
-                    if (data.status === 'ok') {
+            try {
+                if (googleSheetUrl) {
+                    // Strictly verify PIN server-side — ZERO fallback to local 1234 PIN when connected!
+                    let data;
+                    try {
+                        const res = await fetch(googleSheetUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({ action: 'adminFetch', pin })
+                        });
+                        data = await res.json();
+                    } catch (err) {
+                        showLoginErr('לא ניתן להתחבר לשרת האימות כרגע. בדקי חיבור לאינטרנט ונסי שוב.');
+                        return;
+                    }
+
+                    if (data && data.status === 'ok') {
                         valid = true;
-                        if (Array.isArray(data.bookings)) {
-                            bookings = data.bookings;
-                        }
+                        bookings = Array.isArray(data.bookings) ? data.bookings : [];
                         if (data.schedules && typeof data.schedules === 'object') {
                             applyRemoteSchedulesPayload(data.schedules);
                         }
                         saveLocalState();
+                    } else if (data && data.status === 'locked') {
+                        adminLockoutUntil = Date.now() + 60000;
+                        showLoginErr('החשבון ננעל זמנית עקב ניסיונות שגויים. המתיני מספר דקות ונסי שוב.');
+                        return;
+                    } else {
+                        failedAdminAttempts++;
+                        if (failedAdminAttempts >= MAX_LOGIN_ATTEMPTS) {
+                            adminLockoutUntil = Date.now() + LOGIN_COOLDOWN_MS;
+                            failedAdminAttempts = 0;
+                            showLoginErr('יותר מדי ניסיונות שגויים. המתיני 30 שניות ונסי שוב.');
+                        } else {
+                            showLoginErr('קוד גישה שגוי, נסי שוב.');
+                        }
+                        return;
                     }
-                } catch (err) {
-                    console.warn('Admin server auth failed, checking fallback hash');
+                } else {
+                    // Offline preview mode only (before any Google Sheet is linked)
+                    const hashed = await sha256(pin);
+                    if (hashed === FALLBACK_PIN_HASH) {
+                        valid = true;
+                    } else {
+                        failedAdminAttempts++;
+                        if (failedAdminAttempts >= MAX_LOGIN_ATTEMPTS) {
+                            adminLockoutUntil = Date.now() + LOGIN_COOLDOWN_MS;
+                            failedAdminAttempts = 0;
+                            showLoginErr('יותר מדי ניסיונות שגויים. המתיני 30 שניות ונסי שוב.');
+                        } else {
+                            showLoginErr('קוד גישה שגוי, נסי שוב.');
+                        }
+                        return;
+                    }
                 }
-            }
-
-            if (!valid && !googleSheetUrl) {
-                const hashed = await sha256(pin);
-                if (hashed === FALLBACK_PIN_HASH) {
-                    valid = true;
-                }
-            } else if (!valid && googleSheetUrl) {
-                const hashed = await sha256(pin);
-                if (hashed === FALLBACK_PIN_HASH) {
-                    valid = true;
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-60');
                 }
             }
 
             if (valid) {
+                failedAdminAttempts = 0;
+                adminLockoutUntil = 0;
                 isAdminLoggedIn = true;
                 activeAdminPin = pin;
+                if (pinInput) pinInput.value = '';
                 errEl?.classList.add('hidden');
                 document.getElementById('admin-lock-screen')?.classList.add('hidden');
                 document.getElementById('admin-dashboard')?.classList.remove('hidden');
+                updateAdminLockScreenUI();
                 initAdminScheduleControls();
                 renderAdminDashboard();
-            } else {
-                errEl?.classList.remove('hidden');
             }
         }
 
         function logoutAdmin() {
             isAdminLoggedIn = false;
             activeAdminPin = '';
-            document.getElementById('admin-pin-input').value = '';
+            const pinInput = document.getElementById('admin-pin-input');
+            if (pinInput) pinInput.value = '';
+            const filterInput = document.getElementById('admin-filter-date');
+            if (filterInput) filterInput.value = '';
+
+            // Wipe all client PII from memory and DOM upon logout when connected
+            if (googleSheetUrl) {
+                bookings = [];
+                localStorage.removeItem('zehava_bookings_v2');
+                const tbody = document.getElementById('admin-bookings-tbody');
+                const mobileList = document.getElementById('admin-bookings-mobile');
+                if (tbody) tbody.innerHTML = '';
+                if (mobileList) mobileList.innerHTML = '';
+                updateAdminStats();
+                fetchPublicAvailabilityFromServer(false);
+            }
+
+            closeSheetsModal();
+            document.getElementById('new-booking-popup')?.classList.add('hidden');
             document.getElementById('admin-dashboard')?.classList.add('hidden');
             document.getElementById('admin-lock-screen')?.classList.remove('hidden');
+            updateAdminLockScreenUI();
         }
 
         function switchAdminScheduleTab(mode) {
@@ -3672,6 +3908,7 @@
         }
 
         function renderAdminDashboard() {
+            if (!isAdminLoggedIn) return;
             const badge = document.getElementById('sheets-status-badge');
             if (badge) {
                 badge.textContent = googleSheetUrl ? 'מחובר ומסונכרן ל-Google Sheets ✅' : 'מצב מקומי (ניתן לחבר Google Sheets)';
@@ -3699,12 +3936,13 @@
                     const isReturning = (b.visitNumber || 1) > 1;
                     const dur = resolveBookingDuration(b);
                     const waPhone = normalizePhone(b.phone).replace(/^0/, '');
+                    const sid = safeId(b.id);
                     return `
                         <tr>
                             <td class="py-3 px-2 font-bold text-[#4A413E]">${formatHebrewDate(b.date)}<br><span class="text-[#8F7A74]" dir="ltr">${escapeHTML(formatTimeRange(b.time, dur))}</span></td>
                             <td class="py-3 px-2">
                                 <span class="font-bold text-[#4A413E]">${escapeHTML(b.clientName)}</span>
-                                ${isReturning ? `<span class="inline-block mr-1 text-[10px] bg-[#F8F4F1] border border-[#CCB6B0] text-[#8F7A74] px-2 py-0.5 rounded-full">חוזרת ⭐ (${b.visitNumber})</span>` : ''}
+                                ${isReturning ? `<span class="inline-block mr-1 text-[10px] bg-[#F8F4F1] border border-[#CCB6B0] text-[#8F7A74] px-2 py-0.5 rounded-full">חוזרת ⭐ (${escapeHTML(b.visitNumber)})</span>` : ''}
                                 <br><span class="text-xs text-[#7A6C67]" dir="ltr">${escapeHTML(b.phone)}</span>
                             </td>
                             <td class="py-3 px-2">${escapeHTML(b.serviceName)}<br><span class="text-[11px] text-[#7A6C67]">${dur} דק׳ • </span><b dir="ltr">₪${escapeHTML(b.price)}</b></td>
@@ -3715,7 +3953,7 @@
                                         class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center" title="וואטסאפ">
                                         <i class="fa-brands fa-whatsapp"></i>
                                     </a>
-                                    <button type="button" onclick="deleteBookingAdmin('${escapeHTML(b.id)}')"
+                                    <button type="button" onclick="deleteBookingAdmin('${sid}')"
                                         class="w-8 h-8 rounded-full bg-red-50 text-red-600 flex items-center justify-center cursor-pointer" title="מחיקת תור">
                                         <i class="fa-solid fa-trash-can text-xs"></i>
                                     </button>
@@ -3731,6 +3969,8 @@
                     const isReturning = (b.visitNumber || 1) > 1;
                     const dur = resolveBookingDuration(b);
                     const waPhone = normalizePhone(b.phone).replace(/^0/, '');
+                    const sid = safeId(b.id);
+                    const telHref = sanitizeTel(b.phone);
                     return `
                         <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E5E0DA] space-y-2.5">
                             <div class="flex items-start justify-between gap-2">
@@ -3746,14 +3986,14 @@
                             <p class="text-xs font-bold text-[#4A413E]">${formatHebrewDate(b.date)}</p>
                             ${b.notes ? `<p class="text-xs text-[#5C5350] bg-white p-2 rounded-xl border border-[#E5E0DA]">${escapeHTML(b.notes)}</p>` : ''}
                             <div class="flex items-center gap-2 pt-1">
-                                <a href="tel:${escapeHTML(b.phone)}" class="flex-1 py-2 rounded-xl bg-white border border-[#E5E0DA] text-center text-xs font-bold text-[#4A413E]">
+                                <a href="tel:${telHref}" class="flex-1 py-2 rounded-xl bg-white border border-[#E5E0DA] text-center text-xs font-bold text-[#4A413E]">
                                     <i class="fa-solid fa-phone ml-1 text-[#B39992]"></i>התקשרות
                                 </a>
                                 <a href="https://wa.me/972${waPhone}" target="_blank" rel="noopener noreferrer"
                                     class="flex-1 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-center text-xs font-bold text-emerald-700">
                                     <i class="fa-brands fa-whatsapp ml-1"></i>וואטסאפ
                                 </a>
-                                <button type="button" onclick="deleteBookingAdmin('${escapeHTML(b.id)}')"
+                                <button type="button" onclick="deleteBookingAdmin('${sid}')"
                                     class="py-2 px-3 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-600 cursor-pointer">
                                     ביטול
                                 </button>
@@ -3775,21 +4015,36 @@
         }
 
         async function deleteBookingAdmin(id) {
-            const target = bookings.find(b => b.id === id);
-            bookings = bookings.filter(b => b.id !== id);
-            if (target) {
-                occupiedSlotsFromServer = occupiedSlotsFromServer.filter(s => !(s.date === target.date && s.time === target.time));
-            }
-            saveLocalState();
+            const sid = safeId(id);
+            const target = bookings.find(b => safeId(b.id) === sid);
+            if (!target) return;
+
             if (googleSheetUrl && activeAdminPin) {
                 try {
-                    await fetch(googleSheetUrl, {
+                    const res = await fetch(googleSheetUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'delete', id, pin: activeAdminPin })
+                        body: JSON.stringify({ action: 'delete', id: target.id, pin: activeAdminPin })
                     });
-                } catch (e) { console.warn(e); }
+                    const data = await res.json();
+                    if (data.status === 'unauthorized' || data.status === 'locked') {
+                        showToast('פג תוקף ההתחברות לניהול — התחברי מחדש.');
+                        logoutAdmin();
+                        return;
+                    }
+                    if (data.status !== 'ok') {
+                        showToast('שגיאה במחיקת התור בגליון.');
+                        return;
+                    }
+                } catch (e) {
+                    showToast('שגיאת חיבור במחיקת התור.');
+                    return;
+                }
             }
+
+            bookings = bookings.filter(b => safeId(b.id) !== sid);
+            occupiedSlotsFromServer = occupiedSlotsFromServer.filter(s => !(s.date === target.date && s.time === target.time));
+            saveLocalState();
             renderAdminDashboard();
             renderAdminWeekView();
             renderAdminScheduleEditor();
@@ -3813,6 +4068,11 @@
                     body: JSON.stringify({ action: 'adminFetch', pin: activeAdminPin })
                 });
                 const data = await res.json();
+                if (data.status === 'unauthorized' || data.status === 'locked') {
+                    showToast('פג תוקף ההתחברות לניהול — התחברי מחדש.');
+                    logoutAdmin();
+                    return;
+                }
                 if (data.status === 'ok') {
                     if (Array.isArray(data.bookings)) bookings = data.bookings;
                     if (data.schedules && typeof data.schedules === 'object') {
@@ -3885,6 +4145,10 @@
         }
 
         function simulateIncomingBooking() {
+            if (googleSheetUrl) {
+                showToast('מצב חי מחובר — לא ניתן להוסיף תורי הדגמה ליומן האמיתי.');
+                return;
+            }
             const today = getTodayISO();
             const free = getAvailableSlotsForDate(today, SERVICES[0].duration);
             const slot = free.length > 0 ? free[0] : '18:00';
@@ -3914,9 +4178,11 @@
         }
 
         // ==========================================
-        // 10. GOOGLE SHEETS SETUP MODAL (DURATION + WEEKLY SUPPORT)
+        // 10. GOOGLE SHEETS SETUP MODAL (HARDENED + DURATION + WEEKLY SUPPORT)
         // ==========================================
         const APPS_SCRIPT_TEMPLATE = `var ADMIN_SECRET_PIN = "CHANGE_ME_TO_SECRET_PIN";
+var MAX_PIN_ATTEMPTS = 5;
+var PIN_LOCK_SECONDS = 300;
 
 function toMinutes(t) {
   var p = String(t || "").split(":");
@@ -3928,6 +4194,37 @@ function normPhone(p) {
   var d = String(p || "").replace(/\\D/g, "");
   if (d.indexOf("972") === 0 && d.length >= 11) d = "0" + d.slice(3);
   return d;
+}
+
+// Neutralize spreadsheet formula injection (CSV/Excel/Sheets formula payloads)
+function safeCell(val) {
+  var s = String(val === null || val === undefined ? "" : val);
+  if (/^[=+\\-@\\t\\r]/.test(s)) return "'" + s;
+  return s;
+}
+
+function isPinConfigured() {
+  return ADMIN_SECRET_PIN && ADMIN_SECRET_PIN !== "CHANGE_ME_TO_SECRET_PIN" && String(ADMIN_SECRET_PIN).length >= 4;
+}
+
+function verifyAdminPin(inputPin) {
+  if (!isPinConfigured()) return "unauthorized";
+  var cache = CacheService.getScriptCache();
+  var lockKey = "zehava_pin_locked";
+  var failKey = "zehava_pin_fails";
+  if (cache.get(lockKey)) return "locked";
+  if (String(inputPin || "") === String(ADMIN_SECRET_PIN)) {
+    cache.remove(failKey);
+    return "ok";
+  }
+  var fails = Number(cache.get(failKey) || 0) + 1;
+  if (fails >= MAX_PIN_ATTEMPTS) {
+    cache.put(lockKey, "1", PIN_LOCK_SECONDS);
+    cache.remove(failKey);
+    return "locked";
+  }
+  cache.put(failKey, String(fails), PIN_LOCK_SECONDS);
+  return "unauthorized";
 }
 
 function readSchedulesMap(schedSheet) {
@@ -3951,11 +4248,11 @@ function doGet(e) {
     var clientList = [];
     for (var m = 1; m < rows.length; m++) {
       if (reqPhone.length >= 9 && normPhone(rows[m][2]) === reqPhone) {
+        // Omit private notes from unauthenticated lookup response
         clientList.push({
-          id: rows[m][0], clientName: rows[m][1], phone: rows[m][2], serviceName: rows[m][3],
+          id: rows[m][0], clientName: rows[m][1], serviceName: rows[m][3],
           date: String(rows[m][4]), time: String(rows[m][5]), price: rows[m][6],
-          paymentMethod: rows[m][7], notes: rows[m][8], visitNumber: rows[m][9],
-          duration: Number(rows[m][11]) || 60
+          paymentMethod: rows[m][7], duration: Number(rows[m][11]) || 60
         });
       }
     }
@@ -3985,13 +4282,29 @@ function doPost(e) {
       sheet.appendRow(["ID", "Name", "Phone", "Service", "Date", "Time", "Price", "Payment", "Notes", "Visit", "CreatedAt", "Duration"]);
     }
     if (req.action === "create") {
-      var b = req.booking;
-      var newStart = toMinutes(b.time);
-      var newDur = Number(b.duration) || 60;
+      var b = req.booking || {};
+      var dateStr = String(b.date || "");
+      var timeStr = String(b.time || "");
+      var cleanPhone = normPhone(b.phone || "");
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dateStr) || !/^\\d{2}:\\d{2}$/.test(timeStr) || cleanPhone.length < 9) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "invalid" })).setMimeType(ContentService.MimeType.JSON);
+      }
+      var newStart = toMinutes(timeStr);
+      var newDur = Math.min(240, Math.max(15, Number(b.duration) || 60));
       var newEnd = newStart + newDur;
+      var newPrice = Math.max(0, Number(b.price) || 0);
       var data = sheet.getDataRange().getValues();
+      var prevVisits = 0;
       for (var i = 1; i < data.length; i++) {
-        if (String(data[i][4]) === String(b.date)) {
+        var rowDate = String(data[i][4]);
+        var rowPhone = normPhone(data[i][2]);
+        if (rowPhone === cleanPhone) {
+          prevVisits++;
+          if (rowDate === dateStr) {
+            return ContentService.createTextOutput(JSON.stringify({ status: "duplicate_day" })).setMimeType(ContentService.MimeType.JSON);
+          }
+        }
+        if (rowDate === dateStr) {
           var exStart = toMinutes(data[i][5]);
           var exDur = Number(data[i][11]) || 60;
           var exEnd = exStart + exDur;
@@ -4000,10 +4313,29 @@ function doPost(e) {
           }
         }
       }
-      sheet.appendRow([b.id, b.clientName, b.phone, b.serviceName, b.date, b.time, b.price, b.paymentMethod || "", b.notes || "", b.visitNumber || 1, b.createdAt, newDur]);
-      return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
+      var visitNum = prevVisits + 1;
+      var safeIdStr = String(b.id || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
+      sheet.appendRow([
+        safeIdStr,
+        safeCell(String(b.clientName || "").slice(0, 60)),
+        safeCell(String(b.phone || "").slice(0, 20)),
+        safeCell(String(b.serviceName || "").slice(0, 80)),
+        dateStr,
+        timeStr,
+        newPrice,
+        safeCell(String(b.paymentMethod || "").slice(0, 30)),
+        safeCell(String(b.notes || "").slice(0, 250)),
+        visitNum,
+        String(b.createdAt || new Date().toISOString()).slice(0, 40),
+        newDur
+      ]);
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok", visitNumber: visitNum })).setMimeType(ContentService.MimeType.JSON);
     }
-    if (req.action === "adminFetch" && req.pin === ADMIN_SECRET_PIN && ADMIN_SECRET_PIN !== "CHANGE_ME_TO_SECRET_PIN") {
+    if (req.action === "adminFetch") {
+      var authFetch = verifyAdminPin(req.pin);
+      if (authFetch !== "ok") {
+        return ContentService.createTextOutput(JSON.stringify({ status: authFetch })).setMimeType(ContentService.MimeType.JSON);
+      }
       var rows = sheet.getDataRange().getValues();
       var list = [];
       for (var r = 1; r < rows.length; r++) {
@@ -4017,7 +4349,11 @@ function doPost(e) {
       var schedules = readSchedulesMap(schedSheet);
       return ContentService.createTextOutput(JSON.stringify({ status: "ok", bookings: list, schedules: schedules })).setMimeType(ContentService.MimeType.JSON);
     }
-    if (req.action === "saveSchedule" && req.pin === ADMIN_SECRET_PIN && ADMIN_SECRET_PIN !== "CHANGE_ME_TO_SECRET_PIN") {
+    if (req.action === "saveSchedule") {
+      var authSched = verifyAdminPin(req.pin);
+      if (authSched !== "ok") {
+        return ContentService.createTextOutput(JSON.stringify({ status: authSched })).setMimeType(ContentService.MimeType.JSON);
+      }
       if (schedSheet.getLastRow() === 0) schedSheet.appendRow(["Date", "JSON"]);
       var sData = schedSheet.getDataRange().getValues();
       for (var k = 1; k < sData.length; k++) {
@@ -4027,21 +4363,23 @@ function doPost(e) {
           return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
         }
       }
-      if (req.schedule !== null) schedSheet.appendRow([req.date, JSON.stringify(req.schedule)]);
+      if (req.schedule !== null) schedSheet.appendRow([String(req.date), JSON.stringify(req.schedule)]);
       return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
     }
     if (req.action === "delete") {
       var dRows = sheet.getDataRange().getValues();
+      var isAdminReq = Boolean(req.pin) && verifyAdminPin(req.pin) === "ok";
       for (var d = 1; d < dRows.length; d++) {
         if (String(dRows[d][0]) === String(req.id)) {
-          var isPinOk = req.pin === ADMIN_SECRET_PIN && ADMIN_SECRET_PIN !== "CHANGE_ME_TO_SECRET_PIN";
-          var isPhoneOk = req.phone && normPhone(dRows[d][2]) === normPhone(req.phone);
-          if (isPinOk || isPhoneOk) {
+          var isPhoneOk = Boolean(req.phone) && normPhone(dRows[d][2]) === normPhone(req.phone);
+          if (isAdminReq || isPhoneOk) {
             sheet.deleteRow(d + 1);
             return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
           }
+          return ContentService.createTextOutput(JSON.stringify({ status: "unauthorized" })).setMimeType(ContentService.MimeType.JSON);
         }
       }
+      return ContentService.createTextOutput(JSON.stringify({ status: "not_found" })).setMimeType(ContentService.MimeType.JSON);
     }
     return ContentService.createTextOutput(JSON.stringify({ status: "unauthorized" })).setMimeType(ContentService.MimeType.JSON);
   } finally {
@@ -4050,30 +4388,115 @@ function doPost(e) {
 }`;
 
         function openSheetsModal() {
-            document.getElementById('google-sheet-url-input').value = googleSheetUrl;
-            document.getElementById('apps-script-code').value = APPS_SCRIPT_TEMPLATE;
+            // Once connected, block opening setup/code modal unless authenticated as Admin
+            if (googleSheetUrl && !isAdminLoggedIn) {
+                showToast('גישה להגדרות הגליון זמינה רק לאחר כניסת מנהלת.');
+                return;
+            }
+            const isConnected = Boolean(googleSheetUrl);
+            pendingDisconnectSheetConfirm = false;
+
+            document.getElementById('google-sheet-url-input').value = isConnected ? googleSheetUrl : '';
+            document.getElementById('sheets-connected-note')?.classList.toggle('hidden', !isConnected);
+            document.getElementById('sheets-url-edit-wrap')?.classList.toggle('hidden', isProductionLockedUrl);
+            document.getElementById('sheets-production-locked-note')?.classList.toggle('hidden', !isProductionLockedUrl);
+
+            const disconnectBtn = document.getElementById('btn-disconnect-sheet');
+            if (disconnectBtn) {
+                disconnectBtn.classList.toggle('hidden', !isConnected || isProductionLockedUrl);
+                disconnectBtn.textContent = 'ניתוק החיבור מהגליון';
+            }
+
+            // Keep raw backend script collapsed & blank when already connected
+            const scriptSection = document.getElementById('apps-script-section');
+            const scriptTextarea = document.getElementById('apps-script-code');
+            const toggleBtn = document.getElementById('btn-toggle-apps-script');
+            if (isConnected) {
+                scriptSection?.classList.add('hidden');
+                if (scriptTextarea) scriptTextarea.value = '';
+                toggleBtn?.classList.remove('hidden');
+            } else {
+                scriptSection?.classList.remove('hidden');
+                if (scriptTextarea) scriptTextarea.value = APPS_SCRIPT_TEMPLATE;
+                toggleBtn?.classList.add('hidden');
+            }
+
             document.getElementById('sheets-modal')?.classList.remove('hidden');
         }
 
+        function toggleAppsScriptSection() {
+            const section = document.getElementById('apps-script-section');
+            const textarea = document.getElementById('apps-script-code');
+            if (!section || !textarea) return;
+            const willHide = !section.classList.contains('hidden');
+            section.classList.toggle('hidden', willHide);
+            textarea.value = willHide ? '' : APPS_SCRIPT_TEMPLATE;
+        }
+
         function closeSheetsModal() {
+            pendingDisconnectSheetConfirm = false;
             document.getElementById('sheets-modal')?.classList.add('hidden');
+            const textarea = document.getElementById('apps-script-code');
+            if (textarea) textarea.value = '';
+            document.getElementById('apps-script-section')?.classList.add('hidden');
         }
 
         function saveGoogleSheetUrl() {
+            if (isProductionLockedUrl) {
+                showToast('כתובת הגליון נעולה בקוד האתר.');
+                return;
+            }
             const val = (document.getElementById('google-sheet-url-input')?.value || '').trim();
+            if (!isValidSheetUrl(val)) {
+                showToast('אנא הזיני כתובת Web App תקינה של Google Apps Script (מתחילה ב-https://script.google.com/).');
+                return;
+            }
             googleSheetUrl = val;
             localStorage.setItem('zehava_sheet_url', val);
+            // Purge any local demo/client records so zero stale data remains
+            localStorage.removeItem('zehava_bookings_v2');
+            bookings = [];
+            occupiedSlotsFromServer = [];
             closeSheetsModal();
-            renderAdminDashboard();
-            fetchPublicAvailabilityFromServer();
-            showToast(val ? 'כתובת ה-Google Sheet נשמרה!' : 'החיבור ל-Google Sheet הוסר.');
+            // Force fresh login against the Sheet's real secret PIN if logged in via offline 1234 mode
+            if (isAdminLoggedIn) {
+                logoutAdmin();
+            } else {
+                updateAdminLockScreenUI();
+            }
+            fetchPublicAvailabilityFromServer(false);
+            showToast('החיבור ל-Google Sheets נשמר! התחברי כעת עם הקוד הסודי שהגדרת בגליון.');
+        }
+
+        function handleDisconnectSheetClick() {
+            if (!isAdminLoggedIn || isProductionLockedUrl) return;
+            const btn = document.getElementById('btn-disconnect-sheet');
+            if (!pendingDisconnectSheetConfirm) {
+                pendingDisconnectSheetConfirm = true;
+                if (btn) btn.textContent = 'לחצי שוב לאישור ניתוק הגליון';
+                return;
+            }
+            pendingDisconnectSheetConfirm = false;
+            googleSheetUrl = '';
+            localStorage.removeItem('zehava_sheet_url');
+            occupiedSlotsFromServer = [];
+            logoutAdmin();
+            updateAdminLockScreenUI();
+            renderServices();
+            renderDatesStrip();
+            renderTimeSlots();
+            showToast('החיבור ל-Google Sheets נותק.');
         }
 
         function copyAppsScript() {
-            const textarea = document.getElementById('apps-script-code');
-            if (!textarea) return;
-            textarea.select();
+            const temp = document.createElement('textarea');
+            temp.value = APPS_SCRIPT_TEMPLATE;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
             document.execCommand('copy');
+            document.body.removeChild(temp);
             showToast('קוד ה-Apps Script הועתק ללוח!');
         }
 
@@ -4131,6 +4554,7 @@ function doPost(e) {
         // ==========================================
         window.onload = function () {
             loadLocalState();
+            updateAdminLockScreenUI();
             const nearest = findFirstAvailableSlot(selectedService.duration);
             selectedDate = nearest ? nearest.date : getTodayISO();
             renderServices();
